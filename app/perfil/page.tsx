@@ -94,9 +94,9 @@ export default function ProfileSettingsPage() {
   if (busy) return <main className="profile-page"><div className="catalog-state">CARREGANDO PERFIL...</div></main>;
 
   return <main className="profile-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/cosmeticos">CATÁLOGO</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/cosmeticos">CATÁLOGO</a><a href="/recompensas">RECOMPENSAS</a></div></header>
     <section className="profile-settings">
-      <div className="eyebrow">IDENTIDADE DO JOGADOR</div>
+      <div className="eyebrow">IDENTIDADE DO JOGADOR</div><div className="profile-reward-shortcut"><span>🏆</span><div><b>INVENTÁRIO DE RECOMPENSAS</b><small>Veja seus emblemas, molduras e títulos desbloqueados.</small></div><a href="/recompensas">ABRIR ↗</a></div>
       <h1>SEU PERFIL<br/><span>LOOTIX.</span></h1>
       <p>Crie seu nome de jogador e escolha se quer compartilhar sua coleção com a comunidade.</p>
       <form onSubmit={save}>
