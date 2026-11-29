@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 type Clan = { id: string; owner_id: string; name: string; tag: string; description: string; region: string; is_recruiting: boolean; xp: number; created_at: string };
 type Member = { id: string; team_id: string; user_id: string; role: "owner" | "captain" | "officer" | "member"; joined_at: string };
 type Profile = { user_id: string; username: string; display_name: string; avatar_url?: string | null };
-type Activity = { id: string; team_id: string; actor_id: string | null; activity_type: string; metadata: Record<string, unknown>; created_at: string };
+type Activity = { id: string; team_id: string; actor_id: string | null; activity_type: string; metadata: Record<string, unknown>; created_at: string };\ntype Showdown = { id: string; challenger_team_id: string; challenged_team_id: string; challenger_score: number | null; challenged_score: number | null; result_status: string; winner_team_id: string | null; created_at: string };
 
 const roleNames: Record<Member["role"], string> = { owner: "LÍDER", captain: "CAPITÃO", officer: "OFICIAL", member: "MEMBRO" };
 
@@ -18,7 +18,7 @@ export default function ClanDetailPage() {
   const [clan, setClan] = useState<Clan | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
   const [profiles, setProfiles] = useState<Record<string, Profile>>({});
-  const [activities, setActivities] = useState<Activity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);\n  const [showdowns, setShowdowns] = useState<Showdown[]>([]);
   const [userId, setUserId] = useState("");
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState(false);
@@ -26,7 +26,7 @@ export default function ClanDetailPage() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [{ data: clanRow, error: clanError }, { data: memberRows, error: memberError }, { data: activityRows }] = await Promise.all([
+    const [{ data: clanRow, error: clanError }, { data: memberRows, error: memberError }, { data: activityRows }, { data: showdownRows }] = await Promise.all([
       supabase.from("community_teams").select("*").eq("id", clanId).maybeSingle(),
       supabase.from("community_team_members").select("*").eq("team_id", clanId).order("joined_at", { ascending: true }),
       supabase.from("community_team_activity").select("*").eq("team_id", clanId).order("created_at", { ascending: false }).limit(20)
@@ -40,7 +40,7 @@ export default function ClanDetailPage() {
     const history = (activityRows || []) as Activity[];
     setClan(clanRow as Clan);
     setMembers(roster);
-    setActivities(history);
+    setActivities(history);\n    setShowdowns((showdownRows || []) as Showdown[]);
     const ids = [...new Set([...roster.map(item => item.user_id), ...history.map(item => item.actor_id).filter((id): id is string => Boolean(id))])];
     if (ids.length) {
       const { data } = await supabase.from("user_profiles").select("user_id,username,display_name,avatar_url").in("user_id", ids);
@@ -67,7 +67,7 @@ export default function ClanDetailPage() {
   const xp = clan?.xp || 0;
   const level = Math.floor(xp / 500) + 1;
   const progress = (xp % 500) / 500 * 100;
-  const nameOf = (id: string) => profiles[id]?.display_name || (profiles[id]?.username ? "@" + profiles[id].username : "Jogador LOOTIX");
+  const nameOf = (id: string) => profiles[id]?.display_name || (profiles[id]?.username ? "@" + profiles[id].username : "Jogador LOOTIX");\n  const wins = showdowns.filter(match => match.winner_team_id === clanId).length;\n  const losses = showdowns.filter(match => match.winner_team_id && match.winner_team_id !== clanId).length;\n  const draws = showdowns.filter(match => !match.winner_team_id).length;\n  const winRate = showdowns.length ? Math.round(wins / showdowns.length * 100) : 0;
 
   async function joinClan() {
     if (!clan) return;
@@ -94,7 +94,7 @@ export default function ClanDetailPage() {
       <a className="clan-back-link" href="/clans">← VOLTAR AOS CLÃS</a>
       {loading ? <div className="catalog-state">CARREGANDO PERFIL DO CLÃ...</div> : error && !clan ? <div className="teams-error" role="alert">{error}</div> : clan && <>
         <section className="clan-detail-hero">
-          <div className="clan-detail-emblem">{clan.tag.slice(0, 3)}</div>
+          <div className="clan-detail-emblem clan-custom-crest"><span>✦</span><b>{clan.tag.slice(0, 3)}</b><small>LOOTIX</small></div>
           <div className="clan-detail-copy"><div className="eyebrow">LOOTIX CLANS • REGIÃO {clan.region}</div><h1>[{clan.tag}] {clan.name}</h1><p>{clan.description || "Um clã da comunidade LOOTIX pronto para conquistar a ilha."}</p><div className="clan-detail-status"><span className={clan.is_recruiting ? "recruiting" : "closed"}>{clan.is_recruiting ? "● RECRUTANDO" : "● RECRUTAMENTO FECHADO"}</span><span>FUNDADO EM {new Date(clan.created_at).toLocaleDateString("pt-BR")}</span></div></div>
           <div className="clan-detail-actions">{member ? <><span className="clan-member-pill">✓ VOCÊ É INTEGRANTE</span><a href={"/equipes/" + clan.id + "/chat"}>ABRIR CHAT ↗</a></> : <button onClick={() => void joinClan()} disabled={!clan.is_recruiting || joining}>{joining ? "ENTRANDO..." : clan.is_recruiting ? "ENTRAR NO CLÃ →" : "RECRUTAMENTO FECHADO"}</button>}</div>
         </section>
