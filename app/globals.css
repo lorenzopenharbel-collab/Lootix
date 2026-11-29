@@ -1524,3 +1524,20 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .wishlist-tracker-stat strong{color:#b7ff50}
 .wishlist-shop-badge{position:absolute;left:9px;top:9px;z-index:2;padding:7px 9px;background:#a6ff00;color:#10170c;font-size:8px;font-weight:1000;letter-spacing:.7px;border-radius:2px;box-shadow:0 3px 14px #0008}
 @media(max-width:700px){.wishlist-tracker-banner{margin-left:5%;margin-right:5%;padding:18px;align-items:flex-start;flex-direction:column}.wishlist-tracker-banner>a{width:100%;text-align:center}.wishlist-tracker-banner p{font-size:11px}}
+
+
+/* LOOTIX MAP 2.0 */
+.map-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.map-toolbar .catalog-search{flex:1;min-width:220px}
+.map-category-select{height:44px;min-width:190px;padding:0 13px;background:#111b29;border:1px solid #344457;color:#f4f7fb;font:inherit;font-size:11px}
+.map-category-select:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.map-stage{isolation:isolate}
+.map-canvas{position:absolute;inset:0;transform-origin:center center;transition:transform .22s ease}
+.map-canvas .island-map-image{position:absolute;inset:0}
+.map-zoom-controls{position:absolute;z-index:5;top:12px;right:12px;display:flex;align-items:center;gap:4px;padding:5px;background:#08111ddd;border:1px solid #ffffff24;border-radius:5px;backdrop-filter:blur(8px)}
+.map-zoom-controls button{width:32px;height:32px;border:1px solid #ffffff22;background:#172638;color:#f5f8fb;font-size:19px;cursor:pointer}
+.map-zoom-controls button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.map-zoom-controls button:disabled{opacity:.35;cursor:not-allowed}
+.map-zoom-controls span{min-width:48px;text-align:center;color:#b9c7d5;font-size:9px;font-weight:900}
+.poi-filter-note{margin:10px 0;color:#8293a8;font-size:9px;letter-spacing:.3px}
+@media(max-width:700px){.map-toolbar{align-items:stretch}.map-toolbar .catalog-search,.map-category-select,.map-toggle{width:100%;min-width:0}.map-zoom-controls{top:7px;right:7px}.map-zoom-controls button{width:29px;height:29px}.poi-marker em{font-size:7px}}
