@@ -133,7 +133,7 @@ export default function ProfileSettingsPage() {
         <button className="account-submit" type="submit" disabled={saving}>{saving ? "SALVANDO..." : "SALVAR PERFIL →"}</button>
       </form>
       {message && <div className="account-message" role="status">{message}</div>}
-      {saved && isPublic && <div className="share-profile"><div><small>SEU LINK COMPARTILHÁVEL</small><strong>lootix-lp-9960.vercel.app/jogador/{username}</strong></div><button type="button" onClick={copyLink}>COPIAR LINK ↗</button></div>}
+      {saved && isPublic && <div className="share-profile"><div><small>SEU LINK COMPARTILHÁVEL</small><strong>lootix-lp-9960.vercel.app/jogador/{username}</strong></div><button type="button" onClick={copyLink}>COPIAR LINK ↗</button><a href={"/vitrine/"+username}>ABRIR VITRINE ↗</a></div>}
       {saved && !isPublic && <p className="profile-private-note">Seu perfil está privado. Ative a opção acima para gerar um link compartilhável.</p>}
       <small className="profile-email">Conta conectada: {email}</small>
     </section>
