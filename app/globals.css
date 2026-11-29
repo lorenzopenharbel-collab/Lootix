@@ -786,3 +786,24 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .player-avatar{width:116px;height:116px;flex:none;display:grid;place-items:center;overflow:hidden;border:3px solid var(--accent);border-radius:50%;background:radial-gradient(circle,#33495c,#111d2d);box-shadow:0 0 0 7px #a5f04b16,0 0 32px #a5f04b30;font-size:2.7rem}
 .player-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 @media(max-width:650px){.avatar-skin-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:330px}.player-avatar{width:84px;height:84px}}
+
+/* Premium rarity treatments for cosmetic cards */
+.rarity-card{position:relative;isolation:isolate}
+.rarity-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;z-index:2;background:#8b98a8;opacity:.75}
+.rarity-card .cosmetic-art{transition:background .2s}
+.rarity-card .cosmetic-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 5%,var(--rarity-glow,transparent),transparent 68%);opacity:.8}
+.rarity-card .cosmetic-art img{position:relative;z-index:1;transition:transform .25s,filter .25s}
+.rarity-card:hover .cosmetic-art img{transform:scale(1.07);filter:drop-shadow(0 12px 22px var(--rarity-glow,#0008))}
+.rarity-card .rarity-label{color:var(--rarity-color,var(--accent))}
+.rarity-uncommon{--rarity-color:#65d68a;--rarity-glow:#39d87955}.rarity-uncommon:before{background:#65d68a}
+.rarity-rare{--rarity-color:#58a9ff;--rarity-glow:#268cff66}.rarity-rare:before{background:#58a9ff}
+.rarity-epic{--rarity-color:#c18aff;--rarity-glow:#a855f766}.rarity-epic:before{background:#c18aff}
+.rarity-legendary{--rarity-color:#ffad55;--rarity-glow:#ff8b2d77}.rarity-legendary:before{background:#ffad55}
+.rarity-mythic{--rarity-color:#ffe36e;--rarity-glow:#ffcf3e88}.rarity-mythic:before{background:#ffe36e}
+.rarity-marvel,.rarity-dc,.rarity-icon,.rarity-gaminglegends,.rarity-starwars{--rarity-color:#f6a6a6;--rarity-glow:#ef444455}.rarity-marvel:before,.rarity-dc:before,.rarity-icon:before,.rarity-gaminglegends:before,.rarity-starwars:before{background:#f6a6a6}
+.rarity-dark{--rarity-color:#b6a1ff;--rarity-glow:#6d55d966}.rarity-dark:before{background:#b6a1ff}
+.rarity-frozen{--rarity-color:#9deaff;--rarity-glow:#55d7ff66}.rarity-frozen:before{background:#9deaff}
+.rarity-lava{--rarity-color:#ff9c55;--rarity-glow:#ff5b2866}.rarity-lava:before{background:#ff9c55}
+.rarity-slurp{--rarity-color:#64e8db;--rarity-glow:#20d5c466}.rarity-slurp:before{background:#64e8db}
+.rarity-common{--rarity-color:#cbd5e1;--rarity-glow:#94a3b822}.rarity-common:before{background:#cbd5e1}
+@media(prefers-reduced-motion:reduce){.rarity-card,.rarity-card .cosmetic-art img{transition:none}}
