@@ -1514,3 +1514,13 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .wishlist-feedback{margin:10px 0;color:#b7ff50;font-size:12px}
 .wishlist-reset{padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
 @media(max-width:700px){.wishlist-controls{display:grid}.wishlist-controls .catalog-select{width:100%}.wishlist-share{min-height:44px;flex:1}}
+
+
+/* LOOTIX ITEM TRACKER */
+.wishlist-tracker-banner{max-width:1500px;margin:0 auto 24px;padding:22px 7%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,#142b32,#132033 65%,#1a2639);border-top:1px solid #a6ff0066;border-bottom:1px solid #a6ff0033}
+.wishlist-tracker-banner h2{margin:5px 0 6px;font-family:'Barlow Condensed';font-size:clamp(22px,4vw,34px);line-height:1;color:#f5f8fb}
+.wishlist-tracker-banner p{margin:0;color:#a9bac8;font-size:12px;line-height:1.5}
+.wishlist-tracker-banner>a{flex-shrink:0;padding:13px 17px;background:var(--accent);color:#10170c;font-size:9px;font-weight:900;letter-spacing:1px}
+.wishlist-tracker-stat strong{color:#b7ff50}
+.wishlist-shop-badge{position:absolute;left:9px;top:9px;z-index:2;padding:7px 9px;background:#a6ff00;color:#10170c;font-size:8px;font-weight:1000;letter-spacing:.7px;border-radius:2px;box-shadow:0 3px 14px #0008}
+@media(max-width:700px){.wishlist-tracker-banner{margin-left:5%;margin-right:5%;padding:18px;align-items:flex-start;flex-direction:column}.wishlist-tracker-banner>a{width:100%;text-align:center}.wishlist-tracker-banner p{font-size:11px}}
