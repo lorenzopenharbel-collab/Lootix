@@ -164,7 +164,7 @@ export default function TeamsPage() {
   const myTeam = myMembership ? teams.find(team => team.id === myMembership.team_id) : null;
 
   return <main className="catalog-page teams-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/ranking">RANKING</a><a href="/perfil">MEU PERFIL</a><a href="/eventos">EVENTOS</a><a href="/minha-colecao">MINHA COLEÇÃO</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/ranking">RANKING</a><a href="/perfil">MEU PERFIL</a><a href="/eventos">EVENTOS</a><a href="/confrontos">CONFRONTOS</a><a href="/minha-colecao">MINHA COLEÇÃO</a></div></header>
     <section className="teams-hero">
       <div className="eyebrow">JOGUE JUNTO • SUBA NO RANKING</div>
       <h1>ENCONTRE SEU <span>ESQUADRÃO.</span></h1>
