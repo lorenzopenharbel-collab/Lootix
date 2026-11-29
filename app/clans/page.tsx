@@ -117,14 +117,14 @@ export default function ClansPage() {
       setInviting(false); return;
     }
     if (player.user_id === userId) {
-      setInviteFeedback("Você já é o líder desto clã.");
+      setInviteFeedback("Você já é o líder deste clã.");
       setInviting(false); return;
     }
     const { error: inviteError } = await supabase.from("community_team_invites").insert({
       team_id: team.id, inviter_id: userId, invitee_id: player.user_id
     });
     if (inviteError) {
-      setInviteFeedback(inviteError.code === "23505" ? "Já existe um convite pendente para esse jogador." : "Não foi possível enviar. Confira se o jogador já está em umo clã.");
+      setInviteFeedback(inviteError.code === "23505" ? "Já existe um convite pendente para esse jogador." : "Não foi possível enviar. Confira se o jogador já está em um clã.");
     } else {
       setInviteFeedback("Convite enviado para @" + player.username + "!");
       setInviteUsername("");
@@ -136,7 +136,7 @@ export default function ClansPage() {
     if (!userId) { router.push("/conta"); return; }
     setError("");
     const { error: joinError } = await supabase.from("community_team_members").insert({ team_id: team.id, user_id: userId, role: "member" });
-    if (joinError) setError(joinError.code === "23505" ? "Você já faz parte de umo clã." : "Não foi possível entrar. Talvez o clã tenha encerrado o recrutamento.");
+    if (joinError) setError(joinError.code === "23505" ? "Você já faz parte de um clã." : "Não foi possível entrar. Talvez o clã tenha encerrado o recrutamento.");
     else await refresh();
   }
 
@@ -154,7 +154,7 @@ export default function ClansPage() {
   }
 
   async function deleteTeam(teamId: string) {
-    if (!confirm("Excluir esto clã e todos os seus integrantes?")) return;
+    if (!confirm("Excluir este clã e todos os seus integrantes?")) return;
     const { error: deleteError } = await supabase.from("community_teams").delete().eq("id", teamId);
     if (deleteError) setError("Não foi possível excluir o clã.");
     else await refresh();
@@ -186,7 +186,7 @@ export default function ClansPage() {
       </form>
     </section>}
 
-    {myTeam && <section className="my-team-banner"><div><div className="eyebrow">SUA CLÃ ATUAL</div><h2>[{myTeam.tag}] {myTeam.name}</h2><p>{myMembership?.role === "owner" ? "Você é o líder desto clã." : "Você faz parte deste esquadrão."}</p></div><span>{myTeam.region}</span></section>}
+    {myTeam && <section className="my-team-banner"><div><div className="eyebrow">SEU CLÃ ATUAL</div><h2>[{myTeam.tag}] {myTeam.name}</h2><p>{myMembership?.role === "owner" ? "Você é o líder deste clã." : "Você faz parte deste esquadrão."}</p></div><span>{myTeam.region}</span></section>}
 
     <section className="clans-ranking">
       <div className="eyebrow">DISPUTA DA COMUNIDADE</div>
@@ -208,7 +208,7 @@ export default function ClansPage() {
           <div className="team-leader">LÍDER <b>{leader ? profileName(leader.user_id) : "Jogador LOOTIX"}</b></div>
           <div className="team-roster">{roster.slice(0,5).map(member => <span title={profileName(member.user_id)} key={member.id}>{profileName(member.user_id).slice(0,1).toUpperCase()}</span>)}{roster.length > 5 && <small>+{roster.length - 5}</small>}</div>
           {isLeader && <><div className="team-manage-list">{roster.filter(member => member.role !== "owner").map(member => <div key={member.id}><span>{profileName(member.user_id)}</span><button onClick={() => removeMember(member)} aria-label={"Remover " + profileName(member.user_id)}>REMOVER</button></div>)}</div><form className="team-invite-form" onSubmit={event => { event.preventDefault(); void invitePlayer(team); }}><label>CONVIDAR JOGADOR PELO @USUÁRIO<input value={inviteUsername} onChange={event => setInviteUsername(event.target.value)} placeholder="@nome_do_jogador" maxLength={20}/></label><button type="submit" disabled={inviting || !inviteUsername.trim()}>{inviting ? "ENVIANDO..." : "ENVIAR CONVITE →"}</button>{inviteFeedback && <small role="status">{inviteFeedback}</small>}</form></>}
-          <div className="team-card-actions">{isMine ? <div className="team-member-actions"><a href={"/equipes/" + team.id + "/chat"}>💬 ABRIR CHAT</a>{!isLeader && <button className="team-leave-button" onClick={() => leaveTeam(team.id)}>SAIR DA CLÃ</button>}{isLeader && <button className="team-delete-button" onClick={() => deleteTeam(team.id)}>EXCLUIR CLÃ</button>}</div> : <button onClick={() => joinTeam(team)} disabled={!team.is_recruiting || Boolean(myMembership)}>{!team.is_recruiting ? "RECRUTAMENTO FECHADO" : myMembership ? "VOCÊ JÁ TEM CLÃ" : "ENTRAR NA CLÃ →"}</button>}</div>
+          <div className="team-card-actions">{isMine ? <div className="team-member-actions"><a href={"/equipes/" + team.id + "/chat"}>💬 ABRIR CHAT</a>{!isLeader && <button className="team-leave-button" onClick={() => leaveTeam(team.id)}>SAIR DO CLÃ</button>}{isLeader && <button className="team-delete-button" onClick={() => deleteTeam(team.id)}>EXCLUIR CLÃ</button>}</div> : <button onClick={() => joinTeam(team)} disabled={!team.is_recruiting || Boolean(myMembership)}>{!team.is_recruiting ? "RECRUTAMENTO FECHADO" : myMembership ? "VOCÊ JÁ TEM CLÃ" : "ENTRAR NO CLÃ →"}</button>}</div>
         </article>;
       })}</div>}
     </section>
