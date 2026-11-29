@@ -14,6 +14,7 @@ const sections = [
   { icon: "⚡", title: "Calculadora de XP", desc: "Calcule quanto falta para alcançar seu próximo objetivo.", href: "#xp", tag: "FERRAMENTA" },
   { icon: "📅", title: "Agenda", desc: "Consulte torneios e sessões competitivas oficiais do Fortnite.", href: "/agenda", tag: "AGENDA OFICIAL" },
   { icon: "🏟️", title: "Eventos", desc: "Acompanhe torneios e organize seu calendário pessoal de eventos.", href: "/eventos", tag: "CALENDÁRIO DA COMUNIDADE" },
+  { icon: "🛡️", title: "Equipes", desc: "Crie seu esquadrão, encontre jogadores e organize seu time.", href: "/equipes", tag: "COMUNIDADE LOOTIX" },
   { icon: "📰", title: "Notícias", desc: "Novidades, atualizações e informações da comunidade.", href: "/noticias", tag: "DADOS AO VIVO" },
   { icon: "📡", title: "Radar de novidades", desc: "Veja os comunicados da ilha e destaques da loja em um só lugar.", href: "/novidades", tag: "CENTRAL DE ATUALIZAÇÕES" }
 ];
@@ -32,7 +33,7 @@ export default function Home() {
       <header className="navbar">
         <a className="brand" href="#"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a>
         <nav>
-          <a href="#explorar">Explorar</a><a href="/cosmeticos">Cosméticos</a><a href="/minha-colecao">Minha coleção</a><a href="/comparar">Comparar</a><a href="/ranking">Ranking</a><a href="/conquistas">Conquistas</a><a href="/desafios">Desafios</a><a href="/perfil">Meu perfil</a><a href="/mapa">Mapa</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="/novidades">Radar</a><a href="/agenda">Agenda</a><a href="/eventos">Eventos</a><a href="#xp">Calculadora XP</a>
+          <a href="#explorar">Explorar</a><a href="/cosmeticos">Cosméticos</a><a href="/minha-colecao">Minha coleção</a><a href="/comparar">Comparar</a><a href="/ranking">Ranking</a><a href="/conquistas">Conquistas</a><a href="/desafios">Desafios</a><a href="/perfil">Meu perfil</a><a href="/mapa">Mapa</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="/novidades">Radar</a><a href="/agenda">Agenda</a><a href="/eventos">Eventos</a><a href="/equipes">Equipes</a><a href="#xp">Calculadora XP</a>
         </nav>
         <a className="nav-cta" href="#explorar">Explorar agora <span>↗</span></a>
       </header>
