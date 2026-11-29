@@ -9,7 +9,7 @@ export default function AgendaPage() {
     <main className="catalog-page agenda-page">
       <header className="catalog-nav">
         <a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a>
-        <a className="back-link" href="/">← VOLTAR AO INÍCIO</a>
+        <div className="collection-nav"><a href="/eventos">MEU CALENDÁRIO</a><a className="back-link" href="/">← INÍCIO</a></div>
       </header>
       <section className="catalog-hero">
         <div className="eyebrow">CALENDÁRIO COMPETITIVO • FONTE OFICIAL</div>
