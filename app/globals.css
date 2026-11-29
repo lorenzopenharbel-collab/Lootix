@@ -100,3 +100,14 @@
 .poi-list-item b{color:var(--accent)}
 @media(max-width:850px){.map-layout{grid-template-columns:1fr}.poi-panel{max-height:360px}.map-stage{aspect-ratio:1/1}}
 @media(max-width:560px){.map-toolbar{padding:0 5%;flex-direction:column}.map-toggle{height:42px}.map-layout{padding:0 5%}.poi-marker em{font-size:7px}}
+
+
+/* LOOTIX official competitive agenda */
+.agenda-toolbar{max-width:1500px;margin:0 auto 18px;padding:0 7%;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.agenda-toolbar label{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#a5f04b}
+.agenda-toolbar select{height:44px;min-width:210px;padding:0 14px;background:#111b29;border:1px solid #344457;color:#fff;font:inherit;font-size:12px}
+.agenda-toolbar a{margin-left:auto;color:#a5f04b;border:1px solid #a5f04b66;padding:13px 16px;font-size:9px;font-weight:900;letter-spacing:1px}
+.agenda-frame-wrap{max-width:1500px;margin:0 auto;padding:0 7%}
+.agenda-frame-wrap iframe{display:block;width:100%;height:1100px;border:1px solid #344457;border-radius:5px;background:#fff}
+.agenda-note{max-width:1500px;margin:18px auto;padding:0 7%;color:#94a4b8;font-size:10px;line-height:1.7}
+@media(max-width:600px){.agenda-toolbar{align-items:stretch}.agenda-toolbar select,.agenda-toolbar a{width:100%;margin:0}.agenda-frame-wrap iframe{height:900px}}
