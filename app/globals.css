@@ -995,3 +995,25 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .public-player-hero.profile-banner-storm{background-image:radial-gradient(circle at 85% 15%,#a9b7c755,transparent 36%),linear-gradient(120deg,#263346,#101a29)}
 .public-player-hero.profile-banner-tropical{background-image:radial-gradient(circle at 85% 15%,#a5f04b44,transparent 36%),linear-gradient(120deg,#173b32,#101a29)}
 @media(max-width:650px){.showcase-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.player-showcase-grid{grid-template-columns:1fr}.player-showcase-card>div{height:220px}}
+
+/* Live player card editor */
+.profile-card-preview{position:relative;isolation:isolate;overflow:hidden;margin:22px 0;padding:20px;border:1px solid #a5f04b66;border-radius:14px;background:linear-gradient(120deg,#18283a,#101a29);box-shadow:0 18px 45px #0005}
+.profile-card-preview:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 88% 12%,#a5f04b24,transparent 38%)}
+.profile-card-preview.profile-theme-ice{border-color:#75dfff;background:linear-gradient(120deg,#143246,#0d1a2a)}
+.profile-card-preview.profile-theme-lava{border-color:#ff985b;background:linear-gradient(120deg,#452317,#161a26)}
+.profile-card-preview.profile-theme-slurp{border-color:#42dfd0;background:linear-gradient(120deg,#123c42,#111a2a)}
+.profile-card-preview.profile-banner-kevin{background-image:radial-gradient(circle at 85% 15%,#9a7aff55,transparent 36%),linear-gradient(120deg,#18283a,#101a29)}
+.profile-card-preview.profile-banner-frozen{background-image:radial-gradient(circle at 85% 15%,#55d7ff55,transparent 36%),linear-gradient(120deg,#15354a,#101a29)}
+.profile-card-preview.profile-banner-storm{background-image:radial-gradient(circle at 85% 15%,#a9b7c755,transparent 36%),linear-gradient(120deg,#263346,#101a29)}
+.profile-card-preview.profile-banner-tropical{background-image:radial-gradient(circle at 85% 15%,#a5f04b44,transparent 36%),linear-gradient(120deg,#173b32,#101a29)}
+.profile-card-preview-top,.profile-card-preview-footer{display:flex;justify-content:space-between;gap:10px;color:#d9e5f2;font-size:8px;font-weight:900;letter-spacing:1.2px}
+.profile-card-preview-top span:last-child,.profile-card-preview-footer span:last-child{color:var(--accent)}
+.profile-card-preview-main{display:flex;align-items:center;gap:16px;padding:26px 0}
+.profile-card-preview-avatar{width:86px;height:86px;flex:none;display:grid;place-items:center;overflow:hidden;border:2px solid var(--accent);border-radius:50%;background:#07111d;font-size:30px}
+.profile-card-preview-avatar img{width:100%;height:100%;object-fit:cover;object-position:top}
+.profile-card-preview-copy{display:grid;gap:4px;min-width:0}.profile-card-preview-copy small{font-size:7px;letter-spacing:1.2px;color:var(--accent);font-weight:900}
+.profile-card-preview-copy strong{font-family:'Barlow Condensed';font-size:clamp(23px,4vw,34px);line-height:1.05;overflow-wrap:anywhere}
+.profile-card-preview-copy>span{font-size:9px;color:#c1ccda}.profile-card-preview-copy p{margin:4px 0 0;color:#d5deea;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+.profile-card-preview-footer{padding-top:12px;border-top:1px solid #ffffff24}
+.avatar-equipped-ice{outline:3px solid #75dfff;outline-offset:4px;box-shadow:0 0 24px #75dfff77}
+@media(max-width:480px){.profile-card-preview{padding:15px}.profile-card-preview-main{gap:11px}.profile-card-preview-avatar{width:66px;height:66px}.profile-card-preview-footer{font-size:7px}}
