@@ -33,3 +33,27 @@
 @media(max-width:1100px){.cosmetic-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){.cosmetic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-hero{padding-top:55px}}
 @media(max-width:560px){.cosmetic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cosmetic-art{height:165px}.cosmetic-info{padding:10px}.cosmetic-info h3{font-size:17px}.catalog-toolbar{padding:0 5%}.catalog-meta,.catalog-hero{padding-left:5%;padding-right:5%}.catalog-nav{padding:0 5%}.catalog-select{flex:1}}
+
+/* LOOTIX live item shop */
+.shop-summary{max-width:1500px;margin:0 auto 26px;padding:0 7%;display:flex;gap:12px;flex-wrap:wrap}
+.shop-summary>div{display:flex;align-items:center;gap:12px;padding:15px 19px;background:#121e2c;border:1px solid #ffffff18;min-width:180px;flex:1}
+.shop-summary-icon{font-size:23px}
+.shop-summary b,.shop-summary small{display:block}
+.shop-summary b{font-family:'Barlow Condensed';font-size:22px;color:var(--accent)}
+.shop-summary small{font-size:8px;letter-spacing:1px;color:#9aa8bb;margin-top:3px}
+.shop-grid{max-width:1500px;margin:auto;padding:0 7%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.shop-card{min-width:0;background:linear-gradient(145deg,#182536,#101824);border:1px solid #ffffff18;border-radius:5px;overflow:hidden;transition:transform .2s,border-color .2s}
+.shop-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.shop-card-art{height:205px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 35%,#34495b,#172433 65%,#101824);overflow:hidden}
+.shop-card-art img{width:100%;height:100%;object-fit:contain;padding:10px;filter:drop-shadow(0 12px 15px #0008)}
+.shop-sale{position:absolute;top:12px;left:12px;background:var(--accent);color:#111a12;font-size:8px;font-weight:900;letter-spacing:1px;padding:6px 8px}
+.shop-card-info{padding:13px}
+.shop-card-info h3{font-family:'Barlow Condensed';font-size:20px;margin:0 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop-card-info>p{font-size:9px;color:#9eacbd;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:14px}
+.shop-price{display:flex;align-items:center;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff16}
+.shop-price>span{font-size:17px}
+.shop-price>b{font-family:'Barlow Condensed';font-size:24px;color:var(--accent)}
+.shop-price>small{font-size:8px;letter-spacing:1px;color:#9aa8bb}
+.shop-price>del{margin-left:auto;color:#8290a1;font-size:10px}
+@media(max-width:1100px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 5%;gap:9px}.shop-card-art{height:165px}.shop-card-info{padding:10px}.shop-card-info h3{font-size:17px}.shop-summary{padding:0 5%}.shop-summary>div{min-width:140px;padding:12px}}
