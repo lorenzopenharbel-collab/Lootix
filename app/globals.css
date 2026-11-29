@@ -950,3 +950,20 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .profile-reward-shortcut>a{font-size:8px;font-weight:900;color:var(--accent);letter-spacing:1px}
 @media(max-width:760px){.reward-inventory-hero{padding:60px 6% 42px}.reward-inventory-section{padding:38px 6%}.reward-inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reward-inventory-heading h2,.reward-inventory-section>h2{font-size:35px}}
 @media(max-width:390px){.reward-inventory-grid{grid-template-columns:1fr}.reward-inventory-heading{align-items:flex-start;flex-direction:column}}
+
+/* LOOTIX equipped player rewards */
+.reward-equip-button{margin-top:12px;width:100%;padding:10px 8px;border:1px solid var(--accent);background:var(--accent);color:#11190e;font:900 9px 'DM Sans',sans-serif;letter-spacing:1px;cursor:pointer}
+.reward-equip-button.equipped{background:#172536;color:var(--accent);border-color:#a5f04b88}
+.reward-equip-button:disabled{opacity:.55;cursor:wait}
+.reward-action-message{margin:0;padding:12px 8%;color:#f4c76b;background:#201d16;font-size:11px}
+.equipped-public-section{margin-top:18px}
+.equipped-public-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.equipped-public-card{display:flex;align-items:center;gap:12px;padding:16px;background:linear-gradient(120deg,#172638,#111a27);border:1px solid #a5f04b55}
+.equipped-public-card>span{font-size:29px}
+.equipped-public-card small,.equipped-public-card strong{display:block}
+.equipped-public-card small{font-size:8px;letter-spacing:1px;color:var(--accent);font-weight:900}
+.equipped-public-card strong{font-family:'Barlow Condensed';font-size:19px;margin-top:3px}
+.equipped-kind-moldura{border-color:#39d5e888}
+.equipped-kind-titulo{border-color:#f0c56b88}
+.equipped-public-empty{font-size:11px;color:#9aa8bb;padding:16px;border:1px dashed #536174}
+@media(max-width:600px){.equipped-public-grid{grid-template-columns:1fr}.equipped-public-card{padding:13px}}
