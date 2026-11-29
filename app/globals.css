@@ -1017,3 +1017,17 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .profile-card-preview-footer{padding-top:12px;border-top:1px solid #ffffff24}
 .avatar-equipped-ice{outline:3px solid #75dfff;outline-offset:4px;box-shadow:0 0 24px #75dfff77}
 @media(max-width:480px){.profile-card-preview{padding:15px}.profile-card-preview-main{gap:11px}.profile-card-preview-avatar{width:66px;height:66px}.profile-card-preview-footer{font-size:7px}}
+
+/* Community reward rarity tiers */
+.reward-rarity-comum{border-color:#91a0b188!important}
+.reward-rarity-raro{border-color:#43c7f0aa!important;box-shadow:inset 0 0 28px #43c7f014}
+.reward-rarity-epico{border-color:#ae83ffbb!important;box-shadow:inset 0 0 30px #ae83ff18}
+.reward-rarity-lendario{border-color:#ffbd55dd!important;background:radial-gradient(circle at 50% 0%,#ffbd5530,transparent 68%),linear-gradient(145deg,#352918,#111824)!important;box-shadow:inset 0 0 34px #ffbd5518,0 0 18px #ffbd5520}
+.reward-rarity-label{display:inline-block;margin-top:5px;padding:4px 7px;border-radius:3px;background:#ffffff12;color:#dce6f2!important;font-size:7px!important;letter-spacing:1.3px;font-weight:900}
+.reward-rarity-raro .reward-rarity-label{color:#72ddff!important;background:#43c7f018}
+.reward-rarity-epico .reward-rarity-label{color:#c5a8ff!important;background:#ae83ff20}
+.reward-rarity-lendario .reward-rarity-label{color:#ffd17c!important;background:#ffbd5520}
+.avatar-equipped-prism{outline:3px solid #bd91ff;outline-offset:4px;box-shadow:0 0 10px #bd91ff,0 0 25px #50d8ff,0 0 38px #ff9bce;animation:lootix-prism-pulse 3s ease-in-out infinite}
+@keyframes lootix-prism-pulse{0%,100%{filter:drop-shadow(0 0 3px #bd91ff)}50%{filter:drop-shadow(0 0 10px #50d8ff)}}
+.equipped-kind-moldura:has(strong:first-child){border-color:#bd91ff}
+@media(prefers-reduced-motion:reduce){.avatar-equipped-prism{animation:none}}
