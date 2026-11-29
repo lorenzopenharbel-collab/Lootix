@@ -6,14 +6,20 @@ import { supabase } from "@/lib/supabase";
 
 type Profile = { user_id: string; username: string; display_name: string; bio: string; avatar_url: string | null; is_public: boolean };
 type Follow = { id: string; follower_id: string; following_id: string; status: "pending" | "accepted" };
-type Post = { id: string; user_id: string; body: string; created_at: string };\ntype Like = { id: string; post_id: string; user_id: string };\ntype Comment = { id: string; post_id: string; user_id: string; body: string; created_at: string };
+type Post = { id: string; user_id: string; body: string; created_at: string };
+type Like = { id: string; post_id: string; user_id: string };
+type Comment = { id: string; post_id: string; user_id: string; body: string; created_at: string };
 
 export default function SocialPage() {
   const router = useRouter();
   const [userId, setUserId] = useState("");
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [follows, setFollows] = useState<Follow[]>([]);
-  const [posts, setPosts] = useState<Post[]>([]);\n  const [likes, setLikes] = useState<Like[]>([]);\n  const [comments, setComments] = useState<Comment[]>([]);\n  const [commentDrafts, setCommentDrafts] = useState<Record<string,string>>({});\n  const [commenting, setCommenting] = useState<string>("");
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [likes, setLikes] = useState<Like[]>([]);
+  const [comments, setComments] = useState<Comment[]>([]);
+  const [commentDrafts, setCommentDrafts] = useState<Record<string,string>>({});
+  const [commenting, setCommenting] = useState<string>("");
   const [profileMap, setProfileMap] = useState<Record<string, Profile>>({});
   const [body, setBody] = useState("");
   const [loading, setLoading] = useState(true);
@@ -27,12 +33,18 @@ export default function SocialPage() {
     const [{ data: people, error: peopleError }, { data: relations, error: relationError }, { data: feed, error: feedError }, { data: likeRows, error: likeError }, { data: commentRows, error: commentError }] = await Promise.all([
       supabase.from("user_profiles").select("user_id,username,display_name,bio,avatar_url,is_public").eq("is_public", true).neq("user_id", currentId).order("display_name").limit(60),
       supabase.from("social_follows").select("id,follower_id,following_id,status").or("follower_id.eq." + currentId + ",following_id.eq." + currentId),
-      supabase.from("social_posts").select("id,user_id,body,created_at").order("created_at", { ascending: false }).limit(60)
+      supabase.from("social_posts").select("id,user_id,body,created_at").order("created_at", { ascending: false }).limit(60),
+      supabase.from("social_post_likes").select("id,post_id,user_id"),
+      supabase.from("social_post_comments").select("id,post_id,user_id,body,created_at").order("created_at", { ascending: true }).limit(250)
     ]);
-    if (peopleError || relationError || feedError) setError("Não foi possível carregar todas as áreas sociais. Confira se seu perfil está público e tente novamente.");
+    if (peopleError || relationError || feedError || likeError || commentError) setError("Não foi possível carregar todas as áreas sociais. Confira se seu perfil está público e tente novamente.");
     const peopleRows = (people || []) as Profile[];
     const relationRows = (relations || []) as Follow[];
     const postRows = (feed || []) as Post[];
+    const likeData = (likeRows || []) as Like[];
+    const commentData = (commentRows || []) as Comment[];
+    setLikes(likeData);
+    setComments(commentData);
     setProfiles(peopleRows);
     setFollows(relationRows);
     setPosts(postRows);
@@ -84,7 +96,26 @@ export default function SocialPage() {
     else await load();
   }
 
-  async function toggleLike(post: Post) {\n    const existing = likes.find(l => l.post_id === post.id && l.user_id === userId);\n    const result = existing\n      ? await supabase.from("social_post_likes").delete().eq("id", existing.id)\n      : await supabase.from("social_post_likes").insert({ post_id: post.id, user_id: userId });\n    if (result.error) setError(result.error.code === "23505" ? "Você já curtiu esta publicação." : "Não foi possível registrar sua curtida.");\n    else await load();\n  }\n\n  async function publishComment(post: Post) {\n    const value = (commentDrafts[post.id] || "").trim();\n    if (!value) return;\n    setCommenting(post.id); setError("");\n    const { error: commentError } = await supabase.from("social_post_comments").insert({ post_id: post.id, user_id: userId, body: value });\n    if (commentError) setError("Não foi possível publicar o comentário.");\n    else { setCommentDrafts(current => ({ ...current, [post.id]: "" })); await load(); }\n    setCommenting("");\n  }\n\n  async function publish(event: FormEvent<HTMLFormElement>) {
+  async function toggleLike(post: Post) {
+    const existing = likes.find(l => l.post_id === post.id && l.user_id === userId);
+    const result = existing
+      ? await supabase.from("social_post_likes").delete().eq("id", existing.id)
+      : await supabase.from("social_post_likes").insert({ post_id: post.id, user_id: userId });
+    if (result.error) setError(result.error.code === "23505" ? "Você já curtiu esta publicação." : "Não foi possível registrar sua curtida.");
+    else await load();
+  }
+
+  async function publishComment(post: Post) {
+    const value = (commentDrafts[post.id] || "").trim();
+    if (!value) return;
+    setCommenting(post.id); setError("");
+    const { error: commentError } = await supabase.from("social_post_comments").insert({ post_id: post.id, user_id: userId, body: value });
+    if (commentError) setError("Não foi possível publicar o comentário.");
+    else { setCommentDrafts(current => ({ ...current, [post.id]: "" })); await load(); }
+    setCommenting("");
+  }
+
+  async function publish(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!body.trim()) return;
     setPosting(true); setError(""); setNotice("");
