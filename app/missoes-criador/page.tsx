@@ -6,7 +6,8 @@ import { supabase } from "@/lib/supabase";
 
 type Post={id:string;user_id:string;body:string;created_at:string};
 type Relation={id:string;follower_id:string;following_id:string;created_at?:string};
-type Like={id:string;post_id:string;user_id:string;created_at?:string};\ntype Reward={id:string;mission_key:string;reward_kind:"EMBLEMA"|"TÍTULO";reward_id:string;week_start:string;claimed_at:string};
+type Like={id:string;post_id:string;user_id:string;created_at?:string};
+type Reward={id:string;mission_key:string;reward_kind:"EMBLEMA"|"TÍTULO";reward_id:string;week_start:string;claimed_at:string};
 const marker="〔LOOTIX COMBO〕";
 const missions=[
  {id:"publish3",icon:"🧩",title:"ARTISTA DA ILHA",description:"Publique 3 combos na Combo Community nesta semana.",goal:3,reward:"Emblema • Criador em Ação",kind:"posts"},
@@ -20,7 +21,10 @@ export default function CreatorMissionsPage(){
  const [username,setUsername]=useState("");
  const [posts,setPosts]=useState<Post[]>([]);
  const [likes,setLikes]=useState<Like[]>([]);
- const [follows,setFollows]=useState<Relation[]>([]);\n const [rewards,setRewards]=useState<Reward[]>([]);\n const [claiming,setClaiming]=useState("");\n const [notice,setNotice]=useState("");
+ const [follows,setFollows]=useState<Relation[]>([]);
+ const [rewards,setRewards]=useState<Reward[]>([]);
+ const [claiming,setClaiming]=useState("");
+ const [notice,setNotice]=useState("");
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState("");
  const [week,setWeek]=useState("");
@@ -42,7 +46,10 @@ export default function CreatorMissionsPage(){
  }load();return()=>{active=false};},[router]);
  const stats=useMemo(()=>({posts:posts.length,likes:likes.filter(l=>posts.some(p=>p.id===l.post_id)).length,followers:follows.length}),[posts,likes,follows]);
  const progress=(kind:string)=>kind==="posts"?stats.posts:kind==="likes"?stats.likes:stats.followers;
- const completed=missions.filter(m=>progress(m.kind)>=m.goal).length;\n const currentWeek=week?week.slice(0,10):"";\n const claimed=(id:string)=>rewards.some(r=>r.mission_key===id&&r.week_start===currentWeek);\n async function claim(id:string){setClaiming(id);setError("");setNotice("");const {data,error:e}=await supabase.rpc("claim_creator_mission",{p_mission_key:id});if(e){setError("Não foi possível resgatar agora. Atualize e tente novamente.");}else{const result=Array.isArray(data)?data[0]:data;if(result?.status==="claimed"){setNotice("Recompensa resgatada! Ela já está no seu inventário de criador.");const {data:rows}=await supabase.from("user_creator_rewards").select("id,mission_key,reward_kind,reward_id,week_start,claimed_at").eq("user_id",(await supabase.auth.getUser()).data.user?.id||"").order("claimed_at",{ascending:false});setRewards((rows||[]) as Reward[]);}else if(result?.status==="already_claimed"){setNotice("Você já resgatou esta recompensa nesta semana.");}else if(result?.status==="not_completed"){setError("Missão ainda não concluída. Progresso confirmado no servidor: "+result.progress+"/"+result.goal+".");}else{setError("Não foi possível confirmar o resgate.");}}setClaiming("");}
+ const completed=missions.filter(m=>progress(m.kind)>=m.goal).length;
+ const currentWeek=week?week.slice(0,10):"";
+ const claimed=(id:string)=>rewards.some(r=>r.mission_key===id&&r.week_start===currentWeek);
+ async function claim(id:string){setClaiming(id);setError("");setNotice("");const {data,error:e}=await supabase.rpc("claim_creator_mission",{p_mission_key:id});if(e){setError("Não foi possível resgatar agora. Atualize e tente novamente.");}else{const result=Array.isArray(data)?data[0]:data;if(result?.status==="claimed"){setNotice("Recompensa resgatada! Ela já está no seu inventário de criador.");const {data:rows}=await supabase.from("user_creator_rewards").select("id,mission_key,reward_kind,reward_id,week_start,claimed_at").eq("user_id",(await supabase.auth.getUser()).data.user?.id||"").order("claimed_at",{ascending:false});setRewards((rows||[]) as Reward[]);}else if(result?.status==="already_claimed"){setNotice("Você já resgatou esta recompensa nesta semana.");}else if(result?.status==="not_completed"){setError("Missão ainda não concluída. Progresso confirmado no servidor: "+result.progress+"/"+result.goal+".");}else{setError("Não foi possível confirmar o resgate.");}}setClaiming("");}
  const start=week?new Date(week):new Date();
  const end=new Date(start);end.setDate(end.getDate()+7);
  const dateRange=start.toLocaleDateString("pt-BR",{day:"2-digit",month:"short"})+" – "+new Date(end.getTime()-86400000).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});
