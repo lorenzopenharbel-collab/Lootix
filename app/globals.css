@@ -591,3 +591,46 @@
 .progress-links { display:flex;flex-wrap:wrap;gap:.8rem; }
 .progress-links>a { padding:.9rem 1rem;border:1px solid #34465b;border-radius:8px;background:#101a2a; }
 @media(max-width:760px) { .progress-mission-grid { grid-template-columns:1fr; } .progress-next { align-items:flex-start;flex-direction:column; } }
+
+
+/* LOOTIX team showdowns */
+.showdown-hero,.showdown-create,.showdown-board{width:calc(100% - 2rem);max-width:1200px;margin:3rem auto}
+.showdown-hero{padding:clamp(1.5rem,5vw,3.5rem);border:1px solid #3a512e;border-radius:18px;background:radial-gradient(circle at 85% 12%,#2b4327,#101a2a 60%)}
+.showdown-hero h1{margin:1rem 0;font-size:clamp(2.8rem,8vw,6rem);line-height:.94;letter-spacing:-.06em}
+.showdown-hero h1 span,.showdown-create h2 span,.showdown-board h2 span{color:#a7f432}
+.showdown-hero>p,.showdown-create p{max-width:680px;color:#b1bfd0;line-height:1.65}
+.showdown-stats{display:flex;align-items:center;flex-wrap:wrap;gap:2rem;margin-top:2rem}
+.showdown-stats>div{display:grid;gap:.2rem}
+.showdown-stats b{color:#a7f432;font-size:2rem}
+.showdown-stats span,.showdown-stats a{color:#9eacbf;font-size:.62rem;font-weight:900}
+.showdown-stats a{color:#a7f432}
+.showdown-feedback{width:calc(100% - 2rem);max-width:1200px;margin:1rem auto;padding:.9rem 1rem;border:1px solid #58753a;border-radius:8px;background:#17251c;color:#c9f69c;font-size:.8rem}
+.showdown-create{display:grid;grid-template-columns:.7fr 1.3fr;gap:2rem;padding:1.5rem;border:1px solid #34465b;border-radius:14px;background:#101a2a}
+.showdown-create h2,.showdown-board h2{margin:.5rem 0;font-size:clamp(1.8rem,4vw,3rem)}
+.showdown-create form{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.showdown-create label{display:grid;gap:.4rem;color:#aebbd0;font-size:.65rem;font-weight:900}
+.showdown-create input,.showdown-create select,.showdown-create textarea{width:100%;padding:.8rem;border:1px solid #34445b;border-radius:7px;background:#0d1726;color:#f4f7fb;font:inherit;font-size:.85rem}
+.showdown-create label:nth-child(3),.showdown-create label:nth-child(4){grid-column:1/-1}
+.showdown-create form button{padding:.9rem 1rem;border:1px solid #a7f432;border-radius:6px;background:#a7f432;color:#10170c;font-size:.68rem;font-weight:950;cursor:pointer}
+.showdown-create form button:disabled{opacity:.55;cursor:not-allowed}
+.showdown-empty{align-self:center;padding:1.2rem;border:1px dashed #43546a;border-radius:9px;color:#aebbd0;font-size:.82rem;line-height:1.7}
+.showdown-empty a{display:block;margin-top:.6rem;color:#a7f432;font-weight:900}
+.showdown-board h3{margin:2rem 0 .8rem;color:#a7f432;font-size:.75rem;letter-spacing:1px}
+.showdown-muted{color:#8f9fb4;font-size:.8rem}
+.showdown-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.showdown-card{padding:1.1rem;border:1px solid #2c3b50;border-radius:12px;background:#101a2a}
+.showdown-vs{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.showdown-vs b{max-width:42%;font-size:.82rem;overflow-wrap:anywhere}
+.showdown-vs span{color:#a7f432;font-family:'Barlow Condensed';font-size:1.3rem;font-weight:900}
+.showdown-card>p{margin:.8rem 0;color:#b1bfd0;font-size:.78rem;line-height:1.5}
+.showdown-card>small{display:block;margin-bottom:.8rem;color:#91a0b5;font-size:.62rem}
+.showdown-card-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
+.showdown-status{display:inline-block;padding:.45rem .6rem;border:1px solid #526176;border-radius:5px;color:#aebbd0;font-size:.57rem;font-weight:950}
+.showdown-status.accepted{border-color:#557c35;color:#b9ed80}
+.showdown-status.declined{border-color:#754747;color:#ffaaaa}
+.showdown-status.pending{border-color:#7b6938;color:#f3d58a}
+.showdown-card-bottom>div{display:flex;gap:.45rem}
+.showdown-card-bottom button{padding:.55rem .7rem;border:1px solid #a7f432;border-radius:5px;background:#a7f432;color:#10170c;font-size:.6rem;font-weight:950;cursor:pointer}
+.showdown-card-bottom button.decline{border-color:#53647a;background:transparent;color:#cbd5e1}
+@media(max-width:850px){.showdown-create{grid-template-columns:1fr}}
+@media(max-width:620px){.showdown-create form,.showdown-list{grid-template-columns:1fr}.showdown-create label:nth-child(3),.showdown-create label:nth-child(4){grid-column:auto}.showdown-stats{gap:1rem}.showdown-card-bottom{align-items:flex-start;flex-direction:column}}
