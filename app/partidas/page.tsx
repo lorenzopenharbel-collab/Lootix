@@ -20,6 +20,17 @@ export default function MatchCenterPage(){
  useEffect(()=>{if(ready){try{localStorage.setItem(KEY,JSON.stringify(matches));}catch{}}},[matches,ready]);
  const stats=useMemo(()=>({played:matches.length,wins:matches.filter(m=>m.result==="Vitória Royale").length,elims:matches.reduce((n,m)=>n+m.eliminations,0),avg:matches.length?matches.reduce((n,m)=>n+m.placement,0)/matches.length:0}),[matches]);
  const visible=matches.filter(m=>filter==="Todas"||m.result===filter).sort((a,b)=>b.date.localeCompare(a.date));
+ const analytics=useMemo(()=>{
+  const recent=[...matches].sort((a,b)=>a.date.localeCompare(b.date)).slice(-7);
+  const maxElims=Math.max(1,...recent.map(m=>m.eliminations));
+  const landings=matches.reduce<Record<string,number>>((acc,m)=>{const key=m.landing.trim();if(key)acc[key]=(acc[key]||0)+1;return acc;},{});
+  const bestLanding=Object.entries(landings).sort((a,b)=>b[1]-a[1])[0];
+  const bestElims=Math.max(0,...matches.map(m=>m.eliminations));
+  const bestPlacement=matches.length?Math.min(...matches.map(m=>m.placement)):0;
+  const modeCounts=matches.reduce<Record<string,number>>((acc,m)=>{acc[m.mode]=(acc[m.mode]||0)+1;return acc;},{});
+  const topMode=Object.entries(modeCounts).sort((a,b)=>b[1]-a[1])[0];
+  return {recent,maxElims,bestLanding,bestElims,bestPlacement,topMode};
+ },[matches]);
  function addMatch(e:FormEvent){e.preventDefault();const p=Math.max(1,Math.min(100,Number(placement)||1));const k=Math.max(0,Math.min(99,Number(eliminations)||0));setMatches(current=>[{id:Date.now().toString(),date,mode,result,placement:p,eliminations:k,landing:landing.trim(),notes:notes.trim()},...current]);setLanding("");setNotes("");}
  function removeMatch(id:string){setMatches(current=>current.filter(m=>m.id!==id));}
  function exportHistory(){const blob=new Blob([JSON.stringify(matches,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="lootix-historico-de-partidas.json";a.click();URL.revokeObjectURL(url);}
@@ -31,6 +42,18 @@ export default function MatchCenterPage(){
    <article className="match-stat"><small>VITÓRIAS ROYALE</small><strong>{stats.wins}</strong><span>{stats.played?Math.round(stats.wins/stats.played*100):0}% das partidas</span></article>
    <article className="match-stat"><small>ELIMINAÇÕES</small><strong>{stats.elims}</strong><span>Média {stats.played?(stats.elims/stats.played).toFixed(1):"0.0"} por partida</span></article>
    <article className="match-stat"><small>COLOCAÇÃO MÉDIA</small><strong>{stats.played?stats.avg.toFixed(1):"—"}</strong><span>Quanto menor, melhor</span></article>
+  </section>
+  <section className="match-analytics">
+   <div className="match-analytics-title"><div><div className="eyebrow">LOOTIX PLAYER ANALYTICS</div><h2>SEUS NÚMEROS. <span>SUA EVOLUÇÃO.</span></h2></div><span className="analytics-period">ÚLTIMAS {analytics.recent.length} PARTIDAS REGISTRADAS</span></div>
+   <div className="analytics-grid">
+    <article className="analytics-chart"><div className="analytics-card-head"><strong>ELIMINAÇÕES POR PARTIDA</strong><small>RECORTE DAS 7 MAIS RECENTES</small></div>
+     {analytics.recent.length?<div className="analytics-bars">{analytics.recent.map((m,i)=><div className="analytics-bar-item" key={m.id}><strong>{m.eliminations}</strong><div className="analytics-bar-track"><span style={{height:(Math.max(6,m.eliminations/analytics.maxElims*100))+"%"}}/></div><small>{new Date(m.date+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}</small></div>)}</div>:<div className="analytics-no-data">Registre partidas para visualizar seu gráfico.</div>}
+    </article>
+    <article className="analytics-records"><div className="analytics-card-head"><strong>RECORDES PESSOAIS</strong><small>BASEADO NO SEU HISTÓRICO</small></div><div className="analytics-record-grid"><div><small>MAIS ELIMINAÇÕES</small><b>{matches.length?analytics.bestElims:"—"}</b></div><div><small>MELHOR COLOCAÇÃO</small><b>{matches.length?"#"+analytics.bestPlacement:"—"}</b></div><div><small>MODO MAIS JOGADO</small><b className="analytics-mode">{analytics.topMode?.[0]||"—"}</b></div></div></article>
+    <article className="analytics-landings"><div className="analytics-card-head"><strong>SEUS LOCAIS DE POUSO</strong><small>POPULARIDADE NO SEU HISTÓRICO</small></div>
+     {analytics.bestLanding?<><div className="landing-top"><span>⌖</span><div><small>SEU POUSO MAIS REGISTRADO</small><b>{analytics.bestLanding[0]}</b></div><strong>{analytics.bestLanding[1]}×</strong></div><div className="landing-list">{Object.entries(matches.reduce<Record<string,number>>((acc,m)=>{if(m.landing.trim())acc[m.landing.trim()]=(acc[m.landing.trim()]||0)+1;return acc;},{})).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([name,count])=><div key={name}><span>{name}</span><b>{count}×</b></div>)}</div></>:<div className="analytics-no-data">Adicione o local de pouso ao registrar uma partida para descobrir seus favoritos.</div>}
+    </article>
+   </div>
   </section>
   <div className="match-columns">
    <form className="match-form" onSubmit={addMatch}><div className="eyebrow">NOVA PARTIDA</div><h2>REGISTRAR <span>RESULTADO.</span></h2>
