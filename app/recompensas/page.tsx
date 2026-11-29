@@ -1,0 +1,50 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase";
+
+type OwnedItem = { id: string; type: string };
+const catalog = [
+  { id: "starter", icon: "🪙", name: "Emblema de Chegada", kind: "EMBLEMA", requirement: "Adicione 1 cosmético à coleção.", test: (items: OwnedItem[]) => items.length >= 1 },
+  { id: "explorer", icon: "🎒", name: "Explorador", kind: "TÍTULO", requirement: "Adicione 10 cosméticos.", test: (items: OwnedItem[]) => items.length >= 10 },
+  { id: "ice-frame", icon: "🧊", name: "Moldura Congelada", kind: "MOLDURA", requirement: "Adicione 25 cosméticos.", test: (items: OwnedItem[]) => items.length >= 25 },
+  { id: "crystal", icon: "💎", name: "Cristal Raro", kind: "EMBLEMA", requirement: "Adicione 50 cosméticos.", test: (items: OwnedItem[]) => items.length >= 50 },
+  { id: "veteran", icon: "👑", name: "Veterano da Ilha", kind: "TÍTULO", requirement: "Adicione 100 cosméticos.", test: (items: OwnedItem[]) => items.length >= 100 },
+  { id: "versatile", icon: "🌈", name: "Coleção Versátil", kind: "EMBLEMA", requirement: "Tenha itens de 3 categorias.", test: (items: OwnedItem[]) => new Set(items.map(item => item.type)).size >= 3 },
+  { id: "legend", icon: "🏆", name: "Lenda da Temporada", kind: "TÍTULO", requirement: "Alcance 50 itens na coleção.", test: (items: OwnedItem[]) => items.length >= 50 },
+  { id: "flame", icon: "🔥", name: "Chama Lendária", kind: "EMBLEMA", requirement: "Alcance 75 itens na coleção.", test: (items: OwnedItem[]) => items.length >= 75 }
+];
+
+export default function RewardsInventoryPage() {
+  const router = useRouter();
+  const [items, setItems] = useState<OwnedItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) { router.replace("/conta"); return; }
+      const { data, error: dbError } = await supabase.from("user_cosmetics").select("id,type");
+      if (!active) return;
+      if (dbError) setError("Não foi possível carregar seu inventário de recompensas.");
+      else setItems((data || []) as OwnedItem[]);
+      setLoading(false);
+    }
+    load();
+    return () => { active = false; };
+  }, [router]);
+  const rewards = useMemo(() => catalog.map(item => ({ ...item, unlocked: item.test(items) })), [items]);
+  const unlocked = rewards.filter(item => item.unlocked);
+  return <main className="profile-page reward-inventory-page">
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/perfil">MEU PERFIL</a><a href="/conquistas">CONQUISTAS</a><a href="/temporadas">TEMPORADAS</a></div></header>
+    <section className="reward-inventory-hero"><div className="eyebrow">CENTRAL DE RECOMPENSAS LOOTIX</div><h1>SEU LOOT.<br/><span>SUA IDENTIDADE.</span></h1><p>Seu inventário reúne os emblemas, títulos e molduras liberados pelo progresso da sua coleção.</p><div className="reward-inventory-count"><strong>{unlocked.length}<small> / {rewards.length}</small></strong><span>RECOMPENSAS DESBLOQUEADAS</span></div></section>
+    {loading ? <div className="catalog-state">CARREGANDO INVENTÁRIO...</div> : error ? <div className="catalog-state" role="alert">{error}</div> : <>
+      <section className="reward-inventory-section"><div className="reward-inventory-heading"><div><div className="eyebrow">SUA VITRINE</div><h2>DESBLOQUEADAS <span>({unlocked.length})</span></h2></div><a href="/perfil">EDITAR PERFIL ↗</a></div><div className="reward-inventory-grid">{rewards.filter(item => item.unlocked).map(item => <article className="reward-inventory-card unlocked" key={item.id}><div className="reward-inventory-icon">{item.icon}</div><small>{item.kind}</small><h3>{item.name}</h3><span>LIBERADA</span></article>)}</div>{unlocked.length === 0 && <p className="reward-inventory-empty">Sua primeira recompensa aparecerá aqui quando você adicionar um cosmético à coleção.</p>}</section>
+      <section className="reward-inventory-section locked-reward-section"><div className="eyebrow">PRÓXIMOS OBJETIVOS</div><h2>AINDA <span>BLOQUEADAS.</span></h2><div className="reward-inventory-grid">{rewards.filter(item => !item.unlocked).map(item => <article className="reward-inventory-card locked" key={item.id}><div className="reward-inventory-icon">🔒</div><small>{item.kind}</small><h3>{item.name}</h3><p>{item.requirement}</p></article>)}</div></section>
+    </>}
+    <div className="season-links"><a href="/cosmeticos">EXPLORAR COSMÉTICOS ↗</a><a href="/minha-colecao">MINHA COLEÇÃO ↗</a><a href="/temporadas">PASSE DA TEMPORADA ↗</a></div>
+    <footer className="catalog-footer">LOOTIX • Recompensas comunitárias calculadas com base na coleção da plataforma. Não são itens oficiais do Fortnite.</footer>
+  </main>;
+}
