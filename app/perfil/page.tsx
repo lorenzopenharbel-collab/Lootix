@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
-type Profile = { user_id: string; username: string; display_name: string; bio: string; is_public: boolean; avatar_url?: string | null };
+type Profile = { user_id: string; username: string; display_name: string; bio: string; is_public: boolean; avatar_url?: string | null; profile_theme?: string; banner_style?: string; showcase_cosmetic_ids?: string[] };
 type SkinOption = { id: string; name: string; image: string };
 
 export default function ProfileSettingsPage() {
@@ -15,6 +15,9 @@ export default function ProfileSettingsPage() {
   const [displayName, setDisplayName] = useState("");
   const [bio, setBio] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
+  const [profileTheme, setProfileTheme] = useState("classic");
+  const [bannerStyle, setBannerStyle] = useState("kevin");
+  const [showcaseIds, setShowcaseIds] = useState<string[]>([]);
   const [skins, setSkins] = useState<SkinOption[]>([]);
   const [skinsLoading, setSkinsLoading] = useState(true);
   const [isPublic, setIsPublic] = useState(false);
@@ -49,6 +52,9 @@ export default function ProfileSettingsPage() {
         setDisplayName(profile.display_name || "");
         setBio(profile.bio || "");
         setAvatarUrl(profile.avatar_url || "");
+        setProfileTheme(profile.profile_theme || "classic");
+        setBannerStyle(profile.banner_style || "kevin");
+        setShowcaseIds(profile.showcase_cosmetic_ids || []);
         setIsPublic(profile.is_public);
         setSaved(true);
       } else {
@@ -104,6 +110,13 @@ export default function ProfileSettingsPage() {
         <label>NOME DE USUÁRIO <small>Será usado no link público do seu perfil.</small><div className="username-input"><span>@</span><input value={username} onChange={e => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0,20))} minLength={3} maxLength={20} pattern="[a-z0-9_]{3,20}" required placeholder="seunome"/></div></label>
         <label>NOME DE EXIBIÇÃO<input value={displayName} onChange={e => setDisplayName(e.target.value.slice(0,40))} maxLength={40} placeholder="Como quer aparecer"/></label>
         <label>BIO <small>Conte um pouco sobre você (até 160 caracteres).</small><textarea value={bio} onChange={e => setBio(e.target.value.slice(0,160))} maxLength={160} rows={3} placeholder="Meu objetivo é completar a coleção..."/></label>
+        <section className="profile-customizer">
+          <div className="eyebrow">PERSONALIZAÇÃO AVANÇADA</div><h2>SEU CARTÃO <span>DE JOGADOR.</span></h2>
+          <p>Escolha uma identidade visual e destaque até três skins da sua coleção no perfil público.</p>
+          <label>TEMA DO CARTÃO<select value={profileTheme} onChange={e => setProfileTheme(e.target.value)}><option value="classic">Clássico LOOTIX</option><option value="ice">Gelo</option><option value="lava">Lava</option><option value="slurp">Slurp</option></select></label>
+          <label>BANNER DO PERFIL<select value={bannerStyle} onChange={e => setBannerStyle(e.target.value)}><option value="kevin">Cubo Kevin</option><option value="frozen">Horizonte congelado</option><option value="storm">Tempestade</option><option value="tropical">Paraíso tropical</option></select></label>
+          <div className="showcase-picker"><b>VITRINE DE SKINS <small>{showcaseIds.length}/3 selecionadas</small></b><div className="showcase-picker-grid">{skins.filter(skin => showcaseIds.includes(skin.id)).map(skin => <button type="button" key={skin.id} className="showcase-picked" onClick={() => setShowcaseIds(ids => ids.filter(id => id !== skin.id))}><img src={skin.image} alt=""/><span>× {skin.name}</span></button>)}</div><small>Selecione as skins que já adicionou à sua coleção:</small><div className="showcase-picker-grid">{skins.filter(skin => !showcaseIds.includes(skin.id)).slice(0, 120).map(skin => <button type="button" key={skin.id} className="showcase-option" disabled={showcaseIds.length >= 3} onClick={() => setShowcaseIds(ids => [...ids, skin.id])} title={skin.name}><img src={skin.image} alt=""/><span>{skin.name}</span></button>)}</div></div>
+        </section>
         <label className="public-toggle"><input type="checkbox" checked={isPublic} onChange={e => setIsPublic(e.target.checked)}/><span><b>PERFIL PÚBLICO</b><small>Quando ativado, qualquer pessoa com seu link poderá ver seu perfil e os itens da sua coleção.</small></span></label>
         <button className="account-submit" type="submit" disabled={saving}>{saving ? "SALVANDO..." : "SALVAR PERFIL →"}</button>
       </form>
