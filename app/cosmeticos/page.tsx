@@ -15,6 +15,8 @@ export default function CosmeticsPage() {
   const router = useRouter();
   const [items,setItems] = useState<Cosmetic[]>([]);
   const [owned,setOwned] = useState<Set<string>>(new Set());
+  const [favorites,setFavorites] = useState<Set<string>>(new Set());
+  const [busyFavorite,setBusyFavorite] = useState("");
   const [userId,setUserId] = useState<string | null>(null);
   const [category,setCategory] = useState("all");
   const [query,setQuery] = useState("");
@@ -34,8 +36,14 @@ export default function CosmeticsPage() {
       if (!active) return;
       if (data.user) {
         setUserId(data.user.id);
-        const { data: saved } = await supabase.from("user_cosmetics").select("cosmetic_id");
-        if (active) setOwned(new Set((saved || []).map(row => row.cosmetic_id)));
+        const [{ data: saved }, { data: savedFavorites }] = await Promise.all([
+          supabase.from("user_cosmetics").select("cosmetic_id"),
+          supabase.from("user_favorite_cosmetics").select("cosmetic_id")
+        ]);
+        if (active) {
+          setOwned(new Set((saved || []).map(row => row.cosmetic_id)));
+          setFavorites(new Set((savedFavorites || []).map(row => row.cosmetic_id)));
+        }
       }
     });
     return () => { active = false; };
@@ -47,6 +55,27 @@ export default function CosmeticsPage() {
     item.name.toLowerCase().includes(query.toLowerCase()) &&
     (rarity === "all" || item.rarity?.value === rarity)
   ), [items,category,query,rarity]);
+
+  async function toggleFavorite(item: Cosmetic) {
+    if (!userId) { router.push("/conta"); return; }
+    setBusyFavorite(item.id);
+    const isFavorite = favorites.has(item.id);
+    if (isFavorite) {
+      const { error: deleteError } = await supabase.from("user_favorite_cosmetics").delete().eq("cosmetic_id", item.id);
+      if (deleteError) setError(deleteError.message);
+      else setFavorites(current => { const next = new Set(current); next.delete(item.id); return next; });
+    } else {
+      const type = item.type?.value || "other";
+      const { error: insertError } = await supabase.from("user_favorite_cosmetics").insert({
+        user_id: userId, cosmetic_id: item.id, name: item.name,
+        type, rarity: rarityNames[item.rarity?.value || ""] || item.rarity?.displayValue || null,
+        image_url: item.images?.featured || item.images?.icon || item.images?.smallIcon || null
+      });
+      if (insertError) setError(insertError.message);
+      else setFavorites(current => new Set(current).add(item.id));
+    }
+    setBusyFavorite("");
+  }
 
   async function toggleOwned(item: Cosmetic) {
     if (!userId) { router.push("/conta"); return; }
@@ -72,7 +101,7 @@ export default function CosmeticsPage() {
   }
 
   return <main className="catalog-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO ({owned.size})</a><a href="/conta">{userId ? "CONTA" : "ENTRAR"}</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO ({owned.size})</a><a href="/favoritos">FAVORITOS ({favorites.size})</a><a href="/conta">{userId ? "CONTA" : "ENTRAR"}</a></div></header>
     <section className="catalog-hero"><div className="eyebrow">CATÁLOGO COMPLETO • FORTNITE</div><h1>SEU LOOT.<br/><span>SUA HISTÓRIA.</span></h1><p>Explore skins, picaretas, acessórios, asas-deltas, emotes e envelopamentos. Toque em “TENHO” para salvar cada item na sua coleção pessoal.</p></section>
     <div className="catalog-toolbar"><input className="catalog-search" value={query} onChange={e => {setQuery(e.target.value);setVisible(60);}} placeholder="Buscar cosmético pelo nome..."/><select className="catalog-select" value={rarity} onChange={e => {setRarity(e.target.value);setVisible(60);}}><option value="all">Todas as raridades</option>{rarities.map(value => <option key={value} value={value}>{rarityNames[value] || value}</option>)}</select></div>
     <div className="collection-filters catalog-category-filters">{categories.map(cat => <button key={cat.id} className={category === cat.id ? "active" : ""} onClick={() => {setCategory(cat.id);setRarity("all");setVisible(60);}}>{cat.label}</button>)}</div>
@@ -86,7 +115,7 @@ export default function CosmeticsPage() {
       const rarityLabel = rarityNames[item.rarity?.value || ""] || item.rarity?.displayValue || "Cosmético";
       return <article className="cosmetic-card" key={item.id}>
         <div className="cosmetic-art">{image ? <img src={image} alt={item.name} loading="lazy"/> : <span>🎮</span>}</div>
-        <div className="cosmetic-info"><span className="rarity-label">{rarityLabel}</span><h3 title={item.name}>{item.name}</h3><p>{item.type?.displayValue || item.type?.value || "Cosmético"}</p><button className={"owned-button " + (isOwned ? "is-owned" : "")} disabled={busyId === item.id} onClick={() => toggleOwned(item)}>{busyId === item.id ? "SALVANDO..." : isOwned ? "✓ TENHO ESTE ITEM" : "＋ TENHO ESTE ITEM"}</button></div>
+        <div className="cosmetic-info"><span className="rarity-label">{rarityLabel}</span><h3 title={item.name}>{item.name}</h3><p>{item.type?.displayValue || item.type?.value || "Cosmético"}</p><button className={"favorite-button " + (favorites.has(item.id) ? "is-favorite" : "")} disabled={busyFavorite === item.id} onClick={() => toggleFavorite(item)} aria-label={favorites.has(item.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}>{busyFavorite === item.id ? "..." : favorites.has(item.id) ? "★ FAVORITO" : "☆ FAVORITAR"}</button><button className={"owned-button " + (isOwned ? "is-owned" : "")} disabled={busyId === item.id} onClick={() => toggleOwned(item)}>{busyId === item.id ? "SALVANDO..." : isOwned ? "✓ TENHO ESTE ITEM" : "＋ TENHO ESTE ITEM"}</button></div>
       </article>;
     })}</section>
     {!loading && filtered.length > visible && <div className="catalog-load"><button onClick={() => setVisible(value => value + 60)}>CARREGAR MAIS ITENS</button></div>}
