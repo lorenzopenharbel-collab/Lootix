@@ -16,6 +16,14 @@ export default function MapPage() {
   const [routeIds, setRouteIds] = useState<string[]>([]);
 
   useEffect(() => {
+    try { setFavorites(JSON.parse(localStorage.getItem("lootix-map-favorites") || "[]")); } catch { setFavorites([]); }
+  }, []);
+
+  useEffect(() => {
+    try { localStorage.setItem("lootix-map-favorites", JSON.stringify(favorites)); } catch {}
+  }, [favorites]);
+
+  useEffect(() => {
     fetch("/api/map").then(async response => {
       if (!response.ok) throw new Error("Não foi possível carregar o mapa.");
       setPayload(await response.json());
@@ -53,6 +61,7 @@ export default function MapPage() {
           <div className="map-stage">
             <div className="map-zoom-controls"><button onClick={()=>setZoom(value=>Math.min(2.5,Number((value+0.25).toFixed(2))))} aria-label="Aumentar zoom">+</button><span>{Math.round(zoom*100)}%</span><button onClick={()=>setZoom(value=>Math.max(1,Number((value-0.25).toFixed(2))))} aria-label="Diminuir zoom" disabled={zoom<=1}>−</button><button onClick={()=>setZoom(1)} aria-label="Redefinir zoom">↺</button></div>
             <div className="map-canvas" style={{transform:"scale("+zoom+")"}}>
+            {image && routePois.length > 1 && <svg className="map-route-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Trajeto planejado"><polyline points={routePois.map(poi=>normalize(poi.location?.x)+","+normalize(poi.location?.y)).join(" ")} fill="none" stroke="#39d5e8" strokeWidth="0.65" strokeDasharray="1.5 1" vectorEffect="non-scaling-stroke" /></svg>}
             {image ? <img className="island-map-image" src={image} alt="Mapa atual do Fortnite" /> : <div className="map-fallback">MAPA INDISPONÍVEL</div>}
             {image && filtered.map((poi, index) => {
               const x = normalize(poi.location?.x);
