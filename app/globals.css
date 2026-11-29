@@ -1288,3 +1288,40 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .clan-customizer-save span{font-size:10px;color:var(--accent);font-weight:800}
 .clan-customizer-save button:disabled{opacity:.6;cursor:wait}
 @media(max-width:650px){.clan-customizer-panel{padding:16px}.clan-customizer-heading{align-items:flex-start;flex-direction:column}.clan-customizer-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.clan-banner-preview{padding:15px;gap:13px}.clan-customizer-preview-crest{width:65px;height:75px;flex-basis:65px}.clan-banner-preview strong{font-size:19px}.clan-customizer-save{align-items:stretch;flex-direction:column}.clan-customizer-save button{width:100%}}
+
+
+/* LOOTIX CLAN PROFILE 2.0 */
+.clan-profile-cover{position:relative;min-height:190px;margin:22px 0 0;padding:28px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid;border-radius:18px;overflow:hidden;background-size:24px 24px}
+.clan-profile-cover.banner-grid{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+.clan-profile-cover.banner-stripes{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 16px)}
+.clan-profile-cover.banner-energy{background-image:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.06) 36%,transparent 39%),radial-gradient(ellipse at 85% 50%,rgba(165,240,75,.12),transparent 55%)}
+.clan-profile-cover.banner-stealth{background-image:linear-gradient(120deg,#070c14,#182337 55%,#080d16)}
+.clan-cover-glow{position:absolute;width:340px;height:260px;right:4%;top:-40px;filter:blur(38px);pointer-events:none}
+.clan-cover-brand{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px}
+.clan-cover-brand span{font-size:9px;font-weight:900;letter-spacing:2.8px;color:var(--accent)}
+.clan-cover-brand b{font-family:'Barlow Condensed';font-size:clamp(30px,5vw,48px);line-height:.95;letter-spacing:.6px}
+.clan-cover-brand small{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
+.clan-cover-crest{position:relative;z-index:1;width:112px;height:126px;flex:0 0 112px;border:2px solid;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:rgba(5,10,18,.72);backdrop-filter:blur(8px)}
+.clan-cover-crest span{font-size:32px;line-height:1}
+.clan-cover-crest b{font-family:'Barlow Condensed';font-size:24px}
+.clan-victory-gallery{margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#111b29,#0b121d)}
+.clan-victory-gallery h2{font-family:'Barlow Condensed';font-size:30px;margin:5px 0}
+.clan-victory-gallery h2 span{color:var(--accent)}
+.clan-victory-gallery>p{margin:0 0 18px;color:var(--muted);font-size:12px}
+.clan-victory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.clan-victory-card{min-width:0;padding:18px;border:1px solid rgba(165,240,75,.2);border-radius:12px;background:linear-gradient(150deg,rgba(165,240,75,.08),rgba(7,13,22,.75));display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.clan-victory-trophy{font-size:26px;filter:drop-shadow(0 0 10px rgba(255,194,66,.25))}
+.clan-victory-label{font-size:8px;font-weight:900;letter-spacing:1.4px;color:var(--accent)}
+.clan-victory-card strong{font-size:12px;line-height:1.3}
+.clan-victory-score{display:flex;align-items:center;gap:12px;font-family:'Barlow Condensed';font-size:32px}
+.clan-victory-score b:first-child{color:var(--accent)}
+.clan-victory-score span{color:var(--muted);font-size:20px}
+.clan-victory-card small{font-size:9px;color:var(--muted)}
+.clan-victory-empty{grid-column:1/-1;min-height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;padding:20px}
+.clan-victory-empty:first-letter{font-size:28px}
+.clan-victory-empty b{font-size:10px;letter-spacing:1px;color:#e9eef6}
+.clan-victory-empty span{font-size:11px}
+.clan-roster-player{position:relative}
+.clan-roster-player .clan-player-info{display:flex;flex-direction:column;gap:3px}
+.clan-roster-player .clan-player-info small+small{font-size:8px;opacity:.65}
+@media(max-width:700px){.clan-profile-cover{min-height:150px;padding:20px}.clan-cover-crest{width:78px;height:92px;flex-basis:78px}.clan-cover-crest span{font-size:24px}.clan-cover-crest b{font-size:18px}.clan-victory-gallery{padding:17px}.clan-victory-grid{grid-template-columns:1fr}.clan-victory-card{display:grid;grid-template-columns:36px 1fr auto;align-items:center;text-align:left;gap:5px 10px}.clan-victory-trophy{grid-row:span 3}.clan-victory-label,.clan-victory-card strong,.clan-victory-card small{grid-column:2}.clan-victory-score{grid-column:3;grid-row:1/4}.clan-victory-card small{font-size:8px}}
