@@ -81,7 +81,7 @@ export default function SkinLabPage(){
  const clearBuild=()=>{setSelected(emptyItems());setNotice("BANCADA LIMPA. MONTE UM NOVO COMBO!");setSharedMode(false);};
 
  return <main className="catalog-page skin-lab-page">
-  <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/cosmeticos">CATÁLOGO</a><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/perfil">MEU PERFIL</a></div></header>
+  <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/cosmeticos">CATÁLOGO</a><a href="/combo-community">COMBO COMMUNITY</a><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/perfil">MEU PERFIL</a></div></header>
   <section className="skin-lab-hero"><div className="eyebrow">LOOTIX CREATIVE TOOLS / 001</div><div className="skin-lab-kicker">✦ CUSTOMIZE · COMBINE · COMPARTILHE</div><h1>SKIN <span>LAB.</span></h1><p>Crie combinações com seus cosméticos favoritos e mostre seu estilo para toda a comunidade.</p><div className="skin-lab-hero-stats"><span><b>06</b> SLOTS DE COMBO</span><span><b>∞</b> POSSIBILIDADES</span><span><b>{catalog.length.toLocaleString("pt-BR")}</b> ITENS NO CATÁLOGO</span></div></section>
   {sharedMode&&<div className="skin-lab-shared-banner">✦ VOCÊ ESTÁ VISUALIZANDO UM COMBO COMPARTILHADO. PERSONALIZE E SALVE SUA PRÓPRIA VERSÃO.</div>}
   <div className="skin-lab-workspace">
