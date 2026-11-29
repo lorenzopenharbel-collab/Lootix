@@ -93,7 +93,7 @@ export default function ComparePage() {
       <div className="compare-stats"><div><strong>{comparison.shared.length}</strong><span>EM COMUM</span></div><div><strong>{comparison.mine.length}</strong><span>SÓ VOCÊ TEM</span></div><div><strong>{comparison.theirs.length}</strong><span>SÓ ELE TEM</span></div></div>
       <div className="compare-tabs"><button className={tab==="all"?"active":""} onClick={()=>setTab("all")}>TODOS ({myItems.length + comparison.theirs.length})</button><button className={tab==="shared"?"active":""} onClick={()=>setTab("shared")}>EM COMUM ({comparison.shared.length})</button><button className={tab==="mine"?"active":""} onClick={()=>setTab("mine")}>SÓ MEUS ({comparison.mine.length})</button><button className={tab==="theirs"?"active":""} onClick={()=>setTab("theirs")}>SÓ DELE ({comparison.theirs.length})</button></div>
       {visible.length === 0 ? <div className="catalog-state">Nenhum item nesta categoria.</div> : <div className="cosmetic-grid">{visible.map((item, index) => {
-        const side = " _side" in item ? item._side : "shared";
+        const side = "_side" in item ? item._side : "shared";
         return <article className="cosmetic-card" key={item.cosmetic_id + side}><div className="cosmetic-art">{item.image_url ? <img src={item.image_url} alt={item.name} loading="lazy"/> : <span>🎮</span>}</div><div className="cosmetic-info"><span className="rarity-label">{side === "shared" ? "EM COMUM" : side === "mine" ? "SÓ VOCÊ TEM" : "SÓ " + (other.display_name || other.username).toUpperCase() + " TEM"}</span><h3>{item.name}</h3>{item.rarity && <small>{item.rarity}</small>}</div></article>;
       })}</div>}
     </section>}
