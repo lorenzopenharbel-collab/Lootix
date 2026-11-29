@@ -1504,3 +1504,13 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .catalog-page .catalog-select:focus,.catalog-page .catalog-search:focus{border-color:var(--accent);box-shadow:0 0 0 2px #a6ff0030}
 @media(max-width:760px){.catalog-page .catalog-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-page .catalog-search{grid-column:1/-1;min-width:0}.catalog-page .catalog-select{width:100%;min-width:0;max-width:none}}
 @media(max-width:420px){.catalog-page .catalog-toolbar{grid-template-columns:1fr}.catalog-page .catalog-search{grid-column:auto}}
+
+
+/* LOOTIX WISHLIST UPGRADE */
+.wishlist-share{display:grid;place-items:center;padding:0 20px;min-height:48px;background:#172638;color:#b7ff50;border:1px solid #8bcf35;font:inherit;font-size:9px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.wishlist-share:hover{background:#223a28}
+.wishlist-controls{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wishlist-controls .catalog-select{min-width:170px}
+.wishlist-feedback{margin:10px 0;color:#b7ff50;font-size:12px}
+.wishlist-reset{padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.wishlist-controls{display:grid}.wishlist-controls .catalog-select{width:100%}.wishlist-share{min-height:44px;flex:1}}
