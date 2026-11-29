@@ -15,6 +15,7 @@ const sections = [
   { icon: "⚡", title: "Calculadora de XP", desc: "Calcule quanto falta para alcançar seu próximo objetivo.", href: "#xp", tag: "FERRAMENTA" },
   { icon: "📅", title: "Agenda", desc: "Consulte torneios e sessões competitivas oficiais do Fortnite.", href: "/agenda", tag: "AGENDA OFICIAL" },
   { icon: "🏟️", title: "Eventos", desc: "Acompanhe torneios e organize seu calendário pessoal de eventos.", href: "/eventos", tag: "CALENDÁRIO DA COMUNIDADE" },
+  { icon: "🤝", title: "Amigos", desc: "Veja seus amigos, solicitações e quem está online.", href: "/amigos", tag: "LOOTIX FRIENDS" },
   { icon: "💬", title: "Mensagens", desc: "Converse em particular com outros jogadores da comunidade.", href: "/mensagens", tag: "CHAT LOOTIX" },
   { icon: "👥", title: "LOOTIX Social", desc: "Encontre jogadores, siga perfis e acompanhe o feed da comunidade.", href: "/social", tag: "REDE SOCIAL LOOTIX" },
   { icon: "🛡️", title: "Equipes", desc: "Crie seu esquadrão, encontre jogadores e organize seu time.", href: "/equipes", tag: "COMUNIDADE LOOTIX" },
