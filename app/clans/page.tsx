@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 type Team = { id: string; owner_id: string; name: string; tag: string; description: string; region: string; is_recruiting: boolean; created_at: string; xp: number };
 type Member = { id: string; team_id: string; user_id: string; role: "owner" | "captain" | "officer" | "member"; joined_at: string };
 type PlayerProfile = { user_id: string; username: string; display_name: string };
-type Activity = { id: string; team_id: string; actor_id: string | null; activity_type: "clan_founded" | "member_joined" | "role_changed"; metadata: Record<string, unknown>; created_at: string };
+type Activity = { id: string; team_id: string; actor_id: string | null; activity_type: "clan_founded" | "member_joined" | "role_changed" | "mission_completed"; metadata: Record<string, unknown>; created_at: string };
 
 const regionOptions = ["BR", "NAE", "NAW", "EU", "ASIA", "OCE", "ME", "GLOBAL"];
 
@@ -208,7 +208,7 @@ export default function ClansPage() {
 
     <section className="clans-activity">
       <div className="eyebrow">ACONTECE NA COMUNIDADE</div><h2>MURAL DE <span>ATIVIDADES.</span></h2>
-      {activities.length === 0 ? <p className="clans-activity-empty">As atividades dos clãs aparecerão aqui quando os jogadores começarem a participar.</p> : <div className="clans-activity-list">{activities.map(activity => { const team = teams.find(item => item.id === activity.team_id); const verb = activity.activity_type === "clan_founded" ? "fundou o clã" : activity.activity_type === "member_joined" ? "entrou no clã" : "atualizou um cargo no clã"; return <div className="clans-activity-item" key={activity.id}><span className="clans-activity-icon">{activity.activity_type === "clan_founded" ? "🛡️" : activity.activity_type === "member_joined" ? "⚡" : "🎖️"}</span><div><b>{activity.actor_id ? profileName(activity.actor_id) : "Jogador LOOTIX"}</b> {verb} <strong>{team ? "[" + team.tag + "] " + team.name : "um clã"}</strong><small>{new Date(activity.created_at).toLocaleString("pt-BR")}</small></div>{Number(activity.metadata?.xp || 0) > 0 && <em>+{Number(activity.metadata.xp)} XP</em>}</div>; })}</div>}
+      {activities.length === 0 ? <p className="clans-activity-empty">As atividades dos clãs aparecerão aqui quando os jogadores começarem a participar.</p> : <div className="clans-activity-list">{activities.map(activity => { const team = teams.find(item => item.id === activity.team_id); const verb = activity.activity_type === "clan_founded" ? "fundou o clã" : activity.activity_type === "member_joined" ? "entrou no clã" : activity.activity_type === "mission_completed" ? "concluiu uma missão do clã" : "atualizou um cargo no clã"; return <div className="clans-activity-item" key={activity.id}><span className="clans-activity-icon">{activity.activity_type === "clan_founded" ? "🛡️" : activity.activity_type === "member_joined" ? "⚡" : activity.activity_type === "mission_completed" ? "🏆" : "🎖️"}</span><div><b>{activity.actor_id ? profileName(activity.actor_id) : "Jogador LOOTIX"}</b> {verb} <strong>{team ? "[" + team.tag + "] " + team.name : "um clã"}</strong><small>{new Date(activity.created_at).toLocaleString("pt-BR")}</small></div>{Number(activity.metadata?.xp || 0) > 0 && <em>+{Number(activity.metadata.xp)} XP</em>}</div>; })}</div>}
     </section>
 
     <section className="teams-directory">
