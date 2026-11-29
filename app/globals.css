@@ -2130,3 +2130,10 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .locker-showcase-card>button{background:transparent;border:1px solid #526176;color:white}
 @media(max-width:850px){.locker-goals{grid-template-columns:1fr}.lootix-live-controls{align-items:flex-start;flex-direction:column}.lootix-live-toggles{width:100%}}
 @media(max-width:560px){.lootix-live-timeline article{grid-template-columns:12px 1fr}.lootix-live-timeline article>a{grid-column:2}.lootix-live-track-form{flex-direction:column}.lootix-live-track-form button{padding:12px}.lootix-live-status{flex-wrap:wrap}.lootix-live-controls{padding:20px 5%}}
+
+
+.lootix-live-alert-banner{max-width:1300px;margin:14px auto;padding:14px 18px;display:flex;align-items:center;gap:14px;background:#1c3021;border:1px solid #a5f04b66;color:#eaf8dc;font-size:11px}
+.lootix-live-alert-banner b{color:var(--accent);white-space:nowrap}
+.lootix-live-alert-banner span{flex:1}
+.lootix-live-alert-banner button{background:transparent;border:1px solid #a5f04b66;color:var(--accent);padding:8px 10px;font-size:8px;font-weight:900;cursor:pointer}
+@media(max-width:560px){.lootix-live-alert-banner{margin:12px 5%;flex-wrap:wrap}.lootix-live-alert-banner span{flex-basis:100%}}
