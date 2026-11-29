@@ -43,6 +43,8 @@ export default function MapPage() {
       {!loading && !error && (
         <section className="map-layout">
           <div className="map-stage">
+            <div className="map-zoom-controls"><button onClick={()=>setZoom(value=>Math.min(2.5,Number((value+0.25).toFixed(2))))} aria-label="Aumentar zoom">+</button><span>{Math.round(zoom*100)}%</span><button onClick={()=>setZoom(value=>Math.max(1,Number((value-0.25).toFixed(2))))} aria-label="Diminuir zoom" disabled={zoom<=1}>−</button><button onClick={()=>setZoom(1)} aria-label="Redefinir zoom">↺</button></div>
+            <div className="map-canvas" style={{transform:"scale("+zoom+")"}}>
             {image ? <img className="island-map-image" src={image} alt="Mapa atual do Fortnite" /> : <div className="map-fallback">MAPA INDISPONÍVEL</div>}
             {image && filtered.map((poi, index) => {
               const x = normalize(poi.location?.x);
@@ -50,6 +52,7 @@ export default function MapPage() {
               const active = selected?.name === poi.name;
               return <button key={poi.id ?? poi.name ?? index} className={active ? "poi-marker selected" : "poi-marker"} style={{ left: x + "%", top: y + "%" }} onClick={() => setSelected(poi)} title={poi.name} aria-label={"Selecionar " + poi.name}><span />{showLabels && <em>{poi.name}</em>}</button>;
             })}
+            </div>
           </div>
           <aside className="poi-panel"><div className="poi-panel-head"><span className="eyebrow">PONTOS DE INTERESSE</span><b>{filtered.length}</b></div><p className="poi-filter-note">Mostrando {filtered.length} de {pois.length} locais da ilha</p>
             {selected ? <div className="poi-selected"><small>LOCAL SELECIONADO</small><h2>{selected.name}</h2><button onClick={() => setSelected(null)}>LIMPAR SELEÇÃO</button></div> : <p className="poi-hint">Selecione um marcador no mapa ou escolha um local na lista.</p>}
