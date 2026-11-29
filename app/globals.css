@@ -271,3 +271,32 @@
   .ranking-score strong { font-size: 1.2rem; }
   .ranking-open { font-size: .58rem; }
 }
+
+
+/* LOOTIX player achievements */
+.achievements-hero { max-width: 1200px; margin: 5rem auto 2.5rem; padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #3c512c; border-radius: 18px; background: radial-gradient(circle at 85% 15%, #293d24, #101a2a 58%); }
+.achievements-hero h1 { margin: 1rem 0; font-size: clamp(3rem, 9vw, 6rem); line-height: .88; letter-spacing: -.06em; }
+.achievements-hero h1 span { color: #a7f432; }
+.achievements-hero > p { max-width: 650px; color: #b1bfd0; line-height: 1.6; }
+.achievement-summary { display: inline-grid; gap: .35rem; min-width: 220px; margin-top: 1.3rem; padding: 1rem 1.2rem; border: 1px solid #42632a; border-radius: 10px; background: #142414; }
+.achievement-summary strong { color: #a7f432; font-size: 2rem; }
+.achievement-summary strong small { color: #8c9a86; font-size: 1rem; }
+.achievement-summary > span { color: #aab7c8; font-size: .64rem; font-weight: 900; letter-spacing: .08em; }
+.achievement-summary-bar, .achievement-progress { height: 7px; overflow: hidden; border-radius: 99px; background: #28354a; }
+.achievement-summary-bar i, .achievement-progress i { display: block; height: 100%; border-radius: inherit; background: #a7f432; transition: width .25s ease; }
+.achievement-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 1200px; margin: 0 auto; }
+.achievement-card { position: relative; padding: 1.4rem; border: 1px solid #2b3a4f; border-radius: 14px; background: #101a2a; }
+.achievement-card.unlocked { border-color: #607d36; background: linear-gradient(145deg, #1b2b1b, #101a2a 65%); }
+.achievement-card.locked { opacity: .82; }
+.achievement-icon { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 1rem; border-radius: 14px; background: #27364a; font-size: 1.8rem; }
+.achievement-card.unlocked .achievement-icon { background: #344c25; }
+.achievement-status { color: #a7f432; font-size: .62rem; font-weight: 900; letter-spacing: .1em; }
+.achievement-card.locked .achievement-status { color: #8b9aaf; }
+.achievement-card h2 { margin: .6rem 0 .4rem; color: #f4f7fb; font-size: 1.2rem; }
+.achievement-card p { min-height: 42px; color: #a4b1c2; font-size: .86rem; line-height: 1.5; }
+.achievement-progress-label { display: flex; justify-content: space-between; margin: 1.2rem 0 .5rem; color: #c4ceda; font-size: .72rem; }
+.achievement-progress-label b { color: #a7f432; }
+.achievement-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: 2rem auto; }
+.achievement-actions a { padding: .9rem 1.2rem; border: 1px solid #425a31; border-radius: 8px; color: #dff4c2; font-size: .75rem; font-weight: 900; text-decoration: none; }
+@media (max-width: 850px) { .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 1rem; } }
+@media (max-width: 560px) { .achievement-grid { grid-template-columns: 1fr; } .achievement-card p { min-height: 0; } }
