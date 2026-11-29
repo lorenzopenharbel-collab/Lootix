@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 type Profile = { user_id: string; username: string; display_name: string; avatar_url: string | null };
@@ -10,6 +10,8 @@ type Message = { id: string; conversation_id: string; sender_id: string; body: s
 
 export default function MessagesPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedConversation = searchParams.get("conversation");
   const [userId,setUserId] = useState("");
   const [profiles,setProfiles] = useState<Profile[]>([]);
   const [conversations,setConversations] = useState<Conversation[]>([]);
@@ -59,13 +61,13 @@ export default function MessagesPage() {
         const ids = [...new Set(conversationsData.map(c => c.user_low_id === user.id ? c.user_high_id : c.user_low_id))];
         const { data: participants } = await supabase.from("user_profiles").select("user_id,username,display_name,avatar_url").in("user_id",ids);
         if (active && participants) setProfiles(current => [...current.filter(p => !ids.includes(p.user_id)),...(participants as Profile[])]);
-        setSelected(conversationsData[0].id);
+        setSelected(conversationsData.some(c => c.id === requestedConversation) ? requestedConversation! : conversationsData[0].id);
       }
       if (active) setLoading(false);
     }
     init();
     return () => { active = false; };
-  },[router]);
+  },[router,requestedConversation]);
 
   const loadMessages = useCallback(async (conversationId: string) => {
     if (!conversationId) { setMessages([]); return; }
