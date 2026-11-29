@@ -6,14 +6,14 @@ import { supabase } from "@/lib/supabase";
 
 type Profile = { user_id: string; username: string; display_name: string; bio: string; avatar_url: string | null; is_public: boolean };
 type Follow = { id: string; follower_id: string; following_id: string; status: "pending" | "accepted" };
-type Post = { id: string; user_id: string; body: string; created_at: string };
+type Post = { id: string; user_id: string; body: string; created_at: string };\ntype Like = { id: string; post_id: string; user_id: string };\ntype Comment = { id: string; post_id: string; user_id: string; body: string; created_at: string };
 
 export default function SocialPage() {
   const router = useRouter();
   const [userId, setUserId] = useState("");
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [follows, setFollows] = useState<Follow[]>([]);
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPosts] = useState<Post[]>([]);\n  const [likes, setLikes] = useState<Like[]>([]);\n  const [comments, setComments] = useState<Comment[]>([]);\n  const [commentDrafts, setCommentDrafts] = useState<Record<string,string>>({});\n  const [commenting, setCommenting] = useState<string>("");
   const [profileMap, setProfileMap] = useState<Record<string, Profile>>({});
   const [body, setBody] = useState("");
   const [loading, setLoading] = useState(true);
@@ -24,7 +24,7 @@ export default function SocialPage() {
   const load = useCallback(async (uid?: string) => {
     const currentId = uid || userId;
     if (!currentId) return;
-    const [{ data: people, error: peopleError }, { data: relations, error: relationError }, { data: feed, error: feedError }] = await Promise.all([
+    const [{ data: people, error: peopleError }, { data: relations, error: relationError }, { data: feed, error: feedError }, { data: likeRows, error: likeError }, { data: commentRows, error: commentError }] = await Promise.all([
       supabase.from("user_profiles").select("user_id,username,display_name,bio,avatar_url,is_public").eq("is_public", true).neq("user_id", currentId).order("display_name").limit(60),
       supabase.from("social_follows").select("id,follower_id,following_id,status").or("follower_id.eq." + currentId + ",following_id.eq." + currentId),
       supabase.from("social_posts").select("id,user_id,body,created_at").order("created_at", { ascending: false }).limit(60)
@@ -36,7 +36,7 @@ export default function SocialPage() {
     setProfiles(peopleRows);
     setFollows(relationRows);
     setPosts(postRows);
-    const ids = [...new Set([...peopleRows.map(p => p.user_id), ...postRows.map(p => p.user_id), ...relationRows.map(f => f.follower_id), ...relationRows.map(f => f.following_id)])].filter(id => id !== currentId);
+    const ids = [...new Set([...peopleRows.map(p => p.user_id), ...postRows.map(p => p.user_id), ...commentData.map(c => c.user_id), ...likeData.map(l => l.user_id), ...relationRows.map(f => f.follower_id), ...relationRows.map(f => f.following_id)])].filter(id => id !== currentId);
     const { data: extra } = ids.length ? await supabase.from("user_profiles").select("user_id,username,display_name,bio,avatar_url,is_public").in("user_id", ids) : { data: [] as Profile[] };
     const map: Record<string, Profile> = {};
     [...peopleRows, ...((extra || []) as Profile[])].forEach(p => { map[p.user_id] = p; });
@@ -84,7 +84,7 @@ export default function SocialPage() {
     else await load();
   }
 
-  async function publish(event: FormEvent<HTMLFormElement>) {
+  async function toggleLike(post: Post) {\n    const existing = likes.find(l => l.post_id === post.id && l.user_id === userId);\n    const result = existing\n      ? await supabase.from("social_post_likes").delete().eq("id", existing.id)\n      : await supabase.from("social_post_likes").insert({ post_id: post.id, user_id: userId });\n    if (result.error) setError(result.error.code === "23505" ? "Você já curtiu esta publicação." : "Não foi possível registrar sua curtida.");\n    else await load();\n  }\n\n  async function publishComment(post: Post) {\n    const value = (commentDrafts[post.id] || "").trim();\n    if (!value) return;\n    setCommenting(post.id); setError("");\n    const { error: commentError } = await supabase.from("social_post_comments").insert({ post_id: post.id, user_id: userId, body: value });\n    if (commentError) setError("Não foi possível publicar o comentário.");\n    else { setCommentDrafts(current => ({ ...current, [post.id]: "" })); await load(); }\n    setCommenting("");\n  }\n\n  async function publish(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!body.trim()) return;
     setPosting(true); setError(""); setNotice("");
@@ -108,7 +108,7 @@ export default function SocialPage() {
       <section className="social-main">
         <form className="social-composer" onSubmit={publish}><div className="eyebrow">COMPARTILHE COM A COMUNIDADE</div><textarea value={body} onChange={e => setBody(e.target.value.slice(0,500))} maxLength={500} placeholder="O que está acontecendo na sua ilha? Conte para a comunidade..." required/><div className="social-compose-bottom"><small>{body.length}/500 caracteres</small><button className="account-submit" disabled={posting || !body.trim()}>{posting ? "PUBLICANDO..." : "PUBLICAR ↗"}</button></div></form>
         <div className="social-section-heading"><div><div className="eyebrow">ATIVIDADE RECENTE</div><h2>FEED DA <span>COMUNIDADE.</span></h2></div><button className="social-refresh" onClick={() => load()}>↻ ATUALIZAR</button></div>
-        {posts.length ? <div className="social-feed">{posts.map(post => <article className="social-post" key={post.id}><div className="social-post-head"><a className="social-avatar" href={"/jogador/" + handleOf(post.user_id)}>{avatarOf(post.user_id) ? <img src={avatarOf(post.user_id)!} alt=""/> : "🎮"}</a><div><a className="social-author" href={"/jogador/" + handleOf(post.user_id)}>{nameOf(post.user_id)}</a><small>@{handleOf(post.user_id)} · {dateOf(post.created_at)}</small></div></div><p>{post.body}</p><div className="social-post-foot"><span>✦ PUBLICAÇÃO LOOTIX</span>{post.user_id === userId && <button onClick={async () => { const { error: deleteError } = await supabase.from("social_posts").delete().eq("id", post.id); if (deleteError) setError("Não foi possível excluir a publicação."); else await load(); }}>EXCLUIR</button>}</div></article>)}</div> : <div className="social-empty"><span>✦</span><h3>SEU FEED COMEÇA AQUI.</h3><p>Quando você e outros jogadores publicarem novidades, elas aparecerão nesta área.</p></div>}
+        {posts.length ? <div className="social-feed">{posts.map(post => <article className="social-post" key={post.id}><div className="social-post-head"><a className="social-avatar" href={"/jogador/" + handleOf(post.user_id)}>{avatarOf(post.user_id) ? <img src={avatarOf(post.user_id)!} alt=""/> : "🎮"}</a><div><a className="social-author" href={"/jogador/" + handleOf(post.user_id)}>{nameOf(post.user_id)}</a><small>@{handleOf(post.user_id)} · {dateOf(post.created_at)}</small></div></div><p>{post.body}</p><div className="social-post-actions"><button className={likes.some(l => l.post_id === post.id && l.user_id === userId) ? "social-liked" : ""} onClick={() => toggleLike(post)}>♥ {likes.filter(l => l.post_id === post.id).length} CURTIDAS</button><span>▤ {comments.filter(c => c.post_id === post.id).length} COMENTÁRIOS</span>{post.user_id === userId && <button className="social-delete-post" onClick={async () => { const { error: deleteError } = await supabase.from("social_posts").delete().eq("id", post.id); if (deleteError) setError("Não foi possível excluir a publicação."); else await load(); }}>EXCLUIR PUBLICAÇÃO</button>}</div><div className="social-comments">{comments.filter(c => c.post_id === post.id).map(comment => <div className="social-comment" key={comment.id}><b>{nameOf(comment.user_id)}</b><p>{comment.body}</p>{comment.user_id === userId && <button onClick={async () => { const { error: deleteError } = await supabase.from("social_post_comments").delete().eq("id", comment.id); if (deleteError) setError("Não foi possível excluir o comentário."); else await load(); }}>EXCLUIR</button>}</div>)}<form className="social-comment-form" onSubmit={e => { e.preventDefault(); publishComment(post); }}><input value={commentDrafts[post.id] || ""} onChange={e => setCommentDrafts(current => ({ ...current, [post.id]: e.target.value.slice(0,300) }))} maxLength={300} placeholder="Escreva um comentário..." /><button disabled={commenting === post.id || !(commentDrafts[post.id] || "").trim()}>{commenting === post.id ? "..." : "ENVIAR ↗"}</button></form></div></article>)}</div> : <div className="social-empty"><span>✦</span><h3>SEU FEED COMEÇA AQUI.</h3><p>Quando você e outros jogadores publicarem novidades, elas aparecerão nesta área.</p></div>}
       </section>
       <aside className="social-sidebar">
         <section className="social-side-card"><div className="eyebrow">DESCUBRA NOVOS JOGADORES</div><h2>ENCONTRE SUA <span>GALERA.</span></h2>{profiles.length ? profiles.slice(0,12).map(profile => { const relation = outgoing.find(f => f.following_id === profile.user_id); return <div className="social-player" key={profile.user_id}><a className="social-avatar" href={"/jogador/" + profile.username}>{profile.avatar_url ? <img src={profile.avatar_url} alt=""/> : "🎮"}</a><div className="social-player-name"><a href={"/jogador/" + profile.username}>{profile.display_name || profile.username}</a><small>@{profile.username}</small></div>{relation ? <button className="social-following" onClick={() => unfollow(relation.id)}>{relation.status === "pending" ? "PENDENTE" : "SEGUINDO"}</button> : <button className="social-follow" onClick={() => follow(profile)}>＋</button>}</div>}) : <p className="social-muted">Ainda não há outros perfis públicos. Convide seus amigos a criarem seus perfis LOOTIX!</p>}</section>
