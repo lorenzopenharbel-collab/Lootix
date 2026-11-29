@@ -72,3 +72,31 @@
 .news-info p{font-size:11px;color:#9eacbd;line-height:1.7;margin:0;white-space:pre-line}
 @media(max-width:900px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.news-grid{grid-template-columns:1fr;padding:0 5%}.news-tabs{padding:0 5%}.news-image{height:180px}}
+
+/* LOOTIX interactive island map */
+.map-toolbar{max-width:1500px;margin:0 auto 20px;padding:0 7%;display:flex;gap:10px}
+.map-toolbar .catalog-search{min-width:0}
+.map-toggle{background:#111b29;border:1px solid #344457;color:#aebccc;padding:0 16px;font:inherit;font-size:9px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.map-toggle.active{color:var(--accent);border-color:var(--accent)}
+.map-layout{max-width:1500px;margin:auto;padding:0 7%;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.map-stage{position:relative;overflow:hidden;background:#111b29;border:1px solid #ffffff22;border-radius:6px;min-height:300px;aspect-ratio:1/1}
+.island-map-image{display:block;width:100%;height:100%;object-fit:contain}
+.map-fallback{display:grid;place-items:center;min-height:350px;color:#aab8c8;font-weight:900;letter-spacing:2px}
+.poi-marker{position:absolute;z-index:2;transform:translate(-50%,-50%);border:0;background:transparent;color:white;display:flex;align-items:center;gap:5px;cursor:pointer;padding:4px}
+.poi-marker>span{display:block;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid #101820;box-shadow:0 0 0 3px #a5f04b55,0 0 16px #a5f04b}
+.poi-marker.selected>span{background:#fff;box-shadow:0 0 0 5px #39d5e888,0 0 20px #39d5e8}
+.poi-marker em{font-style:normal;font-size:9px;font-weight:900;text-shadow:0 2px 5px #000,0 0 8px #000;white-space:nowrap;background:#09111dcc;padding:4px 6px;border-radius:3px}
+.poi-panel{background:#111b29;border:1px solid #ffffff20;padding:17px;max-height:650px;overflow:auto}
+.poi-panel-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px solid #ffffff18}
+.poi-panel-head b{font-family:'Barlow Condensed';font-size:26px;color:var(--accent)}
+.poi-hint{font-size:10px;color:#9eacbd;line-height:1.7;margin:15px 0}
+.poi-selected{padding:15px 0;border-bottom:1px solid #ffffff18}
+.poi-selected small{font-size:8px;color:#9aa8bb;letter-spacing:1px}
+.poi-selected h2{font-family:'Barlow Condensed';font-size:25px;margin:5px 0 12px}
+.poi-selected button{background:transparent;border:1px solid #526174;color:#b7c3d0;padding:7px 9px;font:inherit;font-size:8px;letter-spacing:1px;cursor:pointer}
+.poi-list{display:flex;flex-direction:column;margin-top:8px}
+.poi-list-item{display:flex;justify-content:space-between;align-items:center;text-align:left;background:transparent;border:0;border-bottom:1px solid #ffffff10;color:#c3cfdb;padding:11px 4px;font:inherit;font-size:10px;cursor:pointer}
+.poi-list-item:hover,.poi-list-item.active{color:var(--accent)}
+.poi-list-item b{color:var(--accent)}
+@media(max-width:850px){.map-layout{grid-template-columns:1fr}.poi-panel{max-height:360px}.map-stage{aspect-ratio:1/1}}
+@media(max-width:560px){.map-toolbar{padding:0 5%;flex-direction:column}.map-toggle{height:42px}.map-layout{padding:0 5%}.poi-marker em{font-size:7px}}
