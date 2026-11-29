@@ -677,3 +677,19 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .settings-shortcuts a{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem;border:1px solid #34465b;border-radius:8px;background:var(--panel);font-size:.68rem}
 .settings-shortcuts span{color:var(--accent)}
 @media(max-width:760px){.theme-grid{grid-template-columns:1fr}.settings-heading{align-items:flex-start;flex-direction:column}.theme-preview{height:125px}}
+
+
+/* Match score submission and result confirmation */
+.showdown-result{display:grid;gap:.8rem;margin-top:.8rem}
+.showdown-score{display:flex;align-items:center;justify-content:center;gap:1.4rem;padding:1rem;border:1px solid var(--accent-border);border-radius:9px;background:var(--panel)}
+.showdown-score b{color:var(--accent);font-family:'Barlow Condensed';font-size:2.4rem}
+.showdown-score span{color:#9eacbf;font-size:.58rem;font-weight:950;letter-spacing:1px}
+.showdown-score-form{display:grid;gap:.7rem;padding:.9rem;border:1px solid #34465b;border-radius:8px;background:var(--panel)}
+.showdown-score-form>strong{color:var(--accent);font-size:.65rem;letter-spacing:1px}
+.showdown-score-form>div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.showdown-score-form label{display:grid;gap:.4rem;color:#9eacbf;font-size:.62rem;font-weight:900}
+.showdown-score-form input{width:100%;min-width:0;padding:.7rem;border:1px solid #34465b;border-radius:6px;background:#0b1421;color:#fff;font:inherit;font-size:.9rem}
+.showdown-score-form button{padding:.75rem;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#10170c;font-size:.62rem;font-weight:950;cursor:pointer}
+.showdown-score-form button:disabled{opacity:.5;cursor:not-allowed}
+.showdown-confirmed{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
+.showdown-confirmed>b{color:var(--accent);font-size:.65rem}
