@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
-type Profile = { user_id: string; username: string; display_name: string; bio: string; is_public: boolean };
+type Profile = { user_id: string; username: string; display_name: string; bio: string; is_public: boolean; avatar_url?: string | null };
 type Cosmetic = { id: string; name: string; type: string; rarity: string | null; image_url: string | null };
 
 const labels: Record<string, string> = { outfit: "Skins", pickaxe: "Picaretas", backpack: "Acessórios", glider: "Asas-deltas", emote: "Emotes", wrap: "Envelopamentos", other: "Outros" };
@@ -20,7 +20,7 @@ export default function PublicPlayerPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const { data } = await supabase.from("user_profiles").select("user_id, username, display_name, bio, is_public").eq("username", username).eq("is_public", true).maybeSingle();
+      const { data } = await supabase.from("user_profiles").select("user_id, username, display_name, bio, is_public, avatar_url").eq("username", username).eq("is_public", true).maybeSingle();
       if (!active) return;
       if (!data) { setNotFound(true); setLoading(false); return; }
       setProfile(data as Profile);
@@ -39,7 +39,7 @@ export default function PublicPlayerPage() {
   return <main className="profile-page">
     <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/cosmeticos">CATÁLOGO</a><a href="/conta">CRIAR CONTA</a></div></header>
     <section className="public-player-hero">
-      <div className="player-avatar">🎮</div><div><div className="eyebrow">JOGADOR DA COMUNIDADE LOOTIX</div><h1>{profile.display_name || profile.username}</h1><p className="player-handle">@{profile.username}</p>{profile.bio && <p>{profile.bio}</p>}</div>
+      <div className="player-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt={"Avatar de " + (profile.display_name || profile.username)}/> : <span>🎮</span>}</div><div><div className="eyebrow">JOGADOR DA COMUNIDADE LOOTIX</div><h1>{profile.display_name || profile.username}</h1><p className="player-handle">@{profile.username}</p>{profile.bio && <p>{profile.bio}</p>}</div>
       <div className="player-total"><strong>{items.length}</strong><span>ITENS NA COLEÇÃO</span></div>
     </section>
     <section className="public-collection-heading"><div><div className="eyebrow">INVENTÁRIO COMPARTILHADO</div><h2>COLEÇÃO DO<br/><span>JOGADOR.</span></h2></div><p>Itens adicionados manualmente pelo jogador. A LOOTIX não sincroniza com a conta Epic Games.</p></section>
