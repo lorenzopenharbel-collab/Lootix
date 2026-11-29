@@ -2001,3 +2001,86 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .creator-hof-archive-links{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:850px){.creator-hof-row{grid-template-columns:28px 34px minmax(90px,1fr) 50px 50px 65px}.creator-hof-row .creator-hof-metric:nth-of-type(2){display:none}.creator-hof-open{display:none}}
 @media(max-width:600px){.creator-hof-hero{margin:15px 4%;padding:38px 6%}.creator-hof-seal{right:3%;top:30px;font-size:100px}.creator-hof-records,.creator-hof-board{padding:35px 5%}.creator-hof-record-grid{grid-template-columns:1fr}.creator-hof-board-heading,.creator-hof-archive{display:block}.creator-hof-board-heading>a{display:inline-block;margin-top:10px}.creator-hof-tools{flex-direction:column}.creator-hof-tools select{width:100%}.creator-hof-row{grid-template-columns:25px 32px minmax(0,1fr) 48px 58px;gap:7px}.creator-hof-row .creator-hof-metric:nth-of-type(2),.creator-hof-row .creator-hof-metric:nth-of-type(3){display:none}.creator-hof-points{font-size:15px}.creator-hof-archive-links{margin-top:15px}}
+
+
+/* LOOTIX LOCKER 2.0 */
+.locker-hero{padding-bottom:38px}
+.locker-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.locker-hero-actions a,.locker-hero-actions button{padding:12px 15px;background:#a5f04b;color:#10170c;border:1px solid #a5f04b;font:inherit;font-size:9px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+.locker-hero-actions button{background:transparent;color:#c6f58e;border-color:#a5f04b66}
+.locker-hero-actions button:disabled{opacity:.4;cursor:not-allowed}
+.locker-stat-grid{max-width:1180px;margin:-1px auto 0;padding:0 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.locker-stat-grid article{padding:18px;background:#111b29;border:1px solid #ffffff14;min-width:0}
+.locker-stat-grid article span,.locker-stat-grid article strong,.locker-stat-grid article small{display:block}
+.locker-stat-grid article span{font-size:8px;color:#9baabd;font-weight:900;letter-spacing:1px}
+.locker-stat-grid article strong{font-family:'Barlow Condensed';font-size:37px;color:#a5f04b;margin:5px 0}
+.locker-stat-grid article small{font-size:7px;color:#788ba0;letter-spacing:.5px}
+.locker-insights{max-width:1180px;margin:0 auto;padding:42px 5%;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.locker-panel{padding:21px;background:linear-gradient(145deg,#172536,#101925);border:1px solid #ffffff17;min-width:0}
+.locker-panel h2,.locker-heading h2{font-family:'Barlow Condensed';font-size:clamp(30px,4vw,43px);margin:9px 0 19px}
+.locker-panel h2 span,.locker-heading h2 span{color:#a5f04b}
+.locker-category-list,.locker-set-list{display:grid;gap:13px}
+.locker-category-list>div>span,.locker-category-list>div>b{font-size:9px}
+.locker-category-list>div>b{float:right;color:#c7f58d}
+.locker-category-list i,.locker-set-list i{display:block;height:5px;margin-top:7px;background:#29394a;overflow:hidden}
+.locker-category-list em,.locker-set-list em{display:block;height:100%;background:linear-gradient(90deg,#5eaa45,#b4f56b)}
+.locker-set-list>div>div{display:flex;justify-content:space-between;gap:10px}
+.locker-set-list b{font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.locker-set-list span{font-size:8px;color:#a5f04b;white-space:nowrap}
+.locker-muted{color:#91a0b2;font-size:10px;line-height:1.7}
+.locker-collection{max-width:1180px;margin:0 auto;padding:20px 5% 55px}
+.locker-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
+.locker-heading h2{margin-bottom:0}
+.locker-heading>b{font-size:8px;color:#a5f04b;letter-spacing:1px}
+.locker-tools{display:grid;grid-template-columns:minmax(180px,1fr) repeat(3,minmax(130px,190px));gap:9px;margin-bottom:14px}
+.locker-tools input,.locker-tools select{width:100%;min-width:0;padding:12px;background:#101b29;border:1px solid #ffffff20;color:#edf3f8;font:inherit;font-size:10px;outline:none}
+.locker-tools input:focus,.locker-tools select:focus{border-color:#a5f04b88}
+.locker-category-filters{margin-bottom:17px}
+.locker-item-set{font-size:9px;color:#a5f04b;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.locker-item-card .cosmetic-info h3{margin-bottom:5px}
+.lootix-live-hero{max-width:1180px;margin:24px auto 0;padding:48px 5%;background:radial-gradient(ellipse at 80% 15%,#235044 0%,#1a2c38 40%,#0d1724 80%);border:1px solid #a5f04b55}
+.lootix-live-pulse{display:inline-block;width:7px;height:7px;background:#a5f04b;border-radius:50%;box-shadow:0 0 14px #a5f04b;margin-right:7px}
+.lootix-live-brand{font-family:'Barlow Condensed';font-size:clamp(58px,10vw,105px);font-weight:900;line-height:.9;margin:20px 0 10px;letter-spacing:-2px}
+.lootix-live-brand span,.lootix-live-section h2 span{color:#a5f04b}
+.lootix-live-hero>p{max-width:600px;color:#bdcbd7;font-size:12px;line-height:1.8}
+.lootix-live-status{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:25px;padding-top:16px;border-top:1px solid #ffffff20}
+.lootix-live-status span{font-size:8px;color:#b7c5d0;letter-spacing:.8px}
+.lootix-live-status span:first-child{color:#b8f27a}
+.lootix-live-status button{margin-left:auto;padding:10px 13px;background:#a5f04b;color:#10170c;border:0;font:inherit;font-size:8px;font-weight:900;cursor:pointer}
+.lootix-live-warning{max-width:1180px;margin:12px auto 0;padding:12px 5%;background:#382a18;color:#f1cf91;font-size:10px}
+.lootix-live-grid{max-width:1180px;margin:0 auto;padding:35px 5% 55px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:20px;align-items:start}
+.lootix-live-main,.lootix-live-aside{display:grid;gap:18px;min-width:0}
+.lootix-live-section{padding:20px;background:#111b29;border:1px solid #ffffff16;min-width:0}
+.lootix-live-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}
+.lootix-live-section h2{font-family:'Barlow Condensed';font-size:clamp(26px,4vw,38px);margin:8px 0 0}
+.lootix-live-section-head>a,.lootix-live-all{color:#a5f04b;font-size:8px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+.lootix-live-news{display:grid;gap:10px}
+.lootix-live-news-card{display:grid;grid-template-columns:105px 1fr;gap:13px;padding-bottom:10px;border-bottom:1px solid #ffffff13}
+.lootix-live-news-card:last-child{border-bottom:0;padding-bottom:0}
+.lootix-live-news-card>img{width:100%;height:78px;object-fit:cover;background:#263748}
+.lootix-live-news-card small,.lootix-live-feed article small{color:#a5f04b;font-size:7px;font-weight:900;letter-spacing:.7px}
+.lootix-live-news-card h3{font-family:'Barlow Condensed';font-size:19px;margin:5px 0}
+.lootix-live-news-card p{color:#9eacbd;font-size:9px;line-height:1.6;margin:0}
+.lootix-live-feed{display:grid}
+.lootix-live-feed article{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff13;min-width:0}
+.lootix-live-feed article:last-child{border-bottom:0}
+.lootix-live-feed-icon{font-size:22px}
+.lootix-live-feed article>div{display:grid;gap:4px;min-width:0;flex:1}
+.lootix-live-feed article b{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lootix-live-feed article>div>span{font-size:8px;color:#94a3b5}
+.lootix-live-feed article>a{font-size:7px;color:#a5f04b;font-weight:900;white-space:nowrap}
+.lootix-live-shop{display:grid;gap:10px;margin-top:17px}
+.lootix-live-shop article{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:9px;align-items:center;padding-bottom:9px;border-bottom:1px solid #ffffff12}
+.lootix-live-shop img{width:48px;height:48px;object-fit:contain;background:#1b2938}
+.lootix-live-shop article>div{min-width:0}
+.lootix-live-shop b,.lootix-live-shop small{display:block}
+.lootix-live-shop b{font-size:9px;line-height:1.4}
+.lootix-live-shop small{font-size:7px;color:#91a0b2;margin-top:4px}
+.lootix-live-shop strong{font-size:8px;color:#b8f27a;text-align:right}
+.lootix-live-note{display:flex;gap:11px;padding:15px;background:#182535;border:1px solid #ffffff16}
+.lootix-live-note>span{color:#a5f04b;font-size:20px}
+.lootix-live-note b{font-size:8px;letter-spacing:.8px}
+.lootix-live-note p{color:#9eacbd;font-size:8px;line-height:1.7;margin:6px 0 0}
+.lootix-live-empty{padding:22px;text-align:center;color:#9eacbd;font-size:9px;background:#0c1521;border:1px dashed #ffffff20}
+@media(max-width:800px){.locker-stat-grid{grid-template-columns:repeat(2,1fr)}.locker-tools{grid-template-columns:1fr 1fr}.lootix-live-grid{grid-template-columns:1fr}.lootix-live-aside{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.locker-insights{grid-template-columns:1fr;padding:30px 5%}.locker-stat-grid{padding:0 5%;gap:7px}.locker-stat-grid article{padding:13px}.locker-stat-grid article strong{font-size:30px}.locker-tools{grid-template-columns:1fr}.locker-heading{align-items:flex-start;flex-direction:column}.lootix-live-hero{margin:14px 4%;padding:32px 6%}.lootix-live-grid{padding:25px 4%}.lootix-live-aside{grid-template-columns:1fr}.lootix-live-section{padding:15px}.lootix-live-status{align-items:flex-start;flex-direction:column}.lootix-live-status button{margin-left:0}.lootix-live-news-card{grid-template-columns:82px 1fr}.lootix-live-news-card>img{height:70px}}
