@@ -63,13 +63,13 @@ export default function ChallengesPage() {
       const weekKey = data.weekStart.toISOString().slice(0, 10);
       const monthKey = now.toISOString().slice(0, 7);
       const rows = [
-        ...data.challenges.filter(ch => ch.current >= ch.goal).map((ch, index) => ({
+        ...data.challenges.filter(ch => ch.current >= ch.goal).map(ch => ({
           user_id: user.id,
           title: "Desafio semanal concluído!",
           message: `${ch.title}: você completou esta missão.`,
           kind: "challenge",
           href: "/desafios",
-          reference_key: `weekly:${weekKey}:${index}`
+          reference_key: `weekly:${weekKey}:${ch.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
         })),
         ...(seasonDone ? [{
           user_id: user.id,
