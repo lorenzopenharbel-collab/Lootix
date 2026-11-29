@@ -1794,3 +1794,6 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .creator-rewards-slots span{font-family:'Barlow Condensed';font-size:23px;color:#d7e1eb}
 @media(max-width:760px){.creator-rewards-grid{grid-template-columns:1fr}.creator-reward-card{grid-template-columns:112px 1fr}.creator-reward-art{min-height:150px}.creator-reward-art>span{font-size:44px}.creator-rewards-slots{grid-template-columns:1fr}.creator-rewards-hero{padding-top:55px}}
 @media(max-width:420px){.creator-reward-card{grid-template-columns:1fr}.creator-reward-art{min-height:130px}}
+
+.creator-equipped-title{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:7px 11px;border:1px solid #a5f04b65;background:#a5f04b16;color:#d4ff9e;font-size:10px;font-weight:900;letter-spacing:.6px}
+.creator-profile-tags .creator-equipped-emblem{border-color:#a5f04b75;background:#a5f04b17;color:#d4ff9e}
