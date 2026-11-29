@@ -18,7 +18,7 @@ export default function AccountPage() {
     setMessage("");
     try {
       if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({ email, password });
+        const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/minha-colecao` } });
         if (error) throw error;
         if (data.session) router.push("/minha-colecao");
         else setMessage("Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre na LOOTIX.");
