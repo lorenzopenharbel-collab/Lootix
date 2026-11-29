@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 type Team = { id: string; owner_id: string; name: string; tag: string; description: string; region: string; is_recruiting: boolean; created_at: string };
 type Member = { id: string; team_id: string; user_id: string; role: "owner" | "member"; joined_at: string };
 type PlayerProfile = { user_id: string; username: string; display_name: string };
+type Activity = { id: string; team_id: string; actor_id: string | null; activity_type: "clan_founded" | "member_joined" | "role_changed"; metadata: Record<string, unknown>; created_at: string };
 
 const regionOptions = ["BR", "NAE", "NAW", "EU", "ASIA", "OCE", "ME", "GLOBAL"];
 
@@ -14,6 +15,7 @@ export default function ClansPage() {
   const router = useRouter();
   const [teams, setTeams] = useState<Team[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const [profiles, setProfiles] = useState<Record<string, PlayerProfile>>({});
   const [userId, setUserId] = useState("");
   const [loading, setLoading] = useState(true);
@@ -32,20 +34,23 @@ export default function ClansPage() {
   const [inviting, setInviting] = useState(false);
 
   async function refresh() {
-    const [{ data: teamRows, error: teamError }, { data: memberRows, error: memberError }] = await Promise.all([
+    const [{ data: teamRows, error: teamError }, { data: memberRows, error: memberError }, { data: activityRows, error: activityError }] = await Promise.all([
       supabase.from("community_teams").select("*").order("created_at", { ascending: false }),
-      supabase.from("community_team_members").select("*")
+      supabase.from("community_team_members").select("*"),
+      supabase.from("community_team_activity").select("*").order("created_at", { ascending: false }).limit(12)
     ]);
-    if (teamError || memberError) {
+    if (teamError || memberError || activityError) {
       setError("Não foi possível carregar os clãs. Tente atualizar a página.");
       setLoading(false);
       return;
     }
     const nextTeams = (teamRows || []) as Team[];
     const nextMembers = (memberRows || []) as Member[];
+    const nextActivities = (activityRows || []) as Activity[];
     setTeams(nextTeams);
     setMembers(nextMembers);
-    const ids = [...new Set(nextMembers.map(member => member.user_id))];
+    setActivities(nextActivities);
+    const ids = [...new Set([...nextMembers.map(member => member.user_id), ...nextActivities.map(activity => activity.actor_id).filter((id): id is string => Boolean(id))])];
     if (ids.length) {
       const { data } = await supabase.from("user_profiles").select("user_id,username,display_name").in("user_id", ids);
       const lookup: Record<string, PlayerProfile> = {};
@@ -153,6 +158,12 @@ export default function ClansPage() {
     else await refresh();
   }
 
+  async function updateMemberRole(member: Member, role: "member" | "officer" | "captain") {
+    const { error: roleError } = await supabase.from("community_team_members").update({ role }).eq("id", member.id);
+    if (roleError) setError("Não foi possível atualizar o cargo. Confira as permissões do clã.");
+    else await refresh();
+  }
+
   async function deleteTeam(teamId: string) {
     if (!confirm("Excluir este clã e todos os seus integrantes?")) return;
     const { error: deleteError } = await supabase.from("community_teams").delete().eq("id", teamId);
@@ -191,8 +202,13 @@ export default function ClansPage() {
     <section className="clans-ranking">
       <div className="eyebrow">DISPUTA DA COMUNIDADE</div>
       <h2>RANKING DE <span>CLÃS.</span></h2>
-      <p>Classificação comunitária por quantidade de integrantes — uma vitrine de popularidade, não um ranking oficial do Fortnite.</p>
-      <div className="clans-ranking-list">{[...teams].map(team => ({...team, rosterSize: members.filter(member => member.team_id === team.id).length})).sort((a,b) => b.rosterSize-a.rosterSize || a.name.localeCompare(b.name)).slice(0,5).map((team,index) => <div className="clans-ranking-row" key={team.id}><b className="clans-rank-number">{String(index+1).padStart(2,"0")}</b><span className="clans-rank-tag">{team.tag}</span><strong>{team.name}</strong><small>{team.rosterSize} integrante{team.rosterSize===1?"":"s"}</small></div>)}</div>
+      <p>Classificação por XP conquistado pelos integrantes. Cada novo membro soma 75 XP; fundar um clã concede 100 XP.</p>
+      <div className="clans-ranking-list">{[...teams].sort((a,b) => (b.xp || 0)-(a.xp || 0) || a.name.localeCompare(b.name)).slice(0,5).map((team,index) => <div className="clans-ranking-row" key={team.id}><b className="clans-rank-number">{String(index+1).padStart(2,"0")}</b><span className="clans-rank-tag">{team.tag}</span><strong>{team.name}</strong><small>NÍVEL {Math.floor((team.xp || 0)/500)+1} • {team.xp || 0} XP</small></div>)}</div>
+    </section>
+
+    <section className="clans-activity">
+      <div className="eyebrow">ACONTECE NA COMUNIDADE</div><h2>MURAL DE <span>ATIVIDADES.</span></h2>
+      {activities.length === 0 ? <p className="clans-activity-empty">As atividades dos clãs aparecerão aqui quando os jogadores começarem a participar.</p> : <div className="clans-activity-list">{activities.map(activity => { const team = teams.find(item => item.id === activity.team_id); const verb = activity.activity_type === "clan_founded" ? "fundou o clã" : activity.activity_type === "member_joined" ? "entrou no clã" : "atualizou um cargo no clã"; return <div className="clans-activity-item" key={activity.id}><span className="clans-activity-icon">{activity.activity_type === "clan_founded" ? "🛡️" : activity.activity_type === "member_joined" ? "⚡" : "🎖️"}</span><div><b>{activity.actor_id ? profileName(activity.actor_id) : "Jogador LOOTIX"}</b> {verb} <strong>{team ? "[" + team.tag + "] " + team.name : "um clã"}</strong><small>{new Date(activity.created_at).toLocaleString("pt-BR")}</small></div><em>+{Number(activity.metadata?.xp || 0)} XP</em></div>; })}</div>}
     </section>
 
     <section className="teams-directory">
@@ -206,8 +222,9 @@ export default function ClansPage() {
           <div className="team-card-top"><div className="team-emblem">{team.tag.slice(0,3)}</div><div className="team-card-meta"><span>{team.region} • {roster.length} INTEGRANTE{roster.length === 1 ? "" : "S"}</span><b className={team.is_recruiting ? "recruiting" : "closed"}>{team.is_recruiting ? "● RECRUTANDO" : "● FECHADA"}</b></div></div>
           <h3>{team.name}</h3><p className="team-card-description">{team.description || "Clã da comunidade LOOTIX."}</p>
           <div className="team-leader">LÍDER <b>{leader ? profileName(leader.user_id) : "Jogador LOOTIX"}</b></div>
+          <div className="clan-xp-panel"><div><b>NÍVEL {Math.floor((team.xp || 0)/500)+1}</b><span>{team.xp || 0} / {(Math.floor((team.xp || 0)/500)+1)*500} XP</span></div><div className="clan-xp-track"><i style={{width: (((team.xp || 0)%500)/500*100) + "%"}}/></div></div>
           <div className="team-roster">{roster.slice(0,5).map(member => <span title={profileName(member.user_id)} key={member.id}>{profileName(member.user_id).slice(0,1).toUpperCase()}</span>)}{roster.length > 5 && <small>+{roster.length - 5}</small>}</div>
-          {isLeader && <><div className="team-manage-list">{roster.filter(member => member.role !== "owner").map(member => <div key={member.id}><span>{profileName(member.user_id)}</span><button onClick={() => removeMember(member)} aria-label={"Remover " + profileName(member.user_id)}>REMOVER</button></div>)}</div><form className="team-invite-form" onSubmit={event => { event.preventDefault(); void invitePlayer(team); }}><label>CONVIDAR JOGADOR PELO @USUÁRIO<input value={inviteUsername} onChange={event => setInviteUsername(event.target.value)} placeholder="@nome_do_jogador" maxLength={20}/></label><button type="submit" disabled={inviting || !inviteUsername.trim()}>{inviting ? "ENVIANDO..." : "ENVIAR CONVITE →"}</button>{inviteFeedback && <small role="status">{inviteFeedback}</small>}</form></>}
+          {isLeader && <><div className="team-manage-list">{roster.filter(member => member.role !== "owner").map(member => <div key={member.id}><span>{profileName(member.user_id)}</span><select aria-label={"Cargo de " + profileName(member.user_id)} value={member.role} onChange={event => void updateMemberRole(member, event.target.value as "member" | "officer" | "captain")}><option value="member">MEMBRO</option><option value="officer">OFICIAL</option><option value="captain">CAPITÃO</option></select><button onClick={() => removeMember(member)} aria-label={"Remover " + profileName(member.user_id)}>REMOVER</button></div>)}</div><form className="team-invite-form" onSubmit={event => { event.preventDefault(); void invitePlayer(team); }}><label>CONVIDAR JOGADOR PELO @USUÁRIO<input value={inviteUsername} onChange={event => setInviteUsername(event.target.value)} placeholder="@nome_do_jogador" maxLength={20}/></label><button type="submit" disabled={inviting || !inviteUsername.trim()}>{inviting ? "ENVIANDO..." : "ENVIAR CONVITE →"}</button>{inviteFeedback && <small role="status">{inviteFeedback}</small>}</form></>}
           <div className="team-card-actions">{isMine ? <div className="team-member-actions"><a href={"/equipes/" + team.id + "/chat"}>💬 ABRIR CHAT</a>{!isLeader && <button className="team-leave-button" onClick={() => leaveTeam(team.id)}>SAIR DO CLÃ</button>}{isLeader && <button className="team-delete-button" onClick={() => deleteTeam(team.id)}>EXCLUIR CLÃ</button>}</div> : <button onClick={() => joinTeam(team)} disabled={!team.is_recruiting || Boolean(myMembership)}>{!team.is_recruiting ? "RECRUTAMENTO FECHADO" : myMembership ? "VOCÊ JÁ TEM CLÃ" : "ENTRAR NO CLÃ →"}</button>}</div>
         </article>;
       })}</div>}
