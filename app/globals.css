@@ -1473,3 +1473,25 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .daily-drop-bottom span{font-size:8px;letter-spacing:1.2px;color:#8292a5}
 .daily-drop-bottom a{font-size:9px;font-weight:900;color:var(--accent);letter-spacing:.7px}
 @media(max-width:700px){.daily-drop-section{padding:58px 7%}.daily-drop-heading{align-items:flex-start;flex-direction:column}.daily-drop-grid{grid-template-columns:1fr 1fr}.daily-drop-card:last-child{display:none}.daily-drop-art{height:155px}.daily-drop-card-copy{align-items:flex-start;flex-direction:column}.daily-drop-bottom{flex-direction:column}.daily-drop-all{align-self:flex-start}}
+
+
+/* LOOTIX STORE DISCOVERY FILTERS */
+.shop-filter-panel{margin:26px 0 18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#142234,#0c1521)}
+.shop-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}
+.shop-filter-heading h2{font:900 27px 'Barlow Condensed';margin:5px 0 0}
+.shop-filter-heading h2 span{color:var(--accent)}
+.shop-filter-heading button{padding:10px 13px;border:1px solid var(--line);border-radius:6px;background:#0b1420;color:#dce6f2;font-size:8px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+.shop-filter-controls{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(3,minmax(130px,1fr));gap:10px}
+.shop-filter-controls>label{display:flex;min-width:0;flex-direction:column;gap:7px}
+.shop-filter-controls>label>span{font-size:8px;color:var(--muted);font-weight:900;letter-spacing:1px}
+.shop-filter-controls select,.shop-search-field input{width:100%;min-width:0;height:43px;padding:0 12px;border:1px solid var(--line);border-radius:6px;outline:none;background:#09121e;color:#edf3fa;font:inherit;font-size:11px}
+.shop-filter-controls select:focus,.shop-search-field input:focus{border-color:var(--accent)}
+.shop-search-field{position:relative;justify-content:end}
+.shop-search-field>span{position:absolute;left:12px;top:28px;color:var(--accent);font-size:20px;line-height:1}
+.shop-search-field input{padding-left:38px}
+.shop-bundle-tag{position:absolute;right:10px;top:10px;padding:6px 8px;border:1px solid #ffffff35;background:#0a111ddd;color:#fff;font-size:8px;font-weight:900;letter-spacing:.7px}
+.shop-card-items{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.shop-card-items span,.shop-card-items small{padding:4px 6px;border:1px solid var(--line);border-radius:4px;color:#aebdce;font-size:8px}
+.shop-card-items small{color:var(--accent)}
+@media(max-width:850px){.shop-filter-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-search-field{grid-column:1/-1}}
+@media(max-width:520px){.shop-filter-panel{padding:16px}.shop-filter-heading{align-items:flex-start;flex-direction:column}.shop-filter-heading button{width:100%}.shop-filter-controls{grid-template-columns:1fr}.shop-search-field{grid-column:auto}}
