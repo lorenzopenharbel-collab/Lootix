@@ -70,6 +70,8 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mission-banner"><div className="mission-backdrop"><div className="mission-sun"/><div className="mission-ridge ridge-back"/><div className="mission-ridge ridge-front"/><div className="mission-beam"/></div><div className="mission-content"><div className="eyebrow"><span className="pulse"/> CENTRAL DE MISSÕES LOOTIX</div><h2>SUBA DE NÍVEL.<br/><span>DEIXE SUA MARCA.</span></h2><p>Transforme suas descobertas em progresso. Acompanhe objetivos, conquistas e sua evolução em um só lugar.</p><div className="mission-actions"><a href="/progresso">VER MEU PROGRESSO <b>↗</b></a><a href="/desafios">EXPLORAR DESAFIOS <b>↗</b></a></div></div><div className="mission-emblem"><div className="emblem-ring"><span>✦</span><b>L</b><small>LOOTIX • PLAYER</small></div><div className="emblem-level">XP <strong>UP</strong></div></div></section>
+
       <section className="content-section" id="explorar">
         <div className="section-heading"><div><div className="eyebrow">SEU KIT DE SOBREVIVÊNCIA</div><h2>TUDO QUE VOCÊ<br /><span>PRECISA SABER.</span></h2></div><p>Uma central feita para deixar sua experiência mais organizada. Escolha uma área e comece a explorar.</p></div>
         <div className="search-wrap"><span>⌕</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="O que você está procurando?" aria-label="Buscar ferramentas" /><kbd>BUSCAR</kbd></div>
