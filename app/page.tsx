@@ -4,7 +4,8 @@ import { useState } from "react";
 
 const sections = [
   { icon: "🗺️", title: "Mapa", desc: "Explore o mapa, descubra locais e planeje sua próxima partida.", href: "/mapa", tag: "MAPA INTERATIVO" },
-  { icon: "👕", title: "Skins & cosméticos", desc: "Explore skins, picaretas, emotes e todos os acessórios.", href: "/cosmeticos", tag: "CATÁLOGO COMPLETO" },\n  { icon: "🎒", title: "Minha coleção", desc: "Marque os itens que você já possui e organize seu inventário.", href: "/minha-colecao", tag: "INVENTÁRIO PESSOAL" },
+  { icon: "👕", title: "Skins & cosméticos", desc: "Explore skins, picaretas, emotes e todos os acessórios.", href: "/cosmeticos", tag: "CATÁLOGO COMPLETO" },
+  { icon: "🎒", title: "Minha coleção", desc: "Marque os itens que você já possui e organize seu inventário.", href: "/minha-colecao", tag: "INVENTÁRIO PESSOAL" },
   { icon: "🛍️", title: "Loja", desc: "Acompanhe os itens disponíveis e os preços em V-Bucks.", href: "/loja", tag: "ATUALIZADA AO VIVO" },
   { icon: "⚡", title: "Calculadora de XP", desc: "Calcule quanto falta para alcançar seu próximo objetivo.", href: "#xp", tag: "FERRAMENTA" },
   { icon: "📅", title: "Agenda", desc: "Consulte torneios e sessões competitivas oficiais do Fortnite.", href: "/agenda", tag: "AGENDA OFICIAL" },
