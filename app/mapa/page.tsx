@@ -1,0 +1,58 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+
+type Poi = { id?: string; name: string; location?: { x?: number; y?: number }; category?: string };
+export default function MapPage() {
+  const [payload, setPayload] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Poi | null>(null);
+  const [showLabels, setShowLabels] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/map").then(async response => {
+      if (!response.ok) throw new Error("Não foi possível carregar o mapa.");
+      setPayload(await response.json());
+    }).catch(err => setError(err.message)).finally(() => setLoading(false));
+  }, []);
+
+  const data = payload?.data ?? payload;
+  const pois: Poi[] = useMemo(() => Array.isArray(data?.pois) ? data.pois : [], [data]);
+  const image = data?.images?.pois ?? data?.images?.blank ?? data?.image ?? "";
+  const filtered = pois.filter(poi => (poi.name ?? "").toLowerCase().includes(query.toLowerCase()));
+  const normalize = (value: number | undefined) => {
+    if (typeof value !== "number") return 50;
+    return value >= 0 && value <= 1 ? value * 100 : Math.max(0, Math.min(100, value / 1000 * 100));
+  };
+
+  return (
+    <main className="catalog-page map-page">
+      <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><a className="back-link" href="/">← VOLTAR AO INÍCIO</a></header>
+      <section className="catalog-hero"><div className="eyebrow">FERRAMENTA LOOTIX • ILHA ATUAL</div><h1>EXPLORE A <span>ILHA.</span></h1><p>Pesquise locais, selecione pontos de interesse e monte sua estratégia. O mapa e os nomes dos locais vêm dos dados públicos da Fortnite-API.</p></section>
+      <div className="map-toolbar"><input className="catalog-search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Buscar local..." aria-label="Buscar local no mapa" /><button className={showLabels ? "map-toggle active" : "map-toggle"} onClick={() => setShowLabels(value => !value)}>{showLabels ? "OCULTAR NOMES" : "MOSTRAR NOMES"}</button></div>
+      {loading && <p className="catalog-state">Carregando mapa e pontos de interesse...</p>}
+      {error && <p className="catalog-state">{error} Tente novamente mais tarde.</p>}
+      {!loading && !error && (
+        <section className="map-layout">
+          <div className="map-stage">
+            {image ? <img className="island-map-image" src={image} alt="Mapa atual do Fortnite" /> : <div className="map-fallback">MAPA INDISPONÍVEL</div>}
+            {image && filtered.map((poi, index) => {
+              const x = normalize(poi.location?.x);
+              const y = normalize(poi.location?.y);
+              const active = selected?.name === poi.name;
+              return <button key={poi.id ?? poi.name ?? index} className={active ? "poi-marker selected" : "poi-marker"} style={{ left: x + "%", top: y + "%" }} onClick={() => setSelected(poi)} title={poi.name} aria-label={"Selecionar " + poi.name}><span />{showLabels && <em>{poi.name}</em>}</button>;
+            })}
+          </div>
+          <aside className="poi-panel"><div className="poi-panel-head"><span className="eyebrow">PONTOS DE INTERESSE</span><b>{filtered.length}</b></div>
+            {selected ? <div className="poi-selected"><small>LOCAL SELECIONADO</small><h2>{selected.name}</h2><button onClick={() => setSelected(null)}>LIMPAR SELEÇÃO</button></div> : <p className="poi-hint">Selecione um marcador no mapa ou escolha um local na lista.</p>}
+            <div className="poi-list">{filtered.map((poi, index) => <button key={poi.id ?? poi.name ?? index} className={selected?.name === poi.name ? "poi-list-item active" : "poi-list-item"} onClick={() => setSelected(poi)}><span>{poi.name}</span><b>↗</b></button>)}</div>
+          </aside>
+        </section>
+      )}
+      {!loading && !error && pois.length === 0 && <p className="catalog-state">A API não retornou pontos de interesse para o mapa atual.</p>}
+      <footer className="catalog-footer">Dados e imagens do mapa: Fortnite-API.com. LOOTIX é um projeto independente, não afiliado à Epic Games.</footer>
+    </main>
+  );
+}
