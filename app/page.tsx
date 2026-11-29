@@ -18,7 +18,8 @@ const sections = [
   { icon: "🤝", title: "Amigos", desc: "Veja seus amigos, solicitações e quem está online.", href: "/amigos", tag: "LOOTIX FRIENDS" },
   { icon: "💬", title: "Mensagens", desc: "Converse em particular com outros jogadores da comunidade.", href: "/mensagens", tag: "CHAT LOOTIX" },
   { icon: "👥", title: "LOOTIX Social", desc: "Encontre jogadores, siga perfis e acompanhe o feed da comunidade.", href: "/social", tag: "REDE SOCIAL LOOTIX" },
-  { icon: "🛡️", title: "Equipes", desc: "Crie seu esquadrão, encontre jogadores e organize seu time.", href: "/equipes", tag: "COMUNIDADE LOOTIX" },
+  { icon: "🛡️", title: "Clãs LOOTIX", desc: "Fund e seu clã, recrute jogadores, abra o chat e suba no ranking.", href: "/clans", tag: "LOOTIX CLANS" },
+  { icon: "🛡️", title: "Equipes", desc: "Acesse o sistema clássico de equipes e esquadrões.", href: "/equipes", tag: "SQUADS LOOTIX" },
   { icon: "⚔️", title: "Confrontos de equipes", desc: "Desafie outros esquadrões, aceite partidas e organize confrontos.", href: "/confrontos", tag: "ARENA DA COMUNIDADE" },
   { icon: "🚀", title: "Meu progresso", desc: "Suba de nível, acompanhe suas missões e evolua como colecionador.", href: "/progresso", tag: "NÍVEIS & MISSÕES" },
   { icon: "🎟️", title: "Passe de temporada", desc: "Avance por 20 níveis e desbloqueie recompensas exclusivas LOOTIX.", href: "/temporadas", tag: "TEMPORADA 01" },
@@ -41,7 +42,7 @@ export default function Home() {
       <header className="navbar">
         <a className="brand" href="#"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a>
         <nav>
-          <a href="#explorar">Explorar</a><a href="/cosmeticos">Cosméticos</a><a href="/minha-colecao">Minha coleção</a><a href="/comparar">Comparar</a><a href="/ranking">Ranking</a><a href="/liga">Liga</a><a href="/conquistas">Conquistas</a><a href="/desafios">Desafios</a><a href="/perfil">Meu perfil</a><a href="/mapa">Mapa</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="/novidades">Radar</a><a href="/agenda">Agenda</a><a href="/eventos">Eventos</a><a href="/social">Social</a><a href="/mensagens">Mensagens</a><a href="/equipes">Equipes</a><a href="/confrontos">Confrontos</a><a href="/progresso">Meu progresso</a><a href="/temporadas">Temporadas</a><a href="/configuracoes">Personalizar</a><a href="#xp">Calculadora XP</a>
+          <a href="#explorar">Explorar</a><a href="/cosmeticos">Cosméticos</a><a href="/minha-colecao">Minha coleção</a><a href="/comparar">Comparar</a><a href="/ranking">Ranking</a><a href="/liga">Liga</a><a href="/conquistas">Conquistas</a><a href="/desafios">Desafios</a><a href="/perfil">Meu perfil</a><a href="/mapa">Mapa</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="/novidades">Radar</a><a href="/agenda">Agenda</a><a href="/eventos">Eventos</a><a href="/social">Social</a><a href="/mensagens">Mensagens</a><a href="/equipes">Equipes</a><a href="/clans">Clãs</a><a href="/confrontos">Confrontos</a><a href="/progresso">Meu progresso</a><a href="/temporadas">Temporadas</a><a href="/configuracoes">Personalizar</a><a href="#xp">Calculadora XP</a>
         </nav>
         <a className="nav-cta" href="#explorar">Explorar agora <span>↗</span></a>
         <div className="mobile-dock"><a href="/mapa"><span>⌖</span>MAPA</a><a href="/cosmeticos"><span>✦</span>ITENS</a><a href="/minha-colecao"><span>▣</span>COLEÇÃO</a><a href="/loja"><span>◈</span>LOJA</a><a href="/perfil"><span>◎</span>PERFIL</a></div>
