@@ -19,6 +19,7 @@ const catalog = [
 export default function RewardsInventoryPage() {
   const router = useRouter();
   const [items, setItems] = useState<OwnedItem[]>([]);
+  const [userId, setUserId] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [equipped, setEquipped] = useState<Record<string, string>>({});
@@ -29,6 +30,7 @@ export default function RewardsInventoryPage() {
     async function load() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { router.replace("/conta"); return; }
+      setUserId(user.id);
       const { data, error: dbError } = await supabase.from("user_cosmetics").select("id,type");
       if (!active) return;
       if (dbError) setError("Não foi possível carregar seu inventário de recompensas.");
@@ -47,7 +49,7 @@ export default function RewardsInventoryPage() {
     const kind = item.kind;
     const result = equipped[kind] === item.id
       ? await supabase.from("user_equipped_rewards").delete().eq("reward_kind", kind)
-      : await supabase.from("user_equipped_rewards").upsert({ reward_kind: kind, reward_id: item.id }, { onConflict: "user_id,reward_kind" });
+      : await supabase.from("user_equipped_rewards").upsert({ user_id: userId, reward_kind: kind, reward_id: item.id }, { onConflict: "user_id,reward_kind" });
     if (result.error) setActionMessage(result.error.message.includes("bloqueada") ? "Essa recompensa ainda não foi liberada." : "Não foi possível atualizar o equipamento. Confira se a migração foi aplicada.");
     else setEquipped(current => { const next = { ...current }; if (next[kind] === item.id) delete next[kind]; else next[kind] = item.id; return next; });
     setSavingReward("");
