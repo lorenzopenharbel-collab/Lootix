@@ -54,8 +54,42 @@ export default function ChallengesPage() {
   const seasonProgress = Math.min(100, Math.round(data.monthly.length / 20 * 100));
   const dateLabel = (date: Date) => date.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", timeZone: "UTC" });
 
+  useEffect(() => {
+    if (loading || error) return;
+    let active = true;
+    async function notifyCompleted() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || !active) return;
+      const weekKey = data.weekStart.toISOString().slice(0, 10);
+      const monthKey = now.toISOString().slice(0, 7);
+      const rows = [
+        ...data.challenges.filter(ch => ch.current >= ch.goal).map((ch, index) => ({
+          user_id: user.id,
+          title: "Desafio semanal concluído!",
+          message: `${ch.title}: você completou esta missão.`,
+          kind: "challenge",
+          href: "/desafios",
+          reference_key: `weekly:${weekKey}:${index}`
+        })),
+        ...(seasonDone ? [{
+          user_id: user.id,
+          title: "Desafio mensal concluído!",
+          message: "Você cadastrou 20 cosméticos neste mês. Mandou bem!",
+          kind: "challenge",
+          href: "/desafios",
+          reference_key: `monthly:${monthKey}`
+        }] : [])
+      ];
+      if (rows.length) {
+        await supabase.from("user_notifications").upsert(rows, { onConflict: "user_id,reference_key", ignoreDuplicates: true });
+      }
+    }
+    notifyCompleted();
+    return () => { active = false; };
+  }, [data, seasonDone, loading, error, now]);
+
   return <main className="profile-page challenges-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/conquistas">CONQUISTAS</a><a href="/ranking">RANKING</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/notificacoes">NOTIFICAÇÕES</a><a href="/conquistas">CONQUISTAS</a><a href="/ranking">RANKING</a></div></header>
     <section className="challenges-hero">
       <div className="eyebrow">MISSÕES DA COMUNIDADE</div>
       <h1>DESAFIOS<br/><span>LOOTIX.</span></h1>
