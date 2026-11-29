@@ -17,7 +17,7 @@ export default function PublicPlayerPage() {
   const [items, setItems] = useState<Cosmetic[]>([]);
   const [showcase, setShowcase] = useState<Cosmetic[]>([]);
   const [equipped, setEquipped] = useState<EquippedReward[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);\n  const [shareMessage, setShareMessage] = useState("");
   const [notFound, setNotFound] = useState(false);
   const xp = items.length * 100;
   const level = Math.floor(xp / 500) + 1;
@@ -36,6 +36,23 @@ export default function PublicPlayerPage() {
   const unlockedBadges = badges.filter(badge => badge.unlocked);
   const equippedFrame = equipped.find(row => row.reward_kind === "MOLDURA");
   const equippedDetails = equipped.map(row => ({ ...row, ...([{"id":"starter","kind":"EMBLEMA","icon":"🪙","name":"Emblema de Chegada"},{"id":"explorer","kind":"TÍTULO","icon":"🎒","name":"Explorador"},{"id":"ice-frame","kind":"MOLDURA","icon":"🧊","name":"Moldura Congelada"},{"id":"crystal","kind":"EMBLEMA","icon":"💎","name":"Cristal Raro"},{"id":"veteran","kind":"TÍTULO","icon":"👑","name":"Veterano da Ilha"},{"id":"versatile","kind":"EMBLEMA","icon":"🌈","name":"Coleção Versátil"},{"id":"legend","kind":"TÍTULO","icon":"🏆","name":"Lenda da Temporada"},{"id":"flame","kind":"EMBLEMA","icon":"🔥","name":"Chama Lendária"},{"id":"arena-master","kind":"TÍTULO","icon":"⚔️","name":"Mestre da Arena"},{"id":"storm-emblem","kind":"EMBLEMA","icon":"🌩️","name":"Tempestade Suprema"},{"id":"prism-frame","kind":"MOLDURA","icon":"🔮","name":"Moldura Prisma"}]).find(item => item.id === row.reward_id) })).filter((item: any) => item.name);
+
+  async function sharePlayerCard() {
+    const url = window.location.origin + "/jogador/" + profile?.username;
+    const title = (profile?.display_name || profile?.username || "Jogador") + " • LOOTIX";
+    const description = "Nível " + level + " · " + items.length + " itens · " + rank.name;
+    if (navigator.share) {
+      try { await navigator.share({ title, text: description, url }); return; } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareMessage("Link do cartão copiado!");
+    } catch {
+      setShareMessage("Copie o endereço desta página para compartilhar seu cartão.");
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -71,6 +88,17 @@ export default function PublicPlayerPage() {
       <div className={"player-avatar avatar-frame-" + rank.tone + (equippedFrame?.reward_id === "ice-frame" ? " avatar-equipped-ice" : equippedFrame?.reward_id === "prism-frame" ? " avatar-equipped-prism" : "")}>{profile.avatar_url ? <img src={profile.avatar_url} alt={"Avatar de " + (profile.display_name || profile.username)}/> : <span>🎮</span>}</div><div><div className="eyebrow">JOGADOR DA COMUNIDADE LOOTIX</div><h1>{profile.display_name || profile.username}</h1><p className="player-handle">@{profile.username}</p><div className={"player-title title-" + rank.tone}>{rank.icon} TÍTULO DESBLOQUEADO: {rank.name.toUpperCase()}</div>{profile.bio && <p>{profile.bio}</p>}</div>
       <div className="player-total"><strong>{items.length}</strong><span>ITENS NA COLEÇÃO</span><div className="player-level-mini">NÍVEL {level} · {xp.toLocaleString("pt-BR")} XP</div></div>
     </section>
+    <section className="lootix-player-card">
+      <div className="player-card-topline"><span>LOOTIX PLAYER CARD</span><span>PLAYER PROFILE / {profile.username.toUpperCase()}</span></div>
+      <div className="player-card-main">
+        <div className="player-card-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="" /> : <span>🎮</span>}</div>
+        <div className="player-card-identity"><small>JOGADOR LOOTIX</small><h2>{profile.display_name || profile.username}</h2><span>@{profile.username}</span><b>{rank.icon} {rank.name.toUpperCase()}</b></div>
+        <div className="player-card-level"><small>NÍVEL</small><strong>{level}</strong><span>{xp.toLocaleString("pt-BR")} XP</span></div>
+      </div>
+      <div className="player-card-stats"><div><b>{items.length}</b><span>ITENS</span></div><div><b>{categories}</b><span>CATEGORIAS</span></div><div><b>{unlockedBadges.length}</b><span>MEDALHAS</span></div></div>
+      <div className="player-card-footer"><span>CAIA NA ILHA. DOMINE O LOOT.</span><span>LOOTIX.GG • FAN COMMUNITY</span></div>
+    </section>
+    <div className="player-card-actions"><button type="button" onClick={sharePlayerCard}>COMPARTILHAR CARTÃO ↗</button><button type="button" className="player-card-copy" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setShareMessage("Link do cartão copiado!"); } catch { setShareMessage("Não foi possível copiar automaticamente."); } }}>COPIAR LINK</button>{shareMessage && <small role="status">{shareMessage}</small>}</div>
     {showcase.length > 0 && <section className="player-showcase-section"><div className="eyebrow">DESTAQUES DO JOGADOR</div><h2>MINHA <span>VITRINE.</span></h2><div className="player-showcase-grid">{showcase.map(item => <article className="player-showcase-card" key={item.id}><div>{item.image_url ? <img src={item.image_url} alt={item.name} loading="lazy"/> : "🎮"}</div><strong>{item.name}</strong><small>{labels[item.type] || "Cosmético"}</small></article>)}</div></section>}
     <section className="player-achievement-strip"><div className={"player-rank-emblem rank-" + rank.tone}><span>{rank.icon}</span><div><small>PATENTE DA COMUNIDADE</small><strong>{rank.name}</strong></div></div><div className="player-stat-chip"><b>{categories}</b><span>CATEGORIAS</span></div><div className="player-stat-chip"><b>{level}</b><span>NÍVEL LOOTIX</span></div><div className="player-stat-chip"><b>{xp.toLocaleString("pt-BR")}</b><span>XP TOTAL</span></div></section>
     <section className="public-badges-section equipped-public-section"><div className="public-badges-heading"><div><div className="eyebrow">IDENTIDADE PERSONALIZADA</div><h2>ITENS <span>EQUIPADOS.</span></h2></div><b>{equippedDetails.length}/3</b></div>{equippedDetails.length ? <div className="equipped-public-grid">{equippedDetails.map((item: any) => <article className={"equipped-public-card equipped-kind-" + item.kind.toLowerCase().replace("í","i")} key={item.reward_id}><span>{item.icon}</span><small>{item.kind}</small><strong>{item.name}</strong></article>)}</div> : <p className="equipped-public-empty">Este jogador ainda não equipou recompensas na vitrine.</p>}</section>
