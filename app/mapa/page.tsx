@@ -14,14 +14,20 @@ export default function MapPage() {
   const [zoom, setZoom] = useState(1);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [routeIds, setRouteIds] = useState<string[]>([]);
+  const [dropId, setDropId] = useState("");
 
   useEffect(() => {
     try { setFavorites(JSON.parse(localStorage.getItem("lootix-map-favorites") || "[]")); } catch { setFavorites([]); }
+    try { setDropId(localStorage.getItem("lootix-map-drop") || ""); } catch { setDropId(""); }
   }, []);
 
   useEffect(() => {
     try { localStorage.setItem("lootix-map-favorites", JSON.stringify(favorites)); } catch {}
   }, [favorites]);
+
+  useEffect(() => {
+    try { if (dropId) localStorage.setItem("lootix-map-drop", dropId); else localStorage.removeItem("lootix-map-drop"); } catch {}
+  }, [dropId]);
 
   useEffect(() => {
     fetch("/api/map").then(async response => {
@@ -42,6 +48,8 @@ export default function MapPage() {
   const isFavorite = (poi: Poi) => favorites.includes(poiKey(poi));
   const isInRoute = (poi: Poi) => routeIds.includes(poiKey(poi));
   const routePois = routeIds.map(id => pois.find(poi => poiKey(poi) === id)).filter((poi): poi is Poi => Boolean(poi));
+  const dropPoi = pois.find(poi => poiKey(poi) === dropId);
+  const plannedStops = [...(dropPoi ? [dropPoi] : []), ...routePois.filter(poi => poiKey(poi) !== dropId)];
   const toggleFavorite = (poi: Poi) => setFavorites(current => current.includes(poiKey(poi)) ? current.filter(id => id !== poiKey(poi)) : [...current, poiKey(poi)]);
   const toggleRoute = (poi: Poi) => setRouteIds(current => current.includes(poiKey(poi)) ? current.filter(id => id !== poiKey(poi)) : [...current, poiKey(poi)]);
   const normalize = (value: number | undefined) => {
@@ -61,20 +69,20 @@ export default function MapPage() {
           <div className="map-stage">
             <div className="map-zoom-controls"><button onClick={()=>setZoom(value=>Math.min(2.5,Number((value+0.25).toFixed(2))))} aria-label="Aumentar zoom">+</button><span>{Math.round(zoom*100)}%</span><button onClick={()=>setZoom(value=>Math.max(1,Number((value-0.25).toFixed(2))))} aria-label="Diminuir zoom" disabled={zoom<=1}>−</button><button onClick={()=>setZoom(1)} aria-label="Redefinir zoom">↺</button></div>
             <div className="map-canvas" style={{transform:"scale("+zoom+")"}}>
-            {image && routePois.length > 1 && <svg className="map-route-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Trajeto planejado"><polyline points={routePois.map(poi=>normalize(poi.location?.x)+","+normalize(poi.location?.y)).join(" ")} fill="none" stroke="#39d5e8" strokeWidth="0.65" strokeDasharray="1.5 1" vectorEffect="non-scaling-stroke" /></svg>}
+            {image && plannedStops.length > 1 && <svg className="map-route-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Trajeto planejado"><polyline points={plannedStops.map(poi=>normalize(poi.location?.x)+","+normalize(poi.location?.y)).join(" ")} fill="none" stroke="#39d5e8" strokeWidth="0.65" strokeDasharray="1.5 1" vectorEffect="non-scaling-stroke" /></svg>}
             {image ? <img className="island-map-image" src={image} alt="Mapa atual do Fortnite" /> : <div className="map-fallback">MAPA INDISPONÍVEL</div>}
             {image && filtered.map((poi, index) => {
               const x = normalize(poi.location?.x);
               const y = normalize(poi.location?.y);
               const active = selected?.name === poi.name;
-              return <button key={poi.id ?? poi.name ?? index} className={(active ? "poi-marker selected" : "poi-marker") + (isInRoute(poi) ? " route-stop" : "") + (isFavorite(poi) ? " favorite" : "")} style={{ left: x + "%", top: y + "%" }} onClick={() => setSelected(poi)} title={poi.name} aria-label={"Selecionar " + poi.name}><span />{showLabels && <em>{poi.name}</em>}</button>;
+              return <button key={poi.id ?? poi.name ?? index} className={(active ? "poi-marker selected" : "poi-marker") + (isInRoute(poi) ? " route-stop" : "") + (isFavorite(poi) ? " favorite" : "") + (dropId === poiKey(poi) ? " drop-point" : "")} style={{ left: x + "%", top: y + "%" }} onClick={() => setSelected(poi)} title={poi.name} aria-label={"Selecionar " + poi.name}><span />{showLabels && <em>{poi.name}</em>}</button>;
             })}
             </div>
           </div>
           <aside className="poi-panel"><div className="poi-panel-head"><span className="eyebrow">PONTOS DE INTERESSE</span><b>{filtered.length}</b></div><p className="poi-filter-note">Mostrando {filtered.length} de {pois.length} locais da ilha</p>
-            {selected ? <div className="poi-selected"><small>LOCAL SELECIONADO</small><h2>{selected.name}</h2><div className="poi-action-row"><button onClick={()=>toggleFavorite(selected)}>{isFavorite(selected) ? "★ SALVO" : "☆ FAVORITAR"}</button><button onClick={()=>toggleRoute(selected)}>{isInRoute(selected) ? "− REMOVER ROTA" : "+ ADICIONAR À ROTA"}</button></div><button onClick={() => setSelected(null)}>LIMPAR SELEÇÃO</button></div> : <p className="poi-hint">Selecione um marcador no mapa ou escolha um local na lista.</p>}
+            {selected ? <div className="poi-selected"><small>LOCAL SELECIONADO</small><h2>{selected.name}</h2><div className="poi-action-row"><button onClick={()=>setDropId(poiKey(selected))}>{dropId === poiKey(selected) ? "✦ POUSO DEFINIDO" : "✦ DEFINIR POUSO"}</button><button onClick={()=>toggleFavorite(selected)}>{isFavorite(selected) ? "★ SALVO" : "☆ FAVORITAR"}</button><button onClick={()=>toggleRoute(selected)}>{isInRoute(selected) ? "− REMOVER ROTA" : "+ ADICIONAR À ROTA"}</button></div><button onClick={() => setSelected(null)}>LIMPAR SELEÇÃO</button></div> : <p className="poi-hint">Selecione um marcador no mapa ou escolha um local na lista.</p>}
             <div className="poi-list">{filtered.map((poi, index) => <button key={poi.id ?? poi.name ?? index} className={selected?.name === poi.name ? "poi-list-item active" : "poi-list-item"} onClick={() => setSelected(poi)}><span>{poi.name}</span><b>{isFavorite(poi) ? "★" : isInRoute(poi) ? "➜" : "↗"}</b></button>)}</div>
-            <section className="map-planner"><div className="poi-panel-head"><span className="eyebrow">MINHA ROTA</span><b>{routePois.length}</b></div><p className="poi-hint">Adicione locais para montar uma sequência de paradas. A linha conecta os pontos cadastrados pela API.</p>{routePois.map((poi,index)=><div className="map-route-stop" key={poiKey(poi)}><span>{index+1}. {poi.name}</span><button onClick={()=>toggleRoute(poi)} aria-label={"Remover "+poi.name}>×</button></div>)}{routePois.length>0 && <button className="map-clear-route" onClick={()=>setRouteIds([])}>LIMPAR ROTA</button>}</section>
+            <section className="map-planner"><div className="poi-panel-head"><span className="eyebrow">PLANO DE POUSO & ROTA</span><b>{plannedStops.length}</b></div><p className="poi-hint">Defina o pouso e adicione paradas. A linha conecta os pontos cadastrados pela API.</p>{dropPoi && <div className="map-drop-card"><small>POUSO ESCOLHIDO</small><strong>✦ {dropPoi.name}</strong><button onClick={()=>setDropId("")}>ALTERAR / LIMPAR</button></div>}{routePois.filter(poi=>poiKey(poi)!==dropId).map((poi,index)=><div className="map-route-stop" key={poiKey(poi)}><span>{index+1}. {poi.name}</span><button onClick={()=>toggleRoute(poi)} aria-label={"Remover "+poi.name}>×</button></div>)}{routePois.length>0 && <button className="map-clear-route" onClick={()=>setRouteIds([])}>LIMPAR PARADAS</button>}{(dropPoi || routePois.length>0) && <button className="map-clear-route" onClick={()=>{setDropId("");setRouteIds([]);}}>LIMPAR PLANO COMPLETO</button>}</section>
             <section className="map-favorites"><div className="poi-panel-head"><span className="eyebrow">LOCAIS FAVORITOS</span><b>{favorites.length}</b></div>{pois.filter(isFavorite).map(poi=><button className="poi-list-item" key={poiKey(poi)} onClick={()=>setSelected(poi)}><span>{poi.name}</span><b>★</b></button>)}{favorites.length===0 && <p className="poi-hint">Toque em um local e favorite para salvá-lo neste dispositivo.</p>}</section>
           </aside>
         </section>
