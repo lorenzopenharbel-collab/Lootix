@@ -513,3 +513,20 @@
 .teams-empty p { color: #9eacbf; font-size: .8rem; }
 @media (max-width: 900px) { .teams-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .team-create-panel { grid-template-columns: 1fr; } .teams-directory-heading { align-items: flex-start; flex-direction: column; } .teams-filters { width: 100%; } }
 @media (max-width: 600px) { .teams-grid { grid-template-columns: 1fr; } .team-create-panel form { grid-template-columns: 1fr; } .team-create-panel .team-description-field { grid-column: auto; } .teams-filters { min-width: 0; flex-direction: column; } .teams-filters select { width: 100%; } }
+
+.team-invite-form { display: grid; gap: .45rem; margin: .7rem 0 .8rem; padding: .75rem; border: 1px solid #34465d; border-radius: 8px; background: #0b1421; }
+.team-invite-form label { display: grid; gap: .4rem; color: #9eacbf; font-size: .6rem; font-weight: 900; }
+.team-invite-form input { width: 100%; padding: .7rem; border: 1px solid #34445b; border-radius: 6px; background: #101c2d; color: #f4f7fb; font: inherit; font-size: .8rem; }
+.team-invite-form button, .team-invite-actions button { padding: .7rem .85rem; border: 1px solid #a7f432; border-radius: 6px; background: #a7f432; color: #10170c; font-size: .62rem; font-weight: 950; cursor: pointer; }
+.team-invite-form button:disabled, .team-invite-actions button:disabled { opacity: .55; cursor: not-allowed; }
+.team-invite-form small { color: #b9ed80; font-size: .68rem; }
+.team-invites-inbox { max-width: 1050px; margin: 1.5rem auto 2rem; padding: 1.2rem; border: 1px solid #4c6630; border-radius: 12px; background: #121f1b; }
+.team-invites-inbox h2 { margin: .4rem 0 1rem; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.team-invites-inbox h2 span { color: #a7f432; }
+.team-invite-card { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-top: 1px solid #344b38; }
+.team-invite-card b { color: #eff9e9; }
+.team-invite-card p { margin: .35rem 0; color: #b4c4b5; font-size: .78rem; }
+.team-invite-card small { color: #829487; font-size: .65rem; }
+.team-invite-actions { display: flex; gap: .5rem; flex-shrink: 0; }
+.team-invite-actions button:last-child { border-color: #586b5b; background: transparent; color: #d5e0d5; }
+@media (max-width: 600px) { .team-invite-card { align-items: flex-start; flex-direction: column; } .team-invite-actions { width: 100%; } .team-invite-actions button { flex: 1; } }
