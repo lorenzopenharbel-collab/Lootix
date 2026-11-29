@@ -1429,3 +1429,24 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .clan-hall-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:20px;padding:15px;border-radius:10px;background:rgba(255,255,255,.035)}.clan-hall-bottom>div{display:flex;align-items:center;gap:11px}.clan-hall-bottom>div>span{font-size:22px}.clan-hall-bottom b,.clan-hall-bottom small{display:block}.clan-hall-bottom b{font-size:9px;letter-spacing:1px}.clan-hall-bottom small{margin-top:4px;color:var(--muted);font-size:9px}.clan-hall-bottom>a{color:var(--accent);font-size:9px;font-weight:900;white-space:nowrap}.clan-hall-note{margin:13px 0 0;color:var(--muted);font-size:9px;line-height:1.5}
 @media(max-width:850px){.clan-hall-trophies{grid-template-columns:repeat(3,minmax(0,1fr))}.clan-hall-achievements{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.clan-hall{padding:17px}.clan-hall-heading{align-items:flex-start;flex-direction:column}.clan-hall-score{width:100%}.clan-hall-trophies{grid-template-columns:repeat(2,minmax(0,1fr))}.clan-hall-achievements{grid-template-columns:1fr}.clan-hall-bottom{align-items:flex-start;flex-direction:column}.clan-hall-bottom>a{width:100%;text-align:center}}
+
+
+/* COSMETIC DETAIL EXPERIENCE */
+.cosmetic-details-button{width:100%;margin:0 0 7px;padding:9px 8px;border:1px solid rgba(165,240,75,.3);border-radius:3px;background:rgba(165,240,75,.06);color:var(--accent);font-size:8px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+.cosmetic-modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(2,6,12,.84);backdrop-filter:blur(9px);display:grid;place-items:center;padding:20px}
+.cosmetic-modal{position:relative;width:min(760px,100%);max-height:90vh;overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid rgba(165,240,75,.3);border-radius:16px;background:linear-gradient(145deg,#172638,#0b121e);box-shadow:0 24px 90px #000b}
+.cosmetic-modal-close{position:absolute;z-index:2;right:12px;top:12px;width:34px;height:34px;border:1px solid #ffffff30;border-radius:50%;background:#08111dcc;color:white;font-size:15px;cursor:pointer}
+.cosmetic-modal-art{min-height:350px;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 40%,#405365,#142131 68%,#0c1521)}
+.cosmetic-modal-art img{width:100%;height:100%;max-height:440px;object-fit:contain;filter:drop-shadow(0 20px 25px #0009)}
+.cosmetic-modal-info{padding:38px 28px 28px;align-self:center}
+.cosmetic-modal-info h2{font:36px 'Barlow Condensed';margin:8px 0}
+.cosmetic-modal-info>p{font-size:12px;line-height:1.7;color:var(--muted)}
+.cosmetic-modal-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.cosmetic-modal-facts>div{padding:12px;border:1px solid var(--line);border-radius:8px;background:#09121e}
+.cosmetic-modal-facts small,.cosmetic-modal-facts b{display:block}
+.cosmetic-modal-facts small{font-size:8px;color:var(--muted);letter-spacing:1px;font-weight:900}
+.cosmetic-modal-facts b{margin-top:6px;font-size:11px;overflow-wrap:anywhere}
+.cosmetic-modal-id{margin:14px 0;color:var(--muted);font-size:8px;letter-spacing:1px}
+.cosmetic-modal-id code{display:block;margin-top:5px;color:#dbe6f4;font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
+.cosmetic-modal-info .owned-button{width:100%}
+@media(max-width:620px){.cosmetic-modal{grid-template-columns:1fr;max-height:92vh}.cosmetic-modal-art{min-height:210px;height:230px}.cosmetic-modal-art img{max-height:220px}.cosmetic-modal-info{padding:20px}.cosmetic-modal-info h2{font-size:29px}.cosmetic-modal-backdrop{padding:10px}}
