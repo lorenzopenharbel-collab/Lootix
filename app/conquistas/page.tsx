@@ -45,8 +45,30 @@ export default function AchievementsPage() {
   }), [items]);
   const unlocked = progress.filter(item => item.unlocked).length;
 
+  useEffect(() => {
+    if (loading || error) return;
+    let active = true;
+    async function notifyUnlocked() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || !active) return;
+      const rows = progress.filter(item => item.unlocked).map(item => ({
+        user_id: user.id,
+        title: "Conquista desbloqueada!",
+        message: `${item.title}: ${item.desc}`,
+        kind: "achievement",
+        href: "/conquistas",
+        reference_key: `achievement:${item.id}`
+      }));
+      if (rows.length) {
+        await supabase.from("user_notifications").upsert(rows, { onConflict: "user_id,reference_key", ignoreDuplicates: true });
+      }
+    }
+    notifyUnlocked();
+    return () => { active = false; };
+  }, [progress, loading, error]);
+
   return <main className="profile-page achievements-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/ranking">RANKING</a><a href="/perfil">MEU PERFIL</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/notificacoes">NOTIFICAÇÕES</a><a href="/ranking">RANKING</a><a href="/perfil">MEU PERFIL</a></div></header>
     <section className="achievements-hero">
       <div className="eyebrow">DESAFIOS DA COMUNIDADE</div>
       <h1>CONQUISTE<br/><span>SEU LUGAR.</span></h1>
