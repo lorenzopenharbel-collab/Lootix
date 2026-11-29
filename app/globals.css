@@ -765,3 +765,7 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 @media(prefers-reduced-motion:reduce){.ring-two{animation:none}.visual-tile{transition:none}}
 .feature-card,.cosmetic-card,.shop-card,.news-card,.team-card,.showdown-card{box-shadow:0 8px 24px #0002}
 .feature-card:focus-visible,.visual-tile:focus-visible,.mission-actions a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* Mobile quick navigation */
+.mobile-dock{display:none}
+@media(max-width:800px){.mobile-dock{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:7px;border:1px solid #ffffff25;border-radius:13px;background:#0b1423eF;backdrop-filter:blur(18px);box-shadow:0 12px 38px #0009}.mobile-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;border-radius:8px;color:#aebbd0;font-size:8px;font-weight:950;letter-spacing:.5px}.mobile-dock a:active,.mobile-dock a:hover{background:#ffffff10;color:var(--accent)}.mobile-dock a span{font-size:18px;color:var(--accent)}body:has(.mobile-dock){padding-bottom:82px}}
