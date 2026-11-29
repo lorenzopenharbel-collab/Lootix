@@ -360,3 +360,36 @@
 .notifications-empty p { color: #9eacbf; line-height: 1.6; }
 .notifications-empty a { display: inline-block; margin-top: .7rem; color: #a7f432; font-size: .75rem; font-weight: 900; }
 @media (max-width: 640px) { .notification-card { align-items: flex-start; flex-wrap: wrap; padding: .9rem; } .notification-icon { width: 42px; height: 42px; font-size: 1.2rem; } .notification-copy { width: calc(100% - 58px); } .notification-card > button { margin-left: 58px; } .notification-mark-all { margin: .8rem 0 0; } }
+
+
+/* LOOTIX updates radar */
+.updates-hero { max-width: 1200px; margin: 4rem auto 2.5rem; padding: clamp(1.5rem, 5vw, 3.5rem); border: 1px solid #34452b; border-radius: 18px; background: radial-gradient(circle at 85% 15%, #263c24, #101a2a 58%); }
+.updates-hero h1 { margin: 1rem 0; font-size: clamp(3rem, 9vw, 6.5rem); line-height: .9; letter-spacing: -.065em; }
+.updates-hero h1 span, .updates-heading h2 span { color: #a7f432; }
+.updates-hero > p { max-width: 650px; color: #b1bfd0; line-height: 1.6; }
+.updates-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.updates-actions > span { color: #94a3b8; font-size: .68rem; font-weight: 800; }
+.updates-actions button { padding: .85rem 1rem; border: 1px solid #6a913b; border-radius: 8px; background: #a7f432; color: #101a0a; font-size: .68rem; font-weight: 950; cursor: pointer; }
+.updates-actions button:disabled { opacity: .6; cursor: wait; }
+.updates-section { max-width: 1200px; margin: 3rem auto; }
+.updates-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+.updates-heading h2 { margin: .4rem 0 0; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.04em; }
+.updates-heading > a { color: #a7f432; font-size: .65rem; font-weight: 900; white-space: nowrap; }
+.updates-news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.updates-news-card { overflow: hidden; border: 1px solid #26354a; border-radius: 14px; background: #101a2a; }
+.updates-news-card > img, .updates-news-placeholder { display: grid; place-items: center; width: 100%; height: 170px; object-fit: cover; background: linear-gradient(135deg, #263c24, #172438); color: #a7f432; font-size: 3rem; }
+.updates-news-card > div:last-child { padding: 1.1rem; }
+.updates-news-card h3, .updates-offer-card h3 { margin: .55rem 0; color: #f4f7fb; font-size: 1rem; line-height: 1.35; }
+.updates-news-card p { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 4; -webkit-box-orient: vertical; color: #9eacbf; font-size: .8rem; line-height: 1.55; }
+.updates-shop-section { padding-top: 1.5rem; border-top: 1px solid #26354a; }
+.updates-offer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.updates-offer-card { overflow: hidden; border: 1px solid #26354a; border-radius: 13px; background: #101a2a; }
+.updates-offer-art { display: grid; place-items: center; height: 180px; padding: .8rem; background: radial-gradient(circle, #2a3d31, #172438 70%); }
+.updates-offer-art img { width: 100%; height: 100%; object-fit: contain; }
+.updates-offer-art span { font-size: 2.5rem; }
+.updates-offer-card > div:last-child { padding: 1rem; }
+.updates-offer-card h3 { min-height: 42px; }
+.updates-offer-card b { color: #a7f432; font-size: .72rem; }
+.updates-disclaimer { max-width: 1200px; margin: 2rem auto; color: #8291a6; font-size: .72rem; line-height: 1.6; }
+@media (max-width: 850px) { .updates-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 1rem; } .updates-offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 1rem; } .updates-section, .updates-disclaimer { margin-left: 1rem; margin-right: 1rem; } .updates-hero { margin-left: 1rem; margin-right: 1rem; } }
+@media (max-width: 560px) { .updates-news-grid, .updates-offer-grid { grid-template-columns: 1fr; } .updates-heading { align-items: flex-start; flex-direction: column; } .updates-news-card > img, .updates-news-placeholder { height: 190px; } }
