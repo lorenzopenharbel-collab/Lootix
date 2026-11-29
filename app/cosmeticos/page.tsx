@@ -21,6 +21,9 @@ export default function CosmeticsPage() {
   const [category,setCategory] = useState("all");
   const [query,setQuery] = useState("");
   const [rarity,setRarity] = useState("all");
+  const [setName,setSetName] = useState("all");
+  const [season,setSeason] = useState("all");
+  const [sort,setSort] = useState("featured");
   const [visible,setVisible] = useState(60);
   const [loading,setLoading] = useState(true);
   const [busyId,setBusyId] = useState("");
@@ -51,11 +54,21 @@ export default function CosmeticsPage() {
   }, []);
 
   const rarities = useMemo(() => Array.from(new Set(items.filter(item => category === "all" || item.type?.value === category).map(item => item.rarity?.value).filter(Boolean))) as string[], [items,category]);
-  const filtered = useMemo(() => items.filter(item =>
-    (category === "all" || item.type?.value === category) &&
-    item.name.toLowerCase().includes(query.toLowerCase()) &&
-    (rarity === "all" || item.rarity?.value === rarity)
-  ), [items,category,query,rarity]);
+  const sets = useMemo(() => Array.from(new Set(items.map(item => item.set?.name || item.set?.partOf).filter((value): value is string => Boolean(value)))).sort((a,b) => a.localeCompare(b, "pt-BR")), [items]);
+  const seasons = useMemo(() => Array.from(new Set(items.map(item => item.introduction?.season).filter((value): value is string => Boolean(value)))).sort((a,b) => a.localeCompare(b, "pt-BR", { numeric: true })), [items]);
+  const filtered = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
+    const result = items.filter(item =>
+      (category === "all" || item.type?.value === category) &&
+      [item.name, item.set?.name, item.set?.partOf].filter(Boolean).join(" ").toLocaleLowerCase("pt-BR").includes(normalizedQuery) &&
+      (rarity === "all" || item.rarity?.value === rarity) &&
+      (setName === "all" || (item.set?.name || item.set?.partOf) === setName) &&
+      (season === "all" || item.introduction?.season === season)
+    );
+    if (sort === "name") result.sort((a,b) => a.name.localeCompare(b.name, "pt-BR"));
+    if (sort === "newest") result.sort((a,b) => (Date.parse(b.added || "") || 0) - (Date.parse(a.added || "") || 0));
+    return result;
+  }, [items,category,query,rarity,setName,season,sort]);
 
   async function toggleFavorite(item: Cosmetic) {
     if (!userId) { router.push("/conta"); return; }
@@ -104,7 +117,7 @@ export default function CosmeticsPage() {
   return <main className="catalog-page">
     <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO ({owned.size})</a><a href="/favoritos">FAVORITOS ({favorites.size})</a><a href="/conta">{userId ? "CONTA" : "ENTRAR"}</a></div></header>
     <section className="catalog-hero"><div className="eyebrow">CATÁLOGO COMPLETO • FORTNITE</div><h1>SEU LOOT.<br/><span>SUA HISTÓRIA.</span></h1><p>Explore skins, picaretas, acessórios, asas-deltas, emotes e envelopamentos. Toque em “TENHO” para salvar cada item na sua coleção pessoal.</p></section>
-    <div className="catalog-toolbar"><input className="catalog-search" value={query} onChange={e => {setQuery(e.target.value);setVisible(60);}} placeholder="Buscar cosmético pelo nome..."/><select className="catalog-select" value={rarity} onChange={e => {setRarity(e.target.value);setVisible(60);}}><option value="all">Todas as raridades</option>{rarities.map(value => <option key={value} value={value}>{rarityNames[value] || value}</option>)}</select></div>
+    <div className="catalog-toolbar"><input className="catalog-search" value={query} onChange={e => {setQuery(e.target.value);setVisible(60);}} placeholder="Buscar item, skin ou conjunto..."/><select className="catalog-select" value={rarity} onChange={e => {setRarity(e.target.value);setVisible(60);}}><option value="all">Todas as raridades</option>{rarities.map(value => <option key={value} value={value}>{rarityNames[value] || value}</option>)}</select><select className="catalog-select" value={setName} onChange={e => {setSetName(e.target.value);setVisible(60);}}><option value="all">Todos os conjuntos</option>{sets.map(value => <option key={value} value={value}>{value}</option>)}</select><select className="catalog-select" value={season} onChange={e => {setSeason(e.target.value);setVisible(60);}}><option value="all">Todas as temporadas</option>{seasons.map(value => <option key={value} value={value}>{value}</option>)}</select><select className="catalog-select" value={sort} onChange={e => {setSort(e.target.value);setVisible(60);}}><option value="featured">Ordem original</option><option value="newest">Adicionados recentemente</option><option value="name">Nome: A–Z</option></select></div>
     <div className="collection-filters catalog-category-filters">{categories.map(cat => <button key={cat.id} className={category === cat.id ? "active" : ""} onClick={() => {setCategory(cat.id);setRarity("all");setVisible(60);}}>{cat.label}</button>)}</div>
     <div className="catalog-meta"><span>{loading ? "CARREGANDO..." : error && !items.length ? "CATÁLOGO INDISPONÍVEL" : filtered.length.toLocaleString("pt-BR") + " ITENS"}</span><span>{owned.size} NA SUA COLEÇÃO</span></div>
     {error && <div className="catalog-state">{error}</div>}
