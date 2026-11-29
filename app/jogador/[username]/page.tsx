@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
-type Profile = { user_id: string; username: string; display_name: string; bio: string; is_public: boolean; avatar_url?: string | null };
+type Profile = { user_id: string; username: string; display_name: string; bio: string; is_public: boolean; avatar_url?: string | null; profile_theme?: string; banner_style?: string; showcase_cosmetic_ids?: string[] };
 type Cosmetic = { id: string; name: string; type: string; rarity: string | null; image_url: string | null };
 type EquippedReward = { reward_kind: string; reward_id: string };
 
@@ -15,6 +15,7 @@ export default function PublicPlayerPage() {
   const username = decodeURIComponent(params.username || "").toLowerCase();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [items, setItems] = useState<Cosmetic[]>([]);
+  const [showcase, setShowcase] = useState<Cosmetic[]>([]);
   const [equipped, setEquipped] = useState<EquippedReward[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -38,13 +39,19 @@ export default function PublicPlayerPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const { data } = await supabase.from("user_profiles").select("user_id, username, display_name, bio, is_public, avatar_url").eq("username", username).eq("is_public", true).maybeSingle();
+      const { data } = await supabase.from("user_profiles").select("user_id, username, display_name, bio, is_public, avatar_url, profile_theme, banner_style, showcase_cosmetic_ids").eq("username", username).eq("is_public", true).maybeSingle();
       if (!active) return;
       if (!data) { setNotFound(true); setLoading(false); return; }
       setProfile(data as Profile);
       const { data: cosmetics } = await supabase.from("user_cosmetics").select("id, name, type, rarity, image_url").eq("user_id", data.user_id).order("added_at", { ascending: false });
       if (!active) return;
       setItems((cosmetics || []) as Cosmetic[]);
+      const showcaseIds = Array.isArray(data.showcase_cosmetic_ids) ? data.showcase_cosmetic_ids : [];
+      if (showcaseIds.length) {
+        const { data: featured } = await supabase.from("user_cosmetics").select("id, name, type, rarity, image_url").eq("user_id", data.user_id).in("id", showcaseIds);
+        if (!active) return;
+        setShowcase((featured || []) as Cosmetic[]);
+      }
       const { data: worn } = await supabase.from("user_equipped_rewards").select("reward_kind,reward_id").eq("user_id", data.user_id);
       if (!active) return;
       setEquipped((worn || []) as EquippedReward[]);
@@ -59,10 +66,11 @@ export default function PublicPlayerPage() {
 
   return <main className="profile-page">
     <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/cosmeticos">CATÁLOGO</a><a href="/conta">CRIAR CONTA</a></div></header>
-    <section className="public-player-hero">
+    <section className={"public-player-hero profile-theme-" + (profile.profile_theme || "classic") + " profile-banner-" + (profile.banner_style || "kevin")}>
       <div className={"player-avatar avatar-frame-" + rank.tone}>{profile.avatar_url ? <img src={profile.avatar_url} alt={"Avatar de " + (profile.display_name || profile.username)}/> : <span>🎮</span>}</div><div><div className="eyebrow">JOGADOR DA COMUNIDADE LOOTIX</div><h1>{profile.display_name || profile.username}</h1><p className="player-handle">@{profile.username}</p><div className={"player-title title-" + rank.tone}>{rank.icon} TÍTULO DESBLOQUEADO: {rank.name.toUpperCase()}</div>{profile.bio && <p>{profile.bio}</p>}</div>
       <div className="player-total"><strong>{items.length}</strong><span>ITENS NA COLEÇÃO</span><div className="player-level-mini">NÍVEL {level} · {xp.toLocaleString("pt-BR")} XP</div></div>
     </section>
+    {showcase.length > 0 && <section className="player-showcase-section"><div className="eyebrow">DESTAQUES DO JOGADOR</div><h2>MINHA <span>VITRINE.</span></h2><div className="player-showcase-grid">{showcase.map(item => <article className="player-showcase-card" key={item.id}><div>{item.image_url ? <img src={item.image_url} alt={item.name} loading="lazy"/> : "🎮"}</div><strong>{item.name}</strong><small>{labels[item.type] || "Cosmético"}</small></article>)}</div></section>}
     <section className="player-achievement-strip"><div className={"player-rank-emblem rank-" + rank.tone}><span>{rank.icon}</span><div><small>PATENTE DA COMUNIDADE</small><strong>{rank.name}</strong></div></div><div className="player-stat-chip"><b>{categories}</b><span>CATEGORIAS</span></div><div className="player-stat-chip"><b>{level}</b><span>NÍVEL LOOTIX</span></div><div className="player-stat-chip"><b>{xp.toLocaleString("pt-BR")}</b><span>XP TOTAL</span></div></section>
     <section className="public-badges-section equipped-public-section"><div className="public-badges-heading"><div><div className="eyebrow">IDENTIDADE PERSONALIZADA</div><h2>ITENS <span>EQUIPADOS.</span></h2></div><b>{equippedDetails.length}/3</b></div>{equippedDetails.length ? <div className="equipped-public-grid">{equippedDetails.map((item: any) => <article className={"equipped-public-card equipped-kind-" + item.kind.toLowerCase().replace("í","i")} key={item.reward_id}><span>{item.icon}</span><small>{item.kind}</small><strong>{item.name}</strong></article>)}</div> : <p className="equipped-public-empty">Este jogador ainda não equipou recompensas na vitrine.</p>}</section>
     <section className="public-badges-section"><div className="public-badges-heading"><div><div className="eyebrow">VITRINE DE CONQUISTAS</div><h2>MEDALHAS <span>DESBLOQUEADAS.</span></h2></div><b>{unlockedBadges.length}/{badges.length}</b></div><div className="public-badges-grid">{badges.map(badge => <div key={badge.id} className={"public-badge " + (badge.unlocked ? "earned" : "unearned")} title={badge.name}><span>{badge.unlocked ? badge.icon : "🔒"}</span><small>{badge.name}</small></div>)}</div></section>
