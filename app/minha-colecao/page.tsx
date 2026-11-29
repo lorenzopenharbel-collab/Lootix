@@ -1,74 +1,38 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect,useMemo,useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-
-type OwnedItem = { id: string; cosmetic_id: string; name: string; type: string; rarity: string | null; image_url: string | null; added_at: string };
-const categories = [
-  { id: "all", label: "Tudo" }, { id: "outfit", label: "Skins" }, { id: "pickaxe", label: "Picaretas" },
-  { id: "backpack", label: "Acessórios" }, { id: "glider", label: "Asas-deltas" }, { id: "emote", label: "Emotes" },
-  { id: "wrap", label: "Envelopamentos" }, { id: "other", label: "Outros" }
-];
-
-export default function MyCollectionPage() {
-  const router = useRouter();
-  const [items, setItems] = useState<OwnedItem[]>([]);
-  const [catalogTotal, setCatalogTotal] = useState(0);
-  const [category, setCategory] = useState("all");
-  const [query, setQuery] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let active = true;
-    async function load() {
-      const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (!user) { router.replace("/conta"); return; }
-      if (authError) { setError(authError.message); setLoading(false); return; }
-      const { data, error: dbError } = await supabase.from("user_cosmetics").select("*").order("added_at", { ascending: false });
-      if (!active) return;
-      if (dbError) setError(dbError.message);
-      else setItems((data || []) as OwnedItem[]);
-      setLoading(false);
-    }
-    load();
-    fetch("/api/cosmetics").then(response => response.ok ? response.json() : null).then(payload => {
-      if (active && Array.isArray(payload?.data)) setCatalogTotal(payload.data.length);
-    }).catch(() => {});
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) router.replace("/conta");
-    });
-    return () => { active = false; listener.subscription.unsubscribe(); };
-  }, [router]);
-
-  const filtered = useMemo(() => items.filter(item =>
-    (category === "all" || item.type === category) && item.name.toLowerCase().includes(query.toLowerCase())
-  ), [items, category, query]);
-
-  async function remove(item: OwnedItem) {
-    const { error: deleteError } = await supabase.from("user_cosmetics").delete().eq("id", item.id);
-    if (deleteError) setError(deleteError.message);
-    else setItems(current => current.filter(entry => entry.id !== item.id));
-  }
-
-  async function logout() {
-    await supabase.auth.signOut();
-    router.push("/");
-  }
-
-  return <main className="catalog-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/notificacoes">NOTIFICAÇÕES</a><a href="/perfil">MEU PERFIL</a><a href="/conquistas">CONQUISTAS</a><a href="/desafios">DESAFIOS</a><a href="/comparar">COMPARAR</a><a href="/cosmeticos">CATÁLOGO</a><a href="/favoritos">FAVORITOS</a><button onClick={logout}>SAIR</button></div></header>
-    <section className="catalog-hero"><div className="eyebrow">SEU INVENTÁRIO PESSOAL</div><h1>MINHA<br/><span>COLEÇÃO.</span></h1><p>Marque os cosméticos que você já possui no Fortnite. Sua coleção fica salva nesta conta e só você pode visualizar ou alterar seus itens.</p></section>
-    <section className="collection-stats"><div><strong>{items.length}</strong><span>ITENS NA COLEÇÃO</span></div><div><strong>{new Set(items.map(item => item.type)).size}</strong><span>CATEGORIAS COM ITENS</span></div><div><strong>{catalogTotal ? Math.min(100, Math.round(items.length / catalogTotal * 100)) : 0}%</strong><span>DO CATÁLOGO COLETADO</span></div><a href="/cosmeticos">+ ADICIONAR ITENS</a></section>
-    <div className="collection-tools"><input className="catalog-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar na minha coleção..."/><div className="collection-filters">{categories.map(cat => <button key={cat.id} className={category === cat.id ? "active" : ""} onClick={() => setCategory(cat.id)}>{cat.label}</button>)}</div></div>
-    {loading && <div className="catalog-state">CARREGANDO SUA COLEÇÃO...</div>}
-    {error && <div className="catalog-state">{error}</div>}
-    {!loading && !error && filtered.length === 0 && <div className="catalog-state">Sua coleção ainda não tem itens nesta categoria. <a href="/cosmeticos">Explore o catálogo para adicionar.</a></div>}
-    <section className="cosmetic-grid">{filtered.map(item => <article className="cosmetic-card" key={item.id}>
-      <div className="cosmetic-art">{item.image_url ? <img src={item.image_url} alt={item.name} loading="lazy"/> : <span>🎮</span>}</div>
-      <div className="cosmetic-info"><span className="rarity-label">{item.rarity || "Cosmético"}</span><h3 title={item.name}>{item.name}</h3><button className="owned-button remove" onClick={() => remove(item)}>✓ NA COLEÇÃO · REMOVER</button></div>
-    </article>)}</section>
-    <footer className="catalog-footer">A coleção é informada manualmente por você e não é sincronizada automaticamente com a conta Epic Games.</footer>
-  </main>;
+type OwnedItem={id:string;cosmetic_id:string;name:string;type:string;rarity:string|null;image_url:string|null;added_at:string;set_name?:string|null};
+type CatalogItem={id:string;name:string;type?:{value?:string};rarity?:{displayValue?:string;value?:string};set?:{name?:string;partOf?:string};images?:{icon?:string;featured?:string;smallIcon?:string}};
+const categories=[{id:"all",label:"Tudo"},{id:"outfit",label:"Skins"},{id:"pickaxe",label:"Picaretas"},{id:"backpack",label:"Acessórios"},{id:"glider",label:"Asas-deltas"},{id:"emote",label:"Emotes"},{id:"wrap",label:"Envelopamentos"},{id:"other",label:"Outros"}];
+const rarityOrder=["Mítico","Lendário","Épico","Raro","Incomum","Comum"];
+export default function MyCollectionPage(){
+ const router=useRouter();const [items,setItems]=useState<OwnedItem[]>([]);const [catalog,setCatalog]=useState<CatalogItem[]>([]);const [category,setCategory]=useState("all");const [rarity,setRarity]=useState("all");const [setFilter,setSetFilter]=useState("all");const [query,setQuery]=useState("");const [sort,setSort]=useState("recent");const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [busy,setBusy]=useState("");
+ useEffect(()=>{let active=true;async function load(){const {data:{user},error:authError}=await supabase.auth.getUser();if(!user){router.replace("/conta");return;}if(authError){setError(authError.message);setLoading(false);return;}const [{data,error:dbError},catalogResponse]=await Promise.all([supabase.from("user_cosmetics").select("*").order("added_at",{ascending:false}),fetch("/api/cosmetics").catch(()=>null)]);if(!active)return;if(dbError)setError(dbError.message);else setItems((data||[]) as OwnedItem[]);if(catalogResponse?.ok){const payload=await catalogResponse.json();if(active&&Array.isArray(payload?.data))setCatalog(payload.data as CatalogItem[]);}if(active)setLoading(false);}load();const {data:listener}=supabase.auth.onAuthStateChange((_event,session)=>{if(!session)router.replace("/conta");});return()=>{active=false;listener.subscription.unsubscribe();};},[router]);
+ const catalogMap=useMemo(()=>new Map(catalog.map(item=>[item.id,item])),[catalog]);
+ const enriched=useMemo(()=>items.map(item=>({...item,set_name:item.set_name||catalogMap.get(item.cosmetic_id)?.set?.name||catalogMap.get(item.cosmetic_id)?.set?.partOf||null})),[items,catalogMap]);
+ const rarities=useMemo(()=>Array.from(new Set(items.map(i=>i.rarity).filter((v):v is string=>Boolean(v)))).sort((a,b)=>{const ai=rarityOrder.indexOf(a),bi=rarityOrder.indexOf(b);return(ai<0?99:ai)-(bi<0?99:bi)||a.localeCompare(b,"pt-BR");}),[items]);
+ const sets=useMemo(()=>Array.from(new Set(enriched.map(i=>i.set_name).filter((v):v is string=>Boolean(v)))).sort((a,b)=>a.localeCompare(b,"pt-BR")),[enriched]);
+ const filtered=useMemo(()=>{const term=query.trim().toLocaleLowerCase("pt-BR");const rows=enriched.filter(i=>(category==="all"||i.type===category)&&(rarity==="all"||i.rarity===rarity)&&(setFilter==="all"||i.set_name===setFilter)&&i.name.toLocaleLowerCase("pt-BR").includes(term));return rows.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name,"pt-BR"):sort==="rarity"?(rarityOrder.indexOf(a.rarity||"")-rarityOrder.indexOf(b.rarity||"")):new Date(b.added_at).getTime()-new Date(a.added_at).getTime());},[enriched,category,rarity,setFilter,query,sort]);
+ const setProgress=useMemo(()=>{const all:Record<string,{total:number;owned:number}>={};catalog.forEach(c=>{const name=c.set?.name||c.set?.partOf;if(name){all[name]??={total:0,owned:0};all[name].total++;if(items.some(i=>i.cosmetic_id===c.id))all[name].owned++;}});return Object.entries(all).filter(([,v])=>v.owned>0).map(([name,v])=>({name,...v,pct:Math.round(v.owned/v.total*100)})).sort((a,b)=>b.pct-a.pct||b.owned-a.owned).slice(0,6);},[catalog,items]);
+ const categoryStats=categories.filter(c=>c.id!=="all").map(c=>({label:c.label,count:items.filter(i=>i.type===c.id).length})).filter(c=>c.count>0);
+ const mythic=items.filter(i=>i.rarity?.toLowerCase().includes("mític")||i.rarity?.toLowerCase().includes("mythic")).length;
+ async function remove(item:OwnedItem){setBusy(item.id);const {error:e}=await supabase.from("user_cosmetics").delete().eq("id",item.id);if(e)setError(e.message);else setItems(current=>current.filter(x=>x.id!==item.id));setBusy("");}
+ function exportCollection(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),items:items.map(({cosmetic_id,name,type,rarity,image_url,added_at})=>({cosmetic_id,name,type,rarity,image_url,added_at}))},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="lootix-minha-colecao.json";a.click();URL.revokeObjectURL(url);}
+ async function logout(){await supabase.auth.signOut();router.push("/");}
+ return <main className="catalog-page locker-page">
+  <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/perfil">MEU PERFIL</a><a href="/comparar">COMPARAR</a><a href="/cosmeticos">CATÁLOGO</a><a href="/favoritos">FAVORITOS</a><button onClick={logout}>SAIR</button></div></header>
+  <section className="catalog-hero locker-hero"><div className="eyebrow">LOOTIX LOCKER 2.0 / SEU INVENTÁRIO</div><h1>SEU LOOT.<br/><span>SUA HISTÓRIA.</span></h1><p>Organize seus cosméticos, acompanhe sua coleção e descubra quanto falta para completar conjuntos. Seu inventário é informado por você, não sincronizado com a Epic Games.</p><div className="locker-hero-actions"><a href="/cosmeticos">+ ADICIONAR COSMÉTICOS</a><button onClick={exportCollection} disabled={!items.length}>EXPORTAR COLEÇÃO ↗</button></div></section>
+  <section className="locker-stat-grid"><article><span>ITENS COLETADOS</span><strong>{items.length.toLocaleString("pt-BR")}</strong><small>NA SUA CONTA LOOTIX</small></article><article><span>CATÁLOGO REGISTRADO</span><strong>{catalog.length?Math.min(100,Math.round(items.length/catalog.length*100)):0}%</strong><small>{catalog.length.toLocaleString("pt-BR")} ITENS NO CATÁLOGO CONSULTADO</small></article><article><span>ITENS MÍTICOS</span><strong>{mythic}</strong><small>RARIDADE IDENTIFICADA</small></article><article><span>CONJUNTOS INICIADOS</span><strong>{setProgress.length}</strong><small>COM PELO MENOS UM ITEM SEU</small></article></section>
+  <section className="locker-insights"><div className="locker-panel"><div className="eyebrow">DISTRIBUIÇÃO DO INVENTÁRIO</div><h2>SEU ACERVO <span>EM NÚMEROS.</span></h2>{categoryStats.length?<div className="locker-category-list">{categoryStats.map(c=><div key={c.label}><span>{c.label}</span><b>{c.count}</b><i><em style={{width:Math.max(3,Math.round(c.count/Math.max(items.length,1)*100))+"%"}}/></i></div>)}</div>:<p className="locker-muted">Adicione cosméticos para visualizar suas estatísticas.</p>}</div><div className="locker-panel"><div className="eyebrow">PROGRESSO DE CONJUNTOS</div><h2>QUASE <span>COMPLETOS.</span></h2>{setProgress.length?<div className="locker-set-list">{setProgress.map(s=><div key={s.name}><div><b>{s.name}</b><span>{s.owned}/{s.total}</span></div><i><em style={{width:s.pct+"%"}}/></i></div>)}</div>:<p className="locker-muted">Os conjuntos aparecerão quando o catálogo fornecer essa informação e você possuir pelo menos um item deles.</p>}</div></section>
+  <section className="locker-collection"><div className="locker-heading"><div><div className="eyebrow">INVENTÁRIO PESSOAL</div><h2>MINHA <span>COLEÇÃO.</span></h2></div><b>{filtered.length} / {items.length} ITENS</b></div>
+   <div className="locker-tools"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar skin, item ou cosmético..."/><select value={rarity} onChange={e=>setRarity(e.target.value)}><option value="all">Todas as raridades</option>{rarities.map(r=><option key={r} value={r}>{r}</option>)}</select><select value={setFilter} onChange={e=>setSetFilter(e.target.value)}><option value="all">Todos os conjuntos</option>{sets.map(s=><option key={s} value={s}>{s}</option>)}</select><select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Adicionados recentemente</option><option value="name">Nome A–Z</option><option value="rarity">Raridade</option></select></div>
+   <div className="collection-filters locker-category-filters">{categories.map(c=><button key={c.id} className={category===c.id?"active":""} onClick={()=>setCategory(c.id)}>{c.label}</button>)}</div>
+   {loading&&<div className="catalog-state">CARREGANDO SEU LOCKER...</div>}{error&&<div className="catalog-state">{error}</div>}
+   {!loading&&!error&&!filtered.length&&<div className="catalog-state">Nenhum cosmético encontrado. <a href="/cosmeticos">Explore o catálogo para adicionar.</a></div>}
+   <section className="cosmetic-grid">{filtered.map(item=><article className="cosmetic-card locker-item-card" key={item.id}><div className="cosmetic-art">{item.image_url?<img src={item.image_url} alt={item.name} loading="lazy"/>:<span>🎮</span>}</div><div className="cosmetic-info"><span className="rarity-label">{item.rarity||"Cosmético"}</span><h3 title={item.name}>{item.name}</h3>{item.set_name&&<p className="locker-item-set">{item.set_name}</p>}<button className="owned-button remove" disabled={busy===item.id} onClick={()=>remove(item)}>{busy===item.id?"REMOVENDO...":"✓ NA COLEÇÃO · REMOVER"}</button></div></article>)}</section>
+  </section>
+  <footer className="catalog-footer">LOOTIX LOCKER 2.0 • Coleção autodeclarada pelo jogador. Não conectada à conta Epic Games.</footer>
+ </main>;
 }
