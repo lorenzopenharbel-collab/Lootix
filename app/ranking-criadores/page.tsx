@@ -7,7 +7,7 @@ type Profile={user_id:string;username:string;display_name:string;bio:string|null
 type Post={id:string;user_id:string;body:string;created_at:string};
 type Follow={following_id:string};
 type Like={post_id:string};
-type Creator=Profile&{combos:number;followers:number;likes:number;points:number;division:string;divisionIcon:string};
+type Creator=Profile&{combos:number;followers:number;likes:number;points:number;division:string;divisionIcon:string;latestAt:number};
 const marker="〔LOOTIX COMBO〕";
 function division(points:number){if(points>=1000)return{name:"ELITE",icon:"👑"};if(points>=500)return{name:"DIAMANTE",icon:"💎"};if(points>=250)return{name:"OURO",icon:"🥇"};if(points>=100)return{name:"PRATA",icon:"🥈"};return{name:"BRONZE",icon:"🥉"};}
 export default function CreatorRankingPage(){
@@ -26,10 +26,10 @@ export default function CreatorRankingPage(){
   comboPosts.forEach(p=>{combos[p.user_id]=(combos[p.user_id]||0)+1;(postIds[p.user_id]??=[]).push(p.id);});
   ((follows||[]) as Follow[]).forEach(f=>followers[f.following_id]=(followers[f.following_id]||0)+1);
   likeRows.forEach(l=>{const owner=comboPosts.find(p=>p.id===l.post_id)?.user_id;if(owner)likes[owner]=(likes[owner]||0)+1;});
-  const rows=((people||[]) as Profile[]).map(p=>{const count=combos[p.user_id]||0;const fans=followers[p.user_id]||0;const hearts=likes[p.user_id]||0;const points=count*20+hearts*5+fans*2;const tier=division(points);return{...p,combos:count,followers:fans,likes:hearts,points,division:tier.name,divisionIcon:tier.icon};}).filter(p=>p.combos>0).sort((a,b)=>b.points-a.points||b.likes-a.likes||a.username.localeCompare(b.username)).slice(0,100);
+  const rows=((people||[]) as Profile[]).map(p=>{const count=combos[p.user_id]||0;const fans=followers[p.user_id]||0;const hearts=likes[p.user_id]||0;const points=count*20+hearts*5+fans*2;const tier=division(points);const latestAt=Math.max(0,...comboPosts.filter(post=>post.user_id===p.user_id).map(post=>new Date(post.created_at).getTime()));return{...p,combos:count,followers:fans,likes:hearts,points,division:tier.name,divisionIcon:tier.icon,latestAt};}).filter(p=>p.combos>0).sort((a,b)=>b.points-a.points||b.likes-a.likes||a.username.localeCompare(b.username)).slice(0,100);
   setCreators(rows);setLoading(false);
  }load();return()=>{active=false};},[]);
- const visible=useMemo(()=>{if(period==="WEEK"){const since=Date.now()-7*86400000;return creators.filter(c=>c.combos>0);}return creators;},[creators,period]);
+ const visible=useMemo(()=>{if(period==="WEEK"){const since=Date.now()-7*86400000;return creators.filter(c=>c.latestAt>=since);}return creators;},[creators,period]);
  const podium=visible.slice(0,3);
  return <main className="profile-page creator-ranking-page">
   <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/discover">DISCOVER</a><a href="/combo-community">COMBO COMMUNITY</a><a href="/ranking">COLECIONADORES</a></div></header>
