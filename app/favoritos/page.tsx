@@ -41,7 +41,7 @@ export default function FavoritesPage() {
   },[items,query,typeFilter,sort]);
   async function shareWishlist(){
     const summary=items.length
-      ? "Minha lista de desejos LOOTIX 🎮\\n"+items.map((item,index)=>`${index+1}. ${item.name} — ${item.rarity||"Cosmético"}`).join("\\n")
+      ? "Minha lista de desejos LOOTIX 🎮\n"+items.map((item,index)=>`${index+1}. ${item.name} — ${item.rarity||"Cosmético"}`).join("\n")
       : "Minha lista de desejos LOOTIX está vazia por enquanto.";
     try{
       if(typeof navigator!=="undefined" && navigator.share){
