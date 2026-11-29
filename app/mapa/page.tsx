@@ -12,6 +12,8 @@ export default function MapPage() {
   const [showLabels, setShowLabels] = useState(true);
   const [category, setCategory] = useState("all");
   const [zoom, setZoom] = useState(1);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [routeIds, setRouteIds] = useState<string[]>([]);
 
   useEffect(() => {
     fetch("/api/map").then(async response => {
@@ -28,6 +30,12 @@ export default function MapPage() {
     (poi.name ?? "").toLocaleLowerCase("pt-BR").includes(query.toLocaleLowerCase("pt-BR")) &&
     (category === "all" || poi.category === category)
   );
+  const poiKey = (poi: Poi) => poi.id || poi.name;
+  const isFavorite = (poi: Poi) => favorites.includes(poiKey(poi));
+  const isInRoute = (poi: Poi) => routeIds.includes(poiKey(poi));
+  const routePois = routeIds.map(id => pois.find(poi => poiKey(poi) === id)).filter((poi): poi is Poi => Boolean(poi));
+  const toggleFavorite = (poi: Poi) => setFavorites(current => current.includes(poiKey(poi)) ? current.filter(id => id !== poiKey(poi)) : [...current, poiKey(poi)]);
+  const toggleRoute = (poi: Poi) => setRouteIds(current => current.includes(poiKey(poi)) ? current.filter(id => id !== poiKey(poi)) : [...current, poiKey(poi)]);
   const normalize = (value: number | undefined) => {
     if (typeof value !== "number") return 50;
     return value >= 0 && value <= 1 ? value * 100 : Math.max(0, Math.min(100, value / 1000 * 100));
@@ -50,13 +58,15 @@ export default function MapPage() {
               const x = normalize(poi.location?.x);
               const y = normalize(poi.location?.y);
               const active = selected?.name === poi.name;
-              return <button key={poi.id ?? poi.name ?? index} className={active ? "poi-marker selected" : "poi-marker"} style={{ left: x + "%", top: y + "%" }} onClick={() => setSelected(poi)} title={poi.name} aria-label={"Selecionar " + poi.name}><span />{showLabels && <em>{poi.name}</em>}</button>;
+              return <button key={poi.id ?? poi.name ?? index} className={(active ? "poi-marker selected" : "poi-marker") + (isInRoute(poi) ? " route-stop" : "") + (isFavorite(poi) ? " favorite" : "")} style={{ left: x + "%", top: y + "%" }} onClick={() => setSelected(poi)} title={poi.name} aria-label={"Selecionar " + poi.name}><span />{showLabels && <em>{poi.name}</em>}</button>;
             })}
             </div>
           </div>
           <aside className="poi-panel"><div className="poi-panel-head"><span className="eyebrow">PONTOS DE INTERESSE</span><b>{filtered.length}</b></div><p className="poi-filter-note">Mostrando {filtered.length} de {pois.length} locais da ilha</p>
-            {selected ? <div className="poi-selected"><small>LOCAL SELECIONADO</small><h2>{selected.name}</h2><button onClick={() => setSelected(null)}>LIMPAR SELEÇÃO</button></div> : <p className="poi-hint">Selecione um marcador no mapa ou escolha um local na lista.</p>}
-            <div className="poi-list">{filtered.map((poi, index) => <button key={poi.id ?? poi.name ?? index} className={selected?.name === poi.name ? "poi-list-item active" : "poi-list-item"} onClick={() => setSelected(poi)}><span>{poi.name}</span><b>↗</b></button>)}</div>
+            {selected ? <div className="poi-selected"><small>LOCAL SELECIONADO</small><h2>{selected.name}</h2><div className="poi-action-row"><button onClick={()=>toggleFavorite(selected)}>{isFavorite(selected) ? "★ SALVO" : "☆ FAVORITAR"}</button><button onClick={()=>toggleRoute(selected)}>{isInRoute(selected) ? "− REMOVER ROTA" : "+ ADICIONAR À ROTA"}</button></div><button onClick={() => setSelected(null)}>LIMPAR SELEÇÃO</button></div> : <p className="poi-hint">Selecione um marcador no mapa ou escolha um local na lista.</p>}
+            <div className="poi-list">{filtered.map((poi, index) => <button key={poi.id ?? poi.name ?? index} className={selected?.name === poi.name ? "poi-list-item active" : "poi-list-item"} onClick={() => setSelected(poi)}><span>{poi.name}</span><b>{isFavorite(poi) ? "★" : isInRoute(poi) ? "➜" : "↗"}</b></button>)}</div>
+            <section className="map-planner"><div className="poi-panel-head"><span className="eyebrow">MINHA ROTA</span><b>{routePois.length}</b></div><p className="poi-hint">Adicione locais para montar uma sequência de paradas. A linha conecta os pontos cadastrados pela API.</p>{routePois.map((poi,index)=><div className="map-route-stop" key={poiKey(poi)}><span>{index+1}. {poi.name}</span><button onClick={()=>toggleRoute(poi)} aria-label={"Remover "+poi.name}>×</button></div>)}{routePois.length>0 && <button className="map-clear-route" onClick={()=>setRouteIds([])}>LIMPAR ROTA</button>}</section>
+            <section className="map-favorites"><div className="poi-panel-head"><span className="eyebrow">LOCAIS FAVORITOS</span><b>{favorites.length}</b></div>{pois.filter(isFavorite).map(poi=><button className="poi-list-item" key={poiKey(poi)} onClick={()=>setSelected(poi)}><span>{poi.name}</span><b>★</b></button>)}{favorites.length===0 && <p className="poi-hint">Toque em um local e favorite para salvá-lo neste dispositivo.</p>}</section>
           </aside>
         </section>
       )}
