@@ -1899,3 +1899,53 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .creator-awards-actions{display:flex;flex-direction:column;gap:9px}.creator-awards-actions a{padding:14px 16px;background:#172537;border:1px solid #ffffff18;color:#f5d783;font-size:9px;font-weight:900;letter-spacing:.8px}
 .creator-awards-actions a:first-child{background:#f5d783;color:#141a20}
 @media(max-width:700px){.creator-awards-hero{margin:15px 4%;padding:35px 6%}.creator-awards-hero:after{font-size:200px;top:-25px;right:0}.creator-awards-grid-section,.creator-awards-how{padding:38px 5%}.creator-awards-grid{grid-template-columns:1fr;gap:10px}.creator-award-card{padding:17px}.creator-awards-how{grid-template-columns:1fr;gap:12px}}
+
+
+/* LOOTIX CREATOR EVENTS */
+.creator-events-hero{position:relative;overflow:hidden;max-width:1240px;margin:30px auto 0;padding:58px 5%;background:radial-gradient(ellipse at 82% 15%,#285c50 0%,#203447 38%,#101927 78%);border:1px solid #a5f04b55}
+.creator-events-hero:after{content:"✦";position:absolute;right:6%;top:-90px;font-size:330px;color:#a5f04b0c;pointer-events:none}
+.creator-events-chip{display:inline-block;margin-top:25px;padding:8px 11px;border:1px solid #a5f04b66;color:#c7f58d;font-size:9px;font-weight:900;letter-spacing:1px}
+.creator-events-hero h1{position:relative;z-index:1;font-family:'Barlow Condensed';font-size:clamp(58px,9vw,102px);line-height:.88;letter-spacing:-2px;margin:22px 0 14px}
+.creator-events-hero h1 span,.creator-events-hero h2,.creator-events-how h2 span,.creator-events-section-title h2 span{color:#a5f04b}
+.creator-events-hero h2{font-family:'Barlow Condensed';font-size:clamp(25px,4vw,38px);margin:0 0 7px}
+.creator-events-hero>p{color:#c0ccd8;font-size:13px;margin:0}
+.creator-events-brief{max-width:570px;margin-top:18px;color:#b2c1d0;font-size:11px;line-height:1.8}
+.creator-events-dates{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.creator-events-dates span{padding:12px 14px;background:#0a1420c9;border:1px solid #ffffff16;color:#91a2b5;font-size:8px;font-weight:900;letter-spacing:.8px}
+.creator-events-dates b{display:block;margin-top:5px;color:#e7edf4;font-size:11px}
+.creator-events-how{max-width:1240px;margin:0 auto;padding:40px 5%;display:flex;align-items:center;justify-content:space-between;gap:25px;background:#0c1420;border-bottom:1px solid #ffffff12}
+.creator-events-how h2,.creator-events-section-title h2{font-family:'Barlow Condensed';font-size:clamp(34px,5vw,48px);margin:10px 0}
+.creator-events-how p{max-width:570px;color:#9eacbd;font-size:11px;line-height:1.8}
+.creator-events-how>a,.creator-events-form-bottom button{flex-shrink:0;padding:13px 17px;background:#a5f04b;color:#10191a;font-size:9px;font-weight:900;letter-spacing:.8px;border:0;cursor:pointer}
+.creator-events-content{max-width:1240px;margin:0 auto;padding:48px 5%}
+.creator-events-section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}
+.creator-events-section-title h2{margin-bottom:0}
+.creator-events-section-title>span{font-size:8px;color:#a5f04b;font-weight:900;letter-spacing:1px}
+.creator-events-form{padding:22px;background:linear-gradient(145deg,#18283a,#101824);border:1px solid #a5f04b44;display:grid;gap:14px}
+.creator-events-form label{display:grid;gap:7px;color:#b9c6d4;font-size:8px;font-weight:900;letter-spacing:1px}
+.creator-events-form input,.creator-events-form textarea{width:100%;padding:12px 13px;background:#0b1420;border:1px solid #ffffff22;color:#f3f6fa;border-radius:3px;font:inherit;font-size:11px;letter-spacing:0;outline:none}
+.creator-events-form input:focus,.creator-events-form textarea:focus{border-color:#a5f04b88}
+.creator-events-form textarea{resize:vertical;line-height:1.6}
+.creator-events-form-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.creator-events-form-bottom small{font-size:9px;color:#8798ab}
+.creator-events-form-bottom button:disabled{opacity:.55;cursor:wait}
+.creator-events-error,.creator-events-notice{margin:0;font-size:10px}.creator-events-error{color:#ff9292}.creator-events-notice{color:#bdf47d}
+.creator-events-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.creator-event-entry{padding:18px;background:#121e2c;border:1px solid #ffffff17;min-width:0}
+.creator-event-entry-top{display:flex;justify-content:space-between;align-items:center}
+.creator-event-entry-top b{font-family:'Barlow Condensed';font-size:21px;color:#a5f04b}
+.creator-event-entry-top small{font-size:8px;color:#8495a9}
+.creator-event-entry h3{font-family:'Barlow Condensed';font-size:24px;margin:13px 0 7px}
+.creator-event-entry>p{min-height:55px;color:#9eacbd;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+.creator-event-combo-link{display:inline-block;margin:3px 0 12px;color:#bdf47d;font-size:8px;font-weight:900}
+.creator-event-author{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid #ffffff13;border-bottom:1px solid #ffffff13}
+.creator-event-author>span{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#26384b;display:grid;place-items:center}
+.creator-event-author img{width:100%;height:100%;object-fit:cover}
+.creator-event-author b{font-size:10px}
+.creator-event-entry>button{width:100%;margin-top:12px;padding:11px;background:#1b3040;border:1px solid #a5f04b44;color:#c8f58d;font-size:8px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+.creator-event-entry>button.voted{background:#a5f04b;color:#10191a}
+.creator-event-entry>button:disabled{opacity:.7;cursor:default}
+.creator-events-empty{padding:42px 20px;text-align:center;background:#111b29;border:1px dashed #ffffff22}
+.creator-events-empty>span{font-size:36px}.creator-events-empty h3{font-family:'Barlow Condensed';font-size:27px;margin:13px 0 6px}.creator-events-empty p{font-size:10px;color:#9eacbd}
+@media(max-width:850px){.creator-events-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.creator-events-hero{margin:15px 4%;padding:35px 6%}.creator-events-hero:after{font-size:190px;top:-20px}.creator-events-how{padding:30px 5%;display:block}.creator-events-how>a{display:inline-block;margin-top:8px}.creator-events-content{padding:35px 5%}.creator-events-grid{grid-template-columns:1fr}.creator-events-form{padding:15px}.creator-events-form-bottom{align-items:flex-start;flex-direction:column}.creator-events-section-title{align-items:flex-start;flex-direction:column}}
