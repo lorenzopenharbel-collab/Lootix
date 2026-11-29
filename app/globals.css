@@ -1866,3 +1866,36 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .creator-ranking-season-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:30px 0;padding:27px;background:linear-gradient(110deg,#172c3a,#111a28);border:1px solid #a5f04b55}
 .creator-ranking-season-cta>div{max-width:620px}.creator-ranking-season-cta h2{font-size:36px}.creator-ranking-season-cta p{font-size:11px;color:#a5b2c1;line-height:1.7;margin:0}.creator-ranking-season-cta>a{flex-shrink:0;padding:13px 16px;background:#a5f04b;color:#111a12;font-size:9px;font-weight:900;letter-spacing:.7px}
 @media(max-width:700px){.creator-seasons-hero{margin:15px 4%;padding:32px 6%}.creator-seasons-hero:after{font-size:220px;top:-45px;right:0}.creator-seasons-dates{gap:6px}.creator-seasons-dates>div{padding:10px 8px}.creator-seasons-dates strong{font-size:10px}.creator-seasons-rules{grid-template-columns:1fr;padding:38px 5%;gap:15px}.creator-season-score{gap:6px}.creator-season-score>div{padding:13px 8px}.creator-season-score b{font-size:30px}.creator-season-score span{font-size:7px}.creator-seasons-leaderboard,.creator-seasons-archive{padding:38px 5%}.creator-season-podium{gap:6px}.creator-season-podium-card{padding:15px 6px}.creator-season-podium-card.place-1{min-height:205px}.creator-season-podium-card.place-2,.creator-season-podium-card.place-3{min-height:180px}.creator-season-row{grid-template-columns:27px minmax(85px,1fr) 76px;gap:8px;padding:12px 9px}.creator-season-row>small{display:none}.creator-season-row>strong{font-size:9px}.creator-ranking-season-cta{display:block;padding:22px}.creator-ranking-season-cta>a{display:inline-block;margin-top:16px}.creator-seasons-leaderboard .creator-ranking-title{align-items:start;flex-direction:column}}
+
+
+/* LOOTIX CREATOR AWARDS */
+.creator-awards-hero{position:relative;overflow:hidden;max-width:1240px;margin:30px auto 0;padding:58px 5%;background:radial-gradient(ellipse at 80% 18%,#66502c 0%,#273342 37%,#111927 78%);border:1px solid #e7c56a55}
+.creator-awards-hero:after{content:"✦";position:absolute;right:7%;top:-100px;font-size:340px;color:#f5d7830c;pointer-events:none}
+.creator-awards-spark{margin-top:27px;color:#f5d783;font-size:24px;letter-spacing:12px}
+.creator-awards-hero h1{position:relative;z-index:1;font-family:'Barlow Condensed';font-size:clamp(60px,9vw,105px);line-height:.88;letter-spacing:-2px;margin:18px 0}
+.creator-awards-hero h1 span,.creator-awards-grid-section h2 span,.creator-awards-how h2 span{color:#f5d783}
+.creator-awards-hero>p{position:relative;z-index:1;max-width:570px;color:#c1c8d2;font-size:13px;line-height:1.8}
+.creator-awards-window{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;max-width:420px;margin-top:25px;padding:16px;background:#0c1420d9;border-left:3px solid #f5d783}
+.creator-awards-window span{font-size:8px;color:#f5d783;font-weight:900;letter-spacing:1.3px}.creator-awards-window b{font-size:14px}.creator-awards-window small{font-size:8px;color:#9eacbd;line-height:1.5}
+.creator-awards-grid-section,.creator-awards-how{max-width:1240px;margin:0 auto;padding:54px 5%}
+.creator-awards-grid-section h2,.creator-awards-how h2{font-family:'Barlow Condensed';font-size:clamp(38px,5vw,58px);margin:12px 0 27px}
+.creator-awards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.creator-award-card{padding:22px;background:linear-gradient(145deg,#1a2737,#101824);border:1px solid #ffffff17;min-width:0}
+.creator-award-top{display:flex;justify-content:space-between;align-items:center}.creator-award-top>span{font-size:28px}.creator-award-top small{font-size:8px;letter-spacing:1px;color:#f5d783;font-weight:900}
+.creator-award-card h3{font-family:'Barlow Condensed';font-size:27px;margin:16px 0 6px}.creator-award-card>p{font-size:10px;color:#9eacbd;line-height:1.7;min-height:34px}
+.creator-award-winner{display:flex;align-items:center;gap:11px;margin-top:17px;padding:12px;background:#0a121e;border:1px solid #f5d78333;min-width:0}
+.creator-award-avatar{width:43px;height:43px;flex:0 0 43px;border-radius:9px;overflow:hidden;background:#29384a;display:grid;place-items:center;font-size:21px}
+.creator-award-avatar img{width:100%;height:100%;object-fit:cover}
+.creator-award-winner>div:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.creator-award-winner>div:nth-child(2) small{font-size:7px;color:#f5d783;font-weight:900;letter-spacing:.8px}
+.creator-award-winner>div:nth-child(2) b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.creator-award-winner>div:nth-child(2) span{font-size:8px;color:#8fa0b4}
+.creator-award-winner>strong{font-family:'Barlow Condensed';font-size:22px;color:#f5d783;text-align:right;white-space:nowrap}
+.creator-award-winner>strong small{display:block;font-family:'DM Sans';font-size:7px;letter-spacing:.6px}
+.creator-award-empty{margin-top:17px;padding:16px;background:#0a121e;color:#8293a8;font-size:10px;border:1px dashed #ffffff24}
+.creator-awards-disclaimer{margin:18px 0 0;color:#8292a5;font-size:9px;line-height:1.7}
+.creator-awards-how{display:grid;grid-template-columns:1fr .8fr;gap:35px;align-items:center;background:#0c1420;border-top:1px solid #ffffff12}
+.creator-awards-how h2{margin-bottom:12px}.creator-awards-how p{max-width:520px;color:#9eacbd;font-size:11px;line-height:1.8}
+.creator-awards-actions{display:flex;flex-direction:column;gap:9px}.creator-awards-actions a{padding:14px 16px;background:#172537;border:1px solid #ffffff18;color:#f5d783;font-size:9px;font-weight:900;letter-spacing:.8px}
+.creator-awards-actions a:first-child{background:#f5d783;color:#141a20}
+@media(max-width:700px){.creator-awards-hero{margin:15px 4%;padding:35px 6%}.creator-awards-hero:after{font-size:200px;top:-25px;right:0}.creator-awards-grid-section,.creator-awards-how{padding:38px 5%}.creator-awards-grid{grid-template-columns:1fr;gap:10px}.creator-award-card{padding:17px}.creator-awards-how{grid-template-columns:1fr;gap:12px}}
