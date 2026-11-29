@@ -121,7 +121,7 @@ export default function MessagesPage() {
 
   if (loading) return <main className="profile-page"><div className="catalog-state">CARREGANDO MENSAGENS...</div></main>;
   return <main className="profile-page messages-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/social">SOCIAL</a><a href="/notificacoes">NOTIFICAÇÕES</a><a href="/perfil">MEU PERFIL</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/social">SOCIAL</a><a href="/amigos">AMIGOS</a><a href="/notificacoes">NOTIFICAÇÕES</a><a href="/perfil">MEU PERFIL</a></div></header>
     <section className="messages-hero"><div className="eyebrow">CONEXÕES DIRETAS DA COMUNIDADE</div><h1>LOOTIX <span>MESSAGES.</span></h1><p>Converse em particular com outros jogadores da comunidade LOOTIX.</p></section>
     {error && <div className="social-alert" role="alert">{error}</div>}
     <section className="messages-shell">
