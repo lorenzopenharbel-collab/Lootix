@@ -1193,3 +1193,47 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .clan-xp-track i{height:100%;display:block;background:var(--accent);border-radius:8px;transition:width .25s}
 .team-manage-list>div select{max-width:112px;background:#172535;color:#dce7f1;border:1px solid #42576c;border-radius:3px;padding:7px 5px;font-size:8px;font-weight:800}
 @media(max-width:760px){.clans-activity{margin:16px 4% 0;padding:18px 14px}.clans-activity-item{gap:8px}.clans-activity-item>div{font-size:9px}}
+
+
+/* LOOTIX CLAN DETAIL */
+.clans-page .team-card h3 a{transition:color .2s}.clans-page .team-card h3 a:hover{color:var(--accent)}
+.clan-detail-page{min-height:100vh;padding-bottom:48px}
+.clan-detail-shell{width:min(1160px,90%);margin:38px auto 0}
+.clan-back-link{display:inline-block;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:1.4px;margin-bottom:22px}
+.clan-detail-hero{display:grid;grid-template-columns:132px 1fr auto;gap:28px;align-items:center;padding:36px;background:linear-gradient(120deg,#162638,#101927 68%,#172a31);border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden}
+.clan-detail-hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #a5f04b22;border-radius:50%;right:16%;top:-210px;pointer-events:none}
+.clan-detail-emblem{width:122px;height:122px;display:grid;place-items:center;background:linear-gradient(145deg,#a5f04b,#527d32);color:#10170c;font-family:'Barlow Condensed';font-size:44px;font-weight:900;clip-path:polygon(50% 0,92% 18%,100% 68%,50% 100%,0 68%,8% 18%);box-shadow:0 0 50px #a5f04b22}
+.clan-detail-copy h1{font-family:'Barlow Condensed';font-size:clamp(38px,5vw,62px);line-height:1;margin:10px 0}
+.clan-detail-copy p{color:var(--muted);font-size:13px;line-height:1.7;max-width:620px;margin-bottom:14px}
+.clan-detail-status{display:flex;gap:18px;flex-wrap:wrap;font-size:9px;letter-spacing:1px;color:#9eacbd;font-weight:800}
+.clan-detail-status .recruiting{color:var(--accent)}.clan-detail-status .closed{color:#ff9d7b}
+.clan-detail-actions{display:flex;flex-direction:column;gap:10px;min-width:180px;position:relative;z-index:1}
+.clan-detail-actions button,.clan-detail-actions>a{border:0;background:var(--accent);color:#10170c;padding:14px 16px;font-size:10px;font-weight:900;letter-spacing:.7px;text-align:center;cursor:pointer;border-radius:4px}
+.clan-detail-actions button:disabled{opacity:.55;cursor:not-allowed}
+.clan-member-pill{font-size:9px;font-weight:900;color:var(--accent);text-align:center}
+.clan-detail-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.clan-detail-stats article,.clan-detail-panel,.clan-detail-xp{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.clan-detail-stats span,.clan-detail-xp span{display:block;color:#91a0b1;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.clan-detail-stats b{display:block;font-family:'Barlow Condensed';font-size:30px;margin-top:8px}
+.clan-detail-xp{display:flex;justify-content:space-between;align-items:center;gap:22px;margin-bottom:18px}
+.clan-detail-xp>div{flex:1}.clan-detail-xp>div>div:first-child{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+.clan-detail-xp>div>div:first-child b{font-size:10px;color:var(--accent)}
+.clan-detail-xp>small{font-size:9px;color:#9eacbd;font-weight:800}
+.clan-detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.clan-detail-panel h2{font-family:'Barlow Condensed';font-size:32px;margin:8px 0 20px}
+.clan-detail-panel h2 span{color:var(--accent)}
+.clan-detail-roster article{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.clan-player-avatar{width:40px;height:40px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#26384a;color:var(--accent);font-weight:900}
+.clan-player-avatar img{width:100%;height:100%;object-fit:cover}
+.clan-player-info{flex:1;min-width:0}.clan-player-info b,.clan-player-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clan-player-info b{font-size:12px}.clan-player-info small{font-size:8px;color:#8f9daf;margin-top:4px}
+.clan-role{font-size:8px;font-weight:900;letter-spacing:.8px;padding:6px 8px;border-radius:3px;background:#273449;color:#b8c8d8}
+.clan-role-owner{color:var(--accent);background:#a5f04b18}.clan-role-captain{color:#63d7ef}.clan-role-officer{color:#c5a3ff}
+.clan-detail-roster article>a{color:var(--accent);font-weight:900}.clan-profile-private{color:#718096}
+.clan-detail-history article{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.clan-detail-history article>span{font-size:18px}.clan-detail-history article>div{flex:1}
+.clan-detail-history b{font-size:11px}.clan-detail-history p{font-size:11px;color:#b0bdcc;margin:3px 0}
+.clan-detail-history small{font-size:9px;color:#8493a6}.clan-detail-history em{font-style:normal;color:var(--accent);font-size:9px;font-weight:900;white-space:nowrap}
+.clan-detail-footer{display:flex;justify-content:space-between;margin-top:20px}
+.clan-detail-footer a{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:1px}
+@media(max-width:760px){.clan-detail-hero{grid-template-columns:76px 1fr;padding:20px;gap:16px}.clan-detail-emblem{width:72px;height:72px;font-size:27px}.clan-detail-actions{grid-column:1/-1;flex-direction:row}.clan-detail-actions>*{flex:1}.clan-detail-stats{grid-template-columns:repeat(2,1fr)}.clan-detail-xp{display:block}.clan-detail-xp>small{display:block;margin-top:12px}.clan-detail-columns{grid-template-columns:1fr}.clan-detail-footer{gap:12px;flex-wrap:wrap}}
