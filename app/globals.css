@@ -1325,3 +1325,64 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .clan-roster-player .clan-player-info{display:flex;flex-direction:column;gap:3px}
 .clan-roster-player .clan-player-info small+small{font-size:8px;opacity:.65}
 @media(max-width:700px){.clan-profile-cover{min-height:150px;padding:20px}.clan-cover-crest{width:78px;height:92px;flex-basis:78px}.clan-cover-crest span{font-size:24px}.clan-cover-crest b{font-size:18px}.clan-victory-gallery{padding:17px}.clan-victory-grid{grid-template-columns:1fr}.clan-victory-card{display:grid;grid-template-columns:36px 1fr auto;align-items:center;text-align:left;gap:5px 10px}.clan-victory-trophy{grid-row:span 3}.clan-victory-label,.clan-victory-card strong,.clan-victory-card small{grid-column:2}.clan-victory-score{grid-column:3;grid-row:1/4}.clan-victory-card small{font-size:8px}}
+
+
+/* LOOTIX CLAN MISSIONS */
+.clan-missions-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0 24px;padding:18px 20px;border:1px solid rgba(165,240,75,.24);border-radius:13px;background:linear-gradient(105deg,rgba(165,240,75,.09),rgba(13,22,34,.92))}
+.clan-missions-entry>div{display:flex;align-items:center;gap:13px}
+.clan-missions-entry>div>span{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:rgba(165,240,75,.12);font-size:21px}
+.clan-missions-entry b{display:block;font-family:'Barlow Condensed';font-size:18px;letter-spacing:.7px}
+.clan-missions-entry small{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+.clan-missions-entry>a,.clan-missions-hero-actions button,.clan-mission-create form>button,.clan-mission-contribute{border:0;border-radius:8px;padding:12px 16px;background:var(--accent);color:#11190b;font-size:10px;font-weight:900;letter-spacing:.7px;text-decoration:none;cursor:pointer}
+.clan-missions-page{max-width:1240px;margin:0 auto}
+.clan-missions-hero{margin:28px 0;padding:32px;border:1px solid rgba(165,240,75,.22);border-radius:18px;background:radial-gradient(ellipse at 85% 30%,rgba(165,240,75,.13),transparent 45%),linear-gradient(125deg,#111d2b,#0b121d)}
+.clan-missions-hero h1{font-family:'Barlow Condensed';font-size:clamp(42px,7vw,66px);line-height:.95;margin:10px 0}
+.clan-missions-hero h1 span,.clan-mission-create h2 span,.clan-missions-board h2 span{color:var(--accent)}
+.clan-missions-hero p{max-width:650px;color:var(--muted);font-size:13px}
+.clan-missions-hero-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.clan-missions-hero-actions>a{color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.7px;text-decoration:none}
+.clan-mission-create{margin:20px 0;padding:24px;border:1px solid var(--line);border-radius:16px;background:#101a28}
+.clan-mission-create h2,.clan-missions-board h2{font-family:'Barlow Condensed';font-size:30px;margin:5px 0 18px}
+.clan-mission-create form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.clan-mission-create label{display:flex;flex-direction:column;gap:7px;color:#aab7c9;font-size:9px;font-weight:900;letter-spacing:1px}
+.clan-mission-create input,.clan-mission-create textarea,.clan-mission-create select{width:100%;padding:12px;background:#0a111c;color:#f4f7fb;border:1px solid var(--line);border-radius:8px;font:500 12px 'DM Sans',sans-serif}
+.clan-mission-create textarea{resize:vertical}
+.clan-mission-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clan-mission-form-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:10px;line-height:1.6}
+.clan-mission-create form>button{justify-self:start}
+.clan-missions-board{margin:30px 0}
+.clan-missions-board-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.clan-missions-board h2{margin-bottom:0}
+.clan-mission-summary{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid var(--line);border-radius:10px}
+.clan-mission-summary b{font-family:'Barlow Condensed';font-size:24px;color:var(--accent)}
+.clan-mission-summary span{font-size:8px;letter-spacing:1px;color:var(--muted);font-weight:900}
+.clan-missions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.clan-mission-card{padding:19px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,#121e2c,#0b121d);min-width:0}
+.clan-mission-card.is-complete{border-color:rgba(165,240,75,.45)}
+.clan-mission-card.is-expired{opacity:.72}
+.clan-mission-card-top{display:flex;align-items:center;justify-content:space-between}
+.clan-mission-icon{font-size:24px}
+.clan-mission-status{padding:6px 8px;border-radius:5px;background:rgba(85,160,255,.12);color:#82b9ff;font-size:8px;font-weight:900;letter-spacing:.8px}
+.clan-mission-status.done{background:rgba(165,240,75,.12);color:var(--accent)}
+.clan-mission-status.expired{background:rgba(255,160,80,.12);color:#ffb36b}
+.clan-mission-card h3{font-family:'Barlow Condensed';font-size:23px;margin:14px 0 5px}
+.clan-mission-card>p{min-height:34px;color:var(--muted);font-size:11px;line-height:1.5}
+.clan-mission-progress-label{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.clan-mission-progress-label b{font-family:'Barlow Condensed';font-size:21px}
+.clan-mission-progress-label span{font-size:8px;color:var(--muted);font-weight:900;letter-spacing:.8px}
+.clan-mission-progress-track{height:7px;margin:8px 0 16px;border-radius:99px;background:#202c3b;overflow:hidden}
+.clan-mission-progress-track i{display:block;height:100%;border-radius:99px;background:var(--accent);box-shadow:0 0 12px rgba(165,240,75,.35)}
+.clan-mission-reward{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.clan-mission-reward span{font-size:8px;color:var(--muted);font-weight:900;letter-spacing:.8px}
+.clan-mission-reward b{font-family:'Barlow Condensed';font-size:20px;color:var(--accent)}
+.clan-mission-deadline{margin:2px 0 13px;color:var(--muted);font-size:9px}
+.clan-mission-contribute{width:100%}
+.clan-mission-contribute:disabled{opacity:.45;cursor:not-allowed}
+.clan-mission-contributed{padding:11px;border:1px solid rgba(165,240,75,.2);border-radius:8px;color:var(--accent);font-size:9px;font-weight:900;text-align:center;letter-spacing:.6px}
+.clan-missions-empty{min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+.clan-missions-empty>span{font-size:30px}
+.clan-missions-empty>b{font-size:11px;color:#f2f5f9;letter-spacing:1px}
+.clan-missions-empty p{margin:0;font-size:11px}
+.clan-mission-feedback{margin:14px 0;padding:13px 16px;border:1px solid rgba(165,240,75,.25);border-radius:9px;background:rgba(165,240,75,.07);color:var(--accent);font-size:11px;font-weight:800}
+@media(max-width:800px){.clan-missions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.clan-missions-hero{padding:22px 18px}.clan-missions-hero-actions{align-items:stretch;flex-direction:column}.clan-missions-hero-actions button{width:100%}.clan-mission-create{padding:17px}.clan-mission-create form{grid-template-columns:1fr}.clan-mission-form-grid{grid-template-columns:1fr 1fr}.clan-missions-grid{grid-template-columns:1fr}.clan-mission-card>p{min-height:0}.clan-missions-board-heading{align-items:flex-start}.clan-missions-entry{align-items:flex-start;flex-direction:column}.clan-missions-entry>a{width:100%;text-align:center}.clan-missions-entry small{max-width:230px}}
