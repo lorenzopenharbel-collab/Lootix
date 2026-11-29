@@ -4,10 +4,11 @@ import { useState } from "react";
 import DailyDrop from "./daily-drop";
 
 const sections = [
+  { icon: "📡", title: "LOOTIX LIVE", desc: "Acompanhe notícias Fortnite, destaques da loja e atividades da comunidade em uma central.", href: "/live", tag: "CENTRAL AO VIVO" },
   { icon: "🗺️", title: "Mapa", desc: "Explore o mapa, descubra locais e planeje sua próxima partida.", href: "/mapa", tag: "MAPA INTERATIVO" },
   { icon: "🎮", title: "Central de partidas", desc: "Registre resultados, eliminações, pousos e acompanhe seu desempenho.", href: "/partidas", tag: "MATCH CENTER" },
   { icon: "👕", title: "Skins & cosméticos", desc: "Explore skins, picaretas, emotes e todos os acessórios.", href: "/cosmeticos", tag: "CATÁLOGO COMPLETO" },
-  { icon: "🎒", title: "Minha coleção", desc: "Marque os itens que você já possui e organize seu inventário.", href: "/minha-colecao", tag: "INVENTÁRIO PESSOAL" },
+  { icon: "🎒", title: "LOOTIX Locker 2.0", desc: "Organize seu inventário, acompanhe raridades e descubra seu progresso em conjuntos.", href: "/minha-colecao", tag: "INVENTÁRIO INTELIGENTE" },
   { icon: "⚔️", title: "Comparar coleções", desc: "Compare seus cosméticos com os de outros jogadores e descubra o que falta.", href: "/comparar", tag: "DESAFIO ENTRE JOGADORES" },
   { icon: "🏆", title: "Ranking", desc: "Veja quem são os maiores colecionadores da comunidade LOOTIX.", href: "/ranking", tag: "HALL DOS COLECIONADORES" },
   { icon: "👑", title: "Ranking de Criadores", desc: "Suba de divisão, conquiste pontos e entre para o Hall da Fama dos combos.", href: "/ranking-criadores", tag: "CREATOR HALL OF FAME" },
@@ -55,7 +56,7 @@ export default function Home() {
       <header className="navbar">
         <a className="brand" href="#"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a>
         <nav>
-          <a href="#explorar">Explorar</a><a href="/cosmeticos">Cosméticos</a><a href="/minha-colecao">Minha coleção</a><a href="/comparar">Comparar</a><a href="/ranking">Ranking</a><a href="/liga">Liga</a><a href="/conquistas">Conquistas</a><a href="/desafios">Desafios</a><a href="/perfil">Meu perfil</a><a href="/mapa">Mapa</a><a href="/partidas">Partidas</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="/novidades">Radar</a><a href="/agenda">Agenda</a><a href="/eventos">Eventos</a><a href="/creator-hub">Criadores</a><a href="/missoes-criador">Missões Creator</a><a href="/recompensas-criador">Recompensas Creator</a><a href="/creator-awards">Creator Awards</a><a href="/discover">Descobrir</a><a href="/social">Social</a><a href="/mensagens">Mensagens</a><a href="/equipes">Equipes</a><a href="/clans">Clãs</a><a href="/confrontos">Confrontos</a><a href="/progresso">Meu progresso</a><a href="/temporadas">Temporadas</a><a href="/configuracoes">Personalizar</a><a href="#xp">Calculadora XP</a>
+          <a href="#explorar">Explorar</a><a href="/live">LOOTIX LIVE</a><a href="/cosmeticos">Cosméticos</a><a href="/minha-colecao">Minha coleção</a><a href="/comparar">Comparar</a><a href="/ranking">Ranking</a><a href="/liga">Liga</a><a href="/conquistas">Conquistas</a><a href="/desafios">Desafios</a><a href="/perfil">Meu perfil</a><a href="/mapa">Mapa</a><a href="/partidas">Partidas</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="/novidades">Radar</a><a href="/agenda">Agenda</a><a href="/eventos">Eventos</a><a href="/creator-hub">Criadores</a><a href="/missoes-criador">Missões Creator</a><a href="/recompensas-criador">Recompensas Creator</a><a href="/creator-awards">Creator Awards</a><a href="/discover">Descobrir</a><a href="/social">Social</a><a href="/mensagens">Mensagens</a><a href="/equipes">Equipes</a><a href="/clans">Clãs</a><a href="/confrontos">Confrontos</a><a href="/progresso">Meu progresso</a><a href="/temporadas">Temporadas</a><a href="/configuracoes">Personalizar</a><a href="#xp">Calculadora XP</a>
         </nav>
         <a className="nav-cta" href="#explorar">Explorar agora <span>↗</span></a>
         <div className="mobile-dock"><a href="/mapa"><span>⌖</span>MAPA</a><a href="/cosmeticos"><span>✦</span>ITENS</a><a href="/minha-colecao"><span>▣</span>COLEÇÃO</a><a href="/loja"><span>◈</span>LOJA</a><a href="/perfil"><span>◎</span>PERFIL</a></div>
