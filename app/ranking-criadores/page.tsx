@@ -22,10 +22,10 @@ export default function CreatorRankingPage(){
   const comboPosts=(posts||[]) as Post[];const ids=comboPosts.map(p=>p.id);let likeRows:Like[]=[];
   if(ids.length){const {data,error:likeError}=await supabase.from("social_post_likes").select("post_id").in("post_id",ids).limit(20000);if(likeError){setError("O ranking carregou parcialmente: as curtidas não puderam ser consultadas.");}likeRows=(data||[]) as Like[];}
   if(!active)return;
-  const combos:Record<string,number>={},postIds:Record<string,string[]>={},followers:Record<string,number>={},likes:Record<string,number>={};
-  comboPosts.forEach(p=>{combos[p.user_id]=(combos[p.user_id]||0)+1;(postIds[p.user_id]??=[]).push(p.id);});
+  const combos:Record<string,number>={},postOwner:Record<string,string>={},followers:Record<string,number>={},likes:Record<string,number>={};
+  comboPosts.forEach(p=>{combos[p.user_id]=(combos[p.user_id]||0)+1;postOwner[p.id]=p.user_id;});
   ((follows||[]) as Follow[]).forEach(f=>followers[f.following_id]=(followers[f.following_id]||0)+1);
-  likeRows.forEach(l=>{const owner=comboPosts.find(p=>p.id===l.post_id)?.user_id;if(owner)likes[owner]=(likes[owner]||0)+1;});
+  likeRows.forEach(l=>{const owner=postOwner[l.post_id];if(owner)likes[owner]=(likes[owner]||0)+1;});
   const rows=((people||[]) as Profile[]).map(p=>{const count=combos[p.user_id]||0;const fans=followers[p.user_id]||0;const hearts=likes[p.user_id]||0;const points=count*20+hearts*5+fans*2;const tier=division(points);const latestAt=Math.max(0,...comboPosts.filter(post=>post.user_id===p.user_id).map(post=>new Date(post.created_at).getTime()));return{...p,combos:count,followers:fans,likes:hearts,points,division:tier.name,divisionIcon:tier.icon,latestAt};}).filter(p=>p.combos>0).sort((a,b)=>b.points-a.points||b.likes-a.likes||a.username.localeCompare(b.username)).slice(0,100);
   setCreators(rows);setLoading(false);
  }load();return()=>{active=false};},[]);
