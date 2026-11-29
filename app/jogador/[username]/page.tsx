@@ -17,7 +17,8 @@ export default function PublicPlayerPage() {
   const [items, setItems] = useState<Cosmetic[]>([]);
   const [showcase, setShowcase] = useState<Cosmetic[]>([]);
   const [equipped, setEquipped] = useState<EquippedReward[]>([]);
-  const [loading, setLoading] = useState(true);\n  const [shareMessage, setShareMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [shareMessage, setShareMessage] = useState("");
   const [notFound, setNotFound] = useState(false);
   const xp = items.length * 100;
   const level = Math.floor(xp / 500) + 1;
