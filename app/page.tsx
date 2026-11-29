@@ -39,6 +39,7 @@ export default function Home() {
           <a href="#explorar">Explorar</a><a href="/cosmeticos">Cosméticos</a><a href="/minha-colecao">Minha coleção</a><a href="/comparar">Comparar</a><a href="/ranking">Ranking</a><a href="/conquistas">Conquistas</a><a href="/desafios">Desafios</a><a href="/perfil">Meu perfil</a><a href="/mapa">Mapa</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="/novidades">Radar</a><a href="/agenda">Agenda</a><a href="/eventos">Eventos</a><a href="/equipes">Equipes</a><a href="/confrontos">Confrontos</a><a href="/progresso">Meu progresso</a><a href="/configuracoes">Personalizar</a><a href="#xp">Calculadora XP</a>
         </nav>
         <a className="nav-cta" href="#explorar">Explorar agora <span>↗</span></a>
+        <div className="mobile-dock"><a href="/mapa"><span>⌖</span>MAPA</a><a href="/cosmeticos"><span>✦</span>ITENS</a><a href="/minha-colecao"><span>▣</span>COLEÇÃO</a><a href="/loja"><span>◈</span>LOJA</a><a href="/perfil"><span>◎</span>PERFIL</a></div>
       </header>
 
       <section className="hero">
