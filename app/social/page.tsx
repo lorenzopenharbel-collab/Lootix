@@ -101,7 +101,7 @@ export default function SocialPage() {
 
   if (loading) return <main className="profile-page"><div className="catalog-state">CARREGANDO LOOTIX SOCIAL...</div></main>;
   return <main className="profile-page social-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/ranking">RANKING</a><a href="/equipes">EQUIPES</a><a href="/perfil">MEU PERFIL</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/ranking">RANKING</a><a href="/notificacoes">NOTIFICAÇÕES</a><a href="/equipes">EQUIPES</a><a href="/perfil">MEU PERFIL</a></div></header>
     <section className="social-hero"><div className="eyebrow">A COMUNIDADE SE ENCONTRA AQUI</div><h1>LOOTIX <span>SOCIAL.</span></h1><p>Encontre jogadores, acompanhe suas publicações e construa sua rede dentro da comunidade.</p><div className="social-stats"><div><b>{profiles.length}</b><span>JOGADORES EM DESTAQUE</span></div><div><b>{accepted.length}</b><span>SEGUINDO</span></div><div><b>{incoming.length}</b><span>SOLICITAÇÕES</span></div></div></section>
     {error && <div className="social-alert" role="alert">{error}</div>}{notice && <div className="social-notice" role="status">{notice}</div>}
     <div className="social-layout">
