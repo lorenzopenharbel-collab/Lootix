@@ -20,7 +20,7 @@ const sections = [
   { icon: "🤝", title: "Amigos", desc: "Veja seus amigos, solicitações e quem está online.", href: "/amigos", tag: "LOOTIX FRIENDS" },
   { icon: "💬", title: "Mensagens", desc: "Converse em particular com outros jogadores da comunidade.", href: "/mensagens", tag: "CHAT LOOTIX" },
   { icon: "👥", title: "LOOTIX Social", desc: "Encontre jogadores, siga perfis e acompanhe o feed da comunidade.", href: "/social", tag: "REDE SOCIAL LOOTIX" },
-  { icon: "🛡️", title: "Clãs LOOTIX", desc: "Fund e seu clã, recrute jogadores, abra o chat e suba no ranking.", href: "/clans", tag: "LOOTIX CLANS" },
+  { icon: "🛡️", title: "Clãs LOOTIX", desc: "Funde seu clã, recrute jogadores, abra o chat e suba no ranking.", href: "/clans", tag: "LOOTIX CLANS" },
   { icon: "🛡️", title: "Equipes", desc: "Acesse o sistema clássico de equipes e esquadrões.", href: "/equipes", tag: "SQUADS LOOTIX" },
   { icon: "⚔️", title: "LOOTIX Clan Wars", desc: "Crie rivalidades entre clãs, combine confrontos e registre resultados.", href: "/clan-wars", tag: "GUERRAS DE CLÃS" },
   { icon: "🚀", title: "Meu progresso", desc: "Suba de nível, acompanhe suas missões e evolua como colecionador.", href: "/progresso", tag: "NÍVEIS & MISSÕES" },
