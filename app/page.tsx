@@ -10,6 +10,7 @@ const sections = [
   { icon: "🎒", title: "Minha coleção", desc: "Marque os itens que você já possui e organize seu inventário.", href: "/minha-colecao", tag: "INVENTÁRIO PESSOAL" },
   { icon: "⚔️", title: "Comparar coleções", desc: "Compare seus cosméticos com os de outros jogadores e descubra o que falta.", href: "/comparar", tag: "DESAFIO ENTRE JOGADORES" },
   { icon: "🏆", title: "Ranking", desc: "Veja quem são os maiores colecionadores da comunidade LOOTIX.", href: "/ranking", tag: "HALL DOS COLECIONADORES" },
+  { icon: "👑", title: "Ranking de Criadores", desc: "Suba de divisão, conquiste pontos e entre para o Hall da Fama dos combos.", href: "/ranking-criadores", tag: "CREATOR HALL OF FAME" },
   { icon: "⚔️", title: "Liga LOOTIX", desc: "Suba de divisão, acompanhe seu XP e dispute o topo da comunidade.", href: "/liga", tag: "LIGA COMPETITIVA" },
   { icon: "🎖️", title: "Conquistas", desc: "Desbloqueie medalhas ao aumentar sua coleção e explorar categorias.", href: "/conquistas", tag: "DESAFIOS DO JOGADOR" },
   { icon: "⚡", title: "Desafios semanais", desc: "Complete missões que se renovam e acompanhe o desafio da temporada.", href: "/desafios", tag: "MISSÕES DA COMUNIDADE" },
