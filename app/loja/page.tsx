@@ -111,7 +111,7 @@ export default function ShopPage() {
           const title = entry.bundle?.name || item?.name || entry.items?.map(value => value.name).filter(Boolean).join(" + ") || "Oferta Fortnite";
           const count = entry.items?.length || 0;
           const discounted = isDiscounted(entry);
-          const itemNames = (entry.items || []).slice(0, 3).map(value => value.name).filter(Boolean);
+          const itemNames = (entry.items || []).slice(0, 3).map(value => value.name).filter((name): name is string => Boolean(name));
           return <article className="shop-card" key={entry.offerId || item?.id || index}>
             <div className="shop-card-art">{image ? <img src={image} alt={title} loading="lazy"/> : <span>🎮</span>}{discounted && <span className="shop-sale">OFERTA</span>}{entry.bundle?.name && <span className="shop-bundle-tag">CONJUNTO</span>}</div>
             <div className="shop-card-info">
