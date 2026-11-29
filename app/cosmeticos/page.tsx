@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 type Cosmetic = { id: string; name: string; description?: string; type?: { value?: string; displayValue?: string }; rarity?: { value?: string; displayValue?: string }; images?: { icon?: string; featured?: string; smallIcon?: string } };
 const categories = [
   { id: "all", label: "Todos" }, { id: "outfit", label: "Skins" }, { id: "pickaxe", label: "Picaretas" },
-  { id: "backpack", label: "Acessórios" }, { id: "glider", label: "Asas-deltas" }, { id: "emote", label: "Emotes" }, { id: "wrap", label: "Envelopamentos" }
+  { id: "backpack", label: "Acessórios" }, { id: "glider", label: "Asas-deltas" }, { id: "emote", label: "Emotes" }, { id: "wrap", label: "Envelopamentos" }, { id: "other", label: "Outros" }
 ];
 const rarityNames: Record<string, string> = { common:"Comum",uncommon:"Incomum",rare:"Raro",epic:"Épico",legendary:"Lendário",mythic:"Mítico",marvel:"Série Marvel",dc:"Série DC",dark:"Série Sombria",frozen:"Série Congelada",lava:"Série Lava",slurp:"Série Slurp",gaminglegends:"Lendas dos Games",icon:"Série Ícones",starwars:"Série Star Wars" };
 
