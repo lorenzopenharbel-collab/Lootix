@@ -1450,3 +1450,26 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .cosmetic-modal-id code{display:block;margin-top:5px;color:#dbe6f4;font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
 .cosmetic-modal-info .owned-button{width:100%}
 @media(max-width:620px){.cosmetic-modal{grid-template-columns:1fr;max-height:92vh}.cosmetic-modal-art{min-height:210px;height:230px}.cosmetic-modal-art img{max-height:220px}.cosmetic-modal-info{padding:20px}.cosmetic-modal-info h2{font-size:29px}.cosmetic-modal-backdrop{padding:10px}}
+
+
+/* DAILY DROP - HOMEPAGE RETURN LOOP */
+.daily-drop-section{padding:76px 9%;background:linear-gradient(115deg,#101b29,#0b121d);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.daily-drop-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.daily-drop-heading h2{font:900 clamp(38px,5vw,58px)/.95 'Barlow Condensed';margin:13px 0 8px}
+.daily-drop-heading h2 span{color:var(--accent)}
+.daily-drop-heading p{font-size:12px;color:var(--muted);margin:0;line-height:1.7}
+.daily-drop-all{white-space:nowrap;padding:13px 17px;border:1px solid var(--accent-border);color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1px}
+.daily-drop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.daily-drop-card{min-width:0;border:1px solid var(--line);background:#121e2d;transition:transform .2s,border-color .2s}
+.daily-drop-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.daily-drop-art{height:205px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#334d5c,#111c2a 72%)}
+.daily-drop-art img{width:100%;height:100%;object-fit:contain;padding:13px;filter:drop-shadow(0 14px 17px #0009)}
+.daily-drop-index{position:absolute;left:12px;top:12px;padding:6px 8px;background:#0a111ddd;color:var(--accent);font-size:8px;font-weight:900;letter-spacing:1px}
+.daily-drop-card-copy{padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.daily-drop-card-copy b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daily-drop-card-copy span{white-space:nowrap;color:var(--accent);font-size:9px;font-weight:900}
+.daily-drop-state{padding:25px;border:1px solid var(--line);background:#111b29;color:var(--muted);font-size:11px}
+.daily-drop-bottom{display:flex;justify-content:space-between;gap:15px;margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+.daily-drop-bottom span{font-size:8px;letter-spacing:1.2px;color:#8292a5}
+.daily-drop-bottom a{font-size:9px;font-weight:900;color:var(--accent);letter-spacing:.7px}
+@media(max-width:700px){.daily-drop-section{padding:58px 7%}.daily-drop-heading{align-items:flex-start;flex-direction:column}.daily-drop-grid{grid-template-columns:1fr 1fr}.daily-drop-card:last-child{display:none}.daily-drop-art{height:155px}.daily-drop-card-copy{align-items:flex-start;flex-direction:column}.daily-drop-bottom{flex-direction:column}.daily-drop-all{align-self:flex-start}}
