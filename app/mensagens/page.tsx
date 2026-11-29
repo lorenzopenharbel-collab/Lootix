@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 type Profile = { user_id: string; username: string; display_name: string; avatar_url: string | null };
@@ -10,8 +10,7 @@ type Message = { id: string; conversation_id: string; sender_id: string; body: s
 
 export default function MessagesPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const requestedConversation = searchParams.get("conversation");
+
   const [userId,setUserId] = useState("");
   const [profiles,setProfiles] = useState<Profile[]>([]);
   const [conversations,setConversations] = useState<Conversation[]>([]);
@@ -44,6 +43,7 @@ export default function MessagesPage() {
   useEffect(() => {
     let active = true;
     async function init() {
+      const requestedConversation = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("conversation") : null;
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { router.replace("/conta"); return; }
       if (!active) return;
@@ -67,7 +67,7 @@ export default function MessagesPage() {
     }
     init();
     return () => { active = false; };
-  },[router,requestedConversation]);
+  },[router]);
 
   const loadMessages = useCallback(async (conversationId: string) => {
     if (!conversationId) { setMessages([]); return; }
