@@ -21,6 +21,9 @@ export default function RewardsInventoryPage() {
   const [items, setItems] = useState<OwnedItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [equipped, setEquipped] = useState<Record<string, string>>({});
+  const [actionMessage, setActionMessage] = useState("");
+  const [savingReward, setSavingReward] = useState("");
   useEffect(() => {
     let active = true;
     async function load() {
@@ -30,6 +33,8 @@ export default function RewardsInventoryPage() {
       if (!active) return;
       if (dbError) setError("Não foi possível carregar seu inventário de recompensas.");
       else setItems((data || []) as OwnedItem[]);
+      const { data: worn } = await supabase.from("user_equipped_rewards").select("reward_kind,reward_id");
+      if (active && worn) setEquipped(Object.fromEntries(worn.map((row: any) => [row.reward_kind, row.reward_id])));
       setLoading(false);
     }
     load();
@@ -37,11 +42,22 @@ export default function RewardsInventoryPage() {
   }, [router]);
   const rewards = useMemo(() => catalog.map(item => ({ ...item, unlocked: item.test(items) })), [items]);
   const unlocked = rewards.filter(item => item.unlocked);
+  async function toggleEquip(item: typeof catalog[number]) {
+    setSavingReward(item.id); setActionMessage("");
+    const kind = item.kind;
+    const result = equipped[kind] === item.id
+      ? await supabase.from("user_equipped_rewards").delete().eq("reward_kind", kind)
+      : await supabase.from("user_equipped_rewards").upsert({ reward_kind: kind, reward_id: item.id }, { onConflict: "user_id,reward_kind" });
+    if (result.error) setActionMessage(result.error.message.includes("bloqueada") ? "Essa recompensa ainda não foi liberada." : "Não foi possível atualizar o equipamento. Confira se a migração foi aplicada.");
+    else setEquipped(current => { const next = { ...current }; if (next[kind] === item.id) delete next[kind]; else next[kind] = item.id; return next; });
+    setSavingReward("");
+  }
   return <main className="profile-page reward-inventory-page">
     <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/perfil">MEU PERFIL</a><a href="/conquistas">CONQUISTAS</a><a href="/temporadas">TEMPORADAS</a></div></header>
     <section className="reward-inventory-hero"><div className="eyebrow">CENTRAL DE RECOMPENSAS LOOTIX</div><h1>SEU LOOT.<br/><span>SUA IDENTIDADE.</span></h1><p>Seu inventário reúne os emblemas, títulos e molduras liberados pelo progresso da sua coleção.</p><div className="reward-inventory-count"><strong>{unlocked.length}<small> / {rewards.length}</small></strong><span>RECOMPENSAS DESBLOQUEADAS</span></div></section>
     {loading ? <div className="catalog-state">CARREGANDO INVENTÁRIO...</div> : error ? <div className="catalog-state" role="alert">{error}</div> : <>
-      <section className="reward-inventory-section"><div className="reward-inventory-heading"><div><div className="eyebrow">SUA VITRINE</div><h2>DESBLOQUEADAS <span>({unlocked.length})</span></h2></div><a href="/perfil">EDITAR PERFIL ↗</a></div><div className="reward-inventory-grid">{rewards.filter(item => item.unlocked).map(item => <article className="reward-inventory-card unlocked" key={item.id}><div className="reward-inventory-icon">{item.icon}</div><small>{item.kind}</small><h3>{item.name}</h3><span>LIBERADA</span></article>)}</div>{unlocked.length === 0 && <p className="reward-inventory-empty">Sua primeira recompensa aparecerá aqui quando você adicionar um cosmético à coleção.</p>}</section>
+      <section className="reward-inventory-section"><div className="reward-inventory-heading"><div><div className="eyebrow">SUA VITRINE</div><h2>DESBLOQUEADAS <span>({unlocked.length})</span></h2></div><a href="/perfil">EDITAR PERFIL ↗</a></div><div className="reward-inventory-grid">{rewards.filter(item => item.unlocked).map(item => <article className="reward-inventory-card unlocked" key={item.id}><div className="reward-inventory-icon">{item.icon}</div><small>{item.kind}</small><h3>{item.name}</h3><span>LIBERADA</span><button type="button" className={"reward-equip-button " + (equipped[item.kind] === item.id ? "equipped" : "")} disabled={savingReward === item.id} onClick={() => toggleEquip(item)}>{savingReward === item.id ? "SALVANDO..." : equipped[item.kind] === item.id ? "EQUIPADA ✓" : "EQUIPAR"}</button></article>)}</div>{unlocked.length === 0 && <p className="reward-inventory-empty">Sua primeira recompensa aparecerá aqui quando você adicionar um cosmético à coleção.</p>}</section>
+      {actionMessage && <p className="reward-action-message" role="status">{actionMessage}</p>}
       <section className="reward-inventory-section locked-reward-section"><div className="eyebrow">PRÓXIMOS OBJETIVOS</div><h2>AINDA <span>BLOQUEADAS.</span></h2><div className="reward-inventory-grid">{rewards.filter(item => !item.unlocked).map(item => <article className="reward-inventory-card locked" key={item.id}><div className="reward-inventory-icon">🔒</div><small>{item.kind}</small><h3>{item.name}</h3><p>{item.requirement}</p></article>)}</div></section>
     </>}
     <div className="season-links"><a href="/cosmeticos">EXPLORAR COSMÉTICOS ↗</a><a href="/minha-colecao">MINHA COLEÇÃO ↗</a><a href="/temporadas">PASSE DA TEMPORADA ↗</a></div>
