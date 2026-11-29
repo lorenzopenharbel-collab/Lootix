@@ -123,6 +123,16 @@ export default function ClanDetailPage() {
     setBrandingSaving(false);
   }
 
+  const hallMilestones = [
+    { id: "founder", icon: "🏛️", title: "Fundação", detail: "O clã foi criado e sua história começou.", unlocked: true },
+    { id: "first-win", icon: "🏆", title: "Primeira conquista", detail: "Vencer o primeiro confronto confirmado.", unlocked: wins >= 1 },
+    { id: "five-wins", icon: "⚔️", title: "Dominadores", detail: "Alcançar 5 vitórias no Clan Wars.", unlocked: wins >= 5 },
+    { id: "ten-members", icon: "👥", title: "Esquadrão completo", detail: "Reunir 10 integrantes no clã.", unlocked: members.length >= 10 },
+    { id: "elite", icon: "💎", title: "Rumo à elite", detail: "Alcançar o nível 5 do clã.", unlocked: level >= 5 },
+    { id: "veterans", icon: "📜", title: "História viva", detail: "Registrar 10 atividades no mural.", unlocked: activities.length >= 10 }
+  ];
+  const hallUnlocked = hallMilestones.filter(item => item.unlocked).length;
+
   const activityText = (item: Activity) => {
     if (item.activity_type === "clan_founded") return "fundou este clã";
     if (item.activity_type === "member_joined") return "entrou para o clã";
