@@ -331,3 +331,32 @@
 .challenge-disclaimer { max-width: 1200px; margin: 1.5rem auto; color: #8d9bb0; font-size: .76rem; line-height: 1.6; }
 @media (max-width: 850px) { .weekly-challenge-grid { grid-template-columns: 1fr 1fr; margin: 0 1rem; } .challenge-section, .season-challenge, .challenge-disclaimer { margin-left: 1rem; margin-right: 1rem; } }
 @media (max-width: 560px) { .weekly-challenge-grid { grid-template-columns: 1fr; } .weekly-challenge p { min-height: 0; } .season-challenge { align-items: flex-start; gap: .9rem; } .season-art { width: 62px; height: 62px; font-size: 2rem; border-radius: 14px; } .challenge-section-title { align-items: flex-start; flex-direction: column; } }
+
+
+/* LOOTIX notification center */
+.notifications-hero { max-width: 1200px; margin: 5rem auto 2.5rem; padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #34452b; border-radius: 18px; background: radial-gradient(circle at 85% 15%, #263c24, #101a2a 58%); }
+.notifications-hero h1 { margin: 1rem 0; font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: .9; letter-spacing: -.06em; overflow-wrap: anywhere; }
+.notifications-hero h1 span { color: #a7f432; }
+.notifications-hero > p { max-width: 620px; color: #b1bfd0; line-height: 1.6; }
+.notification-summary { display: inline-flex; align-items: baseline; gap: .6rem; margin-top: 1rem; padding: .8rem 1rem; border: 1px solid #42632a; border-radius: 9px; background: #142414; }
+.notification-summary strong { color: #a7f432; font-size: 1.8rem; }
+.notification-summary span { color: #aab7c8; font-size: .65rem; font-weight: 900; }
+.notification-mark-all { display: inline-block; margin-left: 1rem; padding: .9rem 1rem; border: 0; cursor: pointer; }
+.notification-list { display: grid; gap: .8rem; max-width: 1200px; margin: 0 auto; }
+.notification-card { display: flex; align-items: center; gap: 1rem; padding: 1.2rem; border: 1px solid #26354a; border-radius: 13px; background: #101a2a; }
+.notification-card.notification-unread { border-color: #607d36; background: linear-gradient(100deg, #1b2b1b, #101a2a 65%); }
+.notification-icon { display: grid; place-items: center; width: 52px; height: 52px; flex-shrink: 0; border-radius: 13px; background: #26354a; font-size: 1.5rem; }
+.notification-copy { flex: 1; min-width: 0; }
+.notification-meta { display: flex; gap: .7rem; align-items: center; color: #a7f432; font-size: .6rem; font-weight: 900; letter-spacing: .08em; }
+.notification-meta b { padding: .2rem .45rem; border-radius: 4px; background: #a7f432; color: #101a0a; }
+.notification-copy h2 { margin: .4rem 0; font-size: 1rem; }
+.notification-copy p { margin: 0 0 .45rem; color: #aab7c8; font-size: .85rem; line-height: 1.5; }
+.notification-copy small { color: #78889e; font-size: .68rem; }
+.notification-card > button { flex-shrink: 0; padding: .75rem .9rem; border: 1px solid #425a31; border-radius: 7px; background: transparent; color: #dff4c2; font-size: .65rem; font-weight: 900; cursor: pointer; }
+.notification-card > button:disabled, .notification-mark-all:disabled { opacity: .55; cursor: wait; }
+.notifications-empty { max-width: 680px; margin: 2rem auto; padding: 2.5rem 1.5rem; border: 1px solid #26354a; border-radius: 16px; background: #101a2a; text-align: center; }
+.notifications-empty > div { font-size: 3rem; }
+.notifications-empty h2 { margin: .8rem 0; font-size: 1.6rem; }
+.notifications-empty p { color: #9eacbf; line-height: 1.6; }
+.notifications-empty a { display: inline-block; margin-top: .7rem; color: #a7f432; font-size: .75rem; font-weight: 900; }
+@media (max-width: 640px) { .notification-card { align-items: flex-start; flex-wrap: wrap; padding: .9rem; } .notification-icon { width: 42px; height: 42px; font-size: 1.2rem; } .notification-copy { width: calc(100% - 58px); } .notification-card > button { margin-left: 58px; } .notification-mark-all { margin: .8rem 0 0; } }
