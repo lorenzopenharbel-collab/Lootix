@@ -13,7 +13,6 @@ export default function MyCollectionPage(){
  const catalogMap=useMemo(()=>new Map(catalog.map(item=>[item.id,item])),[catalog]);
  useEffect(()=>{if(!username)return;const save=async()=>{const {data:{user}}=await supabase.auth.getUser();if(user)try{localStorage.setItem("lootix-locker-goals-"+user.id,JSON.stringify({target:goalTarget,set:goalSet}));}catch{}};save();},[goalTarget,goalSet,username]);
  const goalPct=Math.min(100,Math.round(items.length/Math.max(1,goalTarget)*100));
- const goalSetStats=setProgress.find(s=>s.name===goalSet);
  async function shareShowcase(){if(!username){setGoalNotice("Defina um nome de usuário no seu perfil para compartilhar a vitrine.");return;}const url=window.location.origin+"/vitrine/"+encodeURIComponent(username);try{await navigator.clipboard.writeText(url);setGoalNotice("Link da sua vitrine copiado!");}catch{setGoalNotice(url);}}
  const enriched=useMemo(()=>items.map(item=>({...item,set_name:item.set_name||catalogMap.get(item.cosmetic_id)?.set?.name||catalogMap.get(item.cosmetic_id)?.set?.partOf||null})),[items,catalogMap]);
  const rarities=useMemo(()=>Array.from(new Set(items.map(i=>i.rarity).filter((v):v is string=>Boolean(v)))).sort((a,b)=>{const ai=rarityOrder.indexOf(a),bi=rarityOrder.indexOf(b);return(ai<0?99:ai)-(bi<0?99:bi)||a.localeCompare(b,"pt-BR");}),[items]);
