@@ -7,7 +7,8 @@ import { supabase } from "@/lib/supabase";
 type Clan = { id: string; owner_id: string; name: string; tag: string; description: string; region: string; is_recruiting: boolean; xp: number; created_at: string };
 type Member = { id: string; team_id: string; user_id: string; role: "owner" | "captain" | "officer" | "member"; joined_at: string };
 type Profile = { user_id: string; username: string; display_name: string; avatar_url?: string | null };
-type Activity = { id: string; team_id: string; actor_id: string | null; activity_type: string; metadata: Record<string, unknown>; created_at: string };\ntype Showdown = { id: string; challenger_team_id: string; challenged_team_id: string; challenger_score: number | null; challenged_score: number | null; result_status: string; winner_team_id: string | null; created_at: string };
+type Activity = { id: string; team_id: string; actor_id: string | null; activity_type: string; metadata: Record<string, unknown>; created_at: string };
+type Showdown = { id: string; challenger_team_id: string; challenged_team_id: string; challenger_score: number | null; challenged_score: number | null; result_status: string; winner_team_id: string | null; created_at: string };
 
 const roleNames: Record<Member["role"], string> = { owner: "LÍDER", captain: "CAPITÃO", officer: "OFICIAL", member: "MEMBRO" };
 
@@ -18,7 +19,8 @@ export default function ClanDetailPage() {
   const [clan, setClan] = useState<Clan | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
   const [profiles, setProfiles] = useState<Record<string, Profile>>({});
-  const [activities, setActivities] = useState<Activity[]>([]);\n  const [showdowns, setShowdowns] = useState<Showdown[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
+  const [showdowns, setShowdowns] = useState<Showdown[]>([]);
   const [userId, setUserId] = useState("");
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState(false);
@@ -29,7 +31,8 @@ export default function ClanDetailPage() {
     const [{ data: clanRow, error: clanError }, { data: memberRows, error: memberError }, { data: activityRows }, { data: showdownRows }] = await Promise.all([
       supabase.from("community_teams").select("*").eq("id", clanId).maybeSingle(),
       supabase.from("community_team_members").select("*").eq("team_id", clanId).order("joined_at", { ascending: true }),
-      supabase.from("community_team_activity").select("*").eq("team_id", clanId).order("created_at", { ascending: false }).limit(20)
+      supabase.from("community_team_activity").select("*").eq("team_id", clanId).order("created_at", { ascending: false }).limit(20),
+      supabase.from("community_team_challenges").select("id,challenger_team_id,challenged_team_id,challenger_score,challenged_score,result_status,winner_team_id,created_at").or("challenger_team_id.eq." + clanId + ",challenged_team_id.eq." + clanId).eq("result_status", "confirmed").order("created_at", { ascending: false }).limit(100)
     ]);
     if (clanError || memberError || !clanRow) {
       setError("Não foi possível encontrar este clã. Ele pode ter sido removido ou estar indisponível.");
@@ -40,7 +43,8 @@ export default function ClanDetailPage() {
     const history = (activityRows || []) as Activity[];
     setClan(clanRow as Clan);
     setMembers(roster);
-    setActivities(history);\n    setShowdowns((showdownRows || []) as Showdown[]);
+    setActivities(history);
+    setShowdowns((showdownRows || []) as Showdown[]);
     const ids = [...new Set([...roster.map(item => item.user_id), ...history.map(item => item.actor_id).filter((id): id is string => Boolean(id))])];
     if (ids.length) {
       const { data } = await supabase.from("user_profiles").select("user_id,username,display_name,avatar_url").in("user_id", ids);
@@ -67,7 +71,11 @@ export default function ClanDetailPage() {
   const xp = clan?.xp || 0;
   const level = Math.floor(xp / 500) + 1;
   const progress = (xp % 500) / 500 * 100;
-  const nameOf = (id: string) => profiles[id]?.display_name || (profiles[id]?.username ? "@" + profiles[id].username : "Jogador LOOTIX");\n  const wins = showdowns.filter(match => match.winner_team_id === clanId).length;\n  const losses = showdowns.filter(match => match.winner_team_id && match.winner_team_id !== clanId).length;\n  const draws = showdowns.filter(match => !match.winner_team_id).length;\n  const winRate = showdowns.length ? Math.round(wins / showdowns.length * 100) : 0;
+  const nameOf = (id: string) => profiles[id]?.display_name || (profiles[id]?.username ? "@" + profiles[id].username : "Jogador LOOTIX");
+  const wins = showdowns.filter(match => match.winner_team_id === clanId).length;
+  const losses = showdowns.filter(match => match.winner_team_id && match.winner_team_id !== clanId).length;
+  const draws = showdowns.filter(match => !match.winner_team_id).length;
+  const winRate = showdowns.length ? Math.round(wins / showdowns.length * 100) : 0;
 
   async function joinClan() {
     if (!clan) return;
@@ -105,6 +113,7 @@ export default function ClanDetailPage() {
           <article><span>XP TOTAL</span><b>{xp.toLocaleString("pt-BR")}</b></article>
           <article><span>REGIÃO</span><b>{clan.region}</b></article>
         </section>
+        <section className="clan-war-record"><div className="eyebrow">HISTÓRICO COMPETITIVO</div><h2>REGISTRO DE <span>BATALHA.</span></h2><div className="clan-war-record-grid"><article><b>{wins}</b><span>VITÓRIAS</span></article><article><b>{losses}</b><span>DERROTAS</span></article><article><b>{draws}</b><span>EMPATES</span></article><article><b>{winRate}%</b><span>APROVEITAMENTO</span></article></div><p>{showdowns.length ? showdowns.length + " confrontos com resultado confirmado." : "Este clã ainda não possui resultados confirmados no Clan Wars."}</p></section>
         <section className="clan-detail-xp"><div><div><span>PROGRESSO DO CLÃ</span><b>NÍVEL {level} • {xp} / {level * 500} XP</b></div><div className="clan-xp-track"><i style={{ width: progress + "%" }}/></div></div><small>{Math.max(0, level * 500 - xp)} XP PARA O PRÓXIMO NÍVEL</small></section>
         <div className="clan-detail-columns">
           <section className="clan-detail-panel"><div className="eyebrow">QUEM FAZ PARTE</div><h2>ELENCO DO <span>CLÃ.</span></h2><div className="clan-detail-roster">{members.map(person => { const profile = profiles[person.user_id]; const label = nameOf(person.user_id); return <article key={person.id}><div className="clan-player-avatar">{profile?.avatar_url ? <img src={profile.avatar_url} alt=""/> : label.slice(0,1).toUpperCase()}</div><div className="clan-player-info"><b>{label}</b><small>DESDE {new Date(person.joined_at).toLocaleDateString("pt-BR")}</small></div><span className={"clan-role clan-role-" + person.role}>{roleNames[person.role]}</span>{profile?.username ? <a href={"/jogador/" + profile.username} aria-label={"Ver perfil de " + label}>↗</a> : <span className="clan-profile-private">•</span>}</article>; })}{members.length === 0 && <p className="clans-activity-empty">Este clã ainda não tem integrantes listados.</p>}</div></section>
