@@ -149,11 +149,11 @@ export default function NotificationsPage() {
   const dateLabel = (value: string) => new Date(value).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 
   return <main className="profile-page notifications-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/desafios">DESAFIOS</a><a href="/conquistas">CONQUISTAS</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/social">SOCIAL</a><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/desafios">DESAFIOS</a><a href="/conquistas">CONQUISTAS</a></div></header>
     <section className="notifications-hero">
       <div className="eyebrow">CENTRAL DE AVISOS</div>
       <h1>SUAS <span>NOTIFICAÇÕES.</span></h1>
-      <p>Acompanhe conquistas desbloqueadas e desafios concluídos na sua conta LOOTIX.</p>
+      <p>Acompanhe curtidas, comentários, conquistas e novidades da sua comunidade LOOTIX.</p>
       <div className="notification-summary"><strong>{unread}</strong><span>NÃO LIDAS</span></div>
       {unread > 0 && <button className="account-submit notification-mark-all" onClick={markAllRead} disabled={busy}>MARCAR TODAS COMO LIDAS</button>}
     </section>
