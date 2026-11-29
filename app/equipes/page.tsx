@@ -1,0 +1,177 @@
+"use client";
+
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase";
+
+type Team = { id: string; owner_id: string; name: string; tag: string; description: string; region: string; is_recruiting: boolean; created_at: string };
+type Member = { id: string; team_id: string; user_id: string; role: "owner" | "member"; joined_at: string };
+type PlayerProfile = { user_id: string; username: string; display_name: string };
+
+const regionOptions = ["BR", "NAE", "NAW", "EU", "ASIA", "OCE", "ME", "GLOBAL"];
+
+export default function TeamsPage() {
+  const router = useRouter();
+  const [teams, setTeams] = useState<Team[]>([]);
+  const [members, setMembers] = useState<Member[]>([]);
+  const [profiles, setProfiles] = useState<Record<string, PlayerProfile>>({});
+  const [userId, setUserId] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [query, setQuery] = useState("");
+  const [regionFilter, setRegionFilter] = useState("ALL");
+  const [showForm, setShowForm] = useState(false);
+  const [name, setName] = useState("");
+  const [tag, setTag] = useState("");
+  const [description, setDescription] = useState("");
+  const [region, setRegion] = useState("BR");
+  const [recruiting, setRecruiting] = useState(true);
+
+  async function refresh() {
+    const [{ data: teamRows, error: teamError }, { data: memberRows, error: memberError }] = await Promise.all([
+      supabase.from("community_teams").select("*").order("created_at", { ascending: false }),
+      supabase.from("community_team_members").select("*")
+    ]);
+    if (teamError || memberError) {
+      setError("Não foi possível carregar as equipes. Tente atualizar a página.");
+      setLoading(false);
+      return;
+    }
+    const nextTeams = (teamRows || []) as Team[];
+    const nextMembers = (memberRows || []) as Member[];
+    setTeams(nextTeams);
+    setMembers(nextMembers);
+    const ids = [...new Set(nextMembers.map(member => member.user_id))];
+    if (ids.length) {
+      const { data } = await supabase.from("user_profiles").select("user_id,username,display_name").in("user_id", ids);
+      const lookup: Record<string, PlayerProfile> = {};
+      (data || []).forEach(profile => { lookup[profile.user_id] = profile as PlayerProfile; });
+      setProfiles(lookup);
+    } else setProfiles({});
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (active && user) setUserId(user.id);
+      await refresh();
+    }
+    load();
+    return () => { active = false; };
+  }, []);
+
+  const myMembership = members.find(member => member.user_id === userId);
+  const filteredTeams = useMemo(() => teams.filter(team =>
+    (regionFilter === "ALL" || team.region === regionFilter) &&
+    (team.name + " " + team.tag + " " + team.description).toLowerCase().includes(query.toLowerCase())
+  ), [teams, regionFilter, query]);
+
+  async function createTeam(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!userId) { router.push("/conta"); return; }
+    setSaving(true); setError("");
+    const normalizedTag = tag.trim().toUpperCase();
+    if (!/^[A-Z0-9]{2,5}$/.test(normalizedTag)) {
+      setError("A tag precisa ter de 2 a 5 letras ou números.");
+      setSaving(false); return;
+    }
+    const { data: team, error: createError } = await supabase.from("community_teams").insert({
+      owner_id: userId, name: name.trim(), tag: normalizedTag, description: description.trim(),
+      region, is_recruiting: recruiting
+    }).select("*").single();
+    if (createError || !team) {
+      setError(createError?.code === "23505" ? "Essa tag já está em uso. Escolha outra." : "Não foi possível criar a equipe. Confira os dados e tente novamente.");
+      setSaving(false); return;
+    }
+    const { error: memberError } = await supabase.from("community_team_members").insert({
+      team_id: team.id, user_id: userId, role: "owner"
+    });
+    if (memberError) {
+      await supabase.from("community_teams").delete().eq("id", team.id);
+      setError("A equipe não pôde ser finalizada. Tente novamente.");
+    } else {
+      setName(""); setTag(""); setDescription(""); setShowForm(false);
+      await refresh();
+    }
+    setSaving(false);
+  }
+
+  async function joinTeam(team: Team) {
+    if (!userId) { router.push("/conta"); return; }
+    setError("");
+    const { error: joinError } = await supabase.from("community_team_members").insert({ team_id: team.id, user_id: userId, role: "member" });
+    if (joinError) setError(joinError.code === "23505" ? "Você já faz parte de uma equipe." : "Não foi possível entrar. Talvez a equipe tenha encerrado o recrutamento.");
+    else await refresh();
+  }
+
+  async function leaveTeam(teamId: string) {
+    if (!userId) return;
+    const { error: leaveError } = await supabase.from("community_team_members").delete().eq("team_id", teamId).eq("user_id", userId);
+    if (leaveError) setError("Não foi possível sair da equipe.");
+    else await refresh();
+  }
+
+  async function removeMember(member: Member) {
+    const { error: removeError } = await supabase.from("community_team_members").delete().eq("id", member.id);
+    if (removeError) setError("Não foi possível remover o integrante.");
+    else await refresh();
+  }
+
+  async function deleteTeam(teamId: string) {
+    if (!confirm("Excluir esta equipe e todos os seus integrantes?")) return;
+    const { error: deleteError } = await supabase.from("community_teams").delete().eq("id", teamId);
+    if (deleteError) setError("Não foi possível excluir a equipe.");
+    else await refresh();
+  }
+
+  const profileName = (id: string) => profiles[id]?.display_name || (profiles[id]?.username ? "@" + profiles[id].username : "Jogador " + id.slice(0, 5));
+  const myTeam = myMembership ? teams.find(team => team.id === myMembership.team_id) : null;
+
+  return <main className="catalog-page teams-page">
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/ranking">RANKING</a><a href="/perfil">MEU PERFIL</a><a href="/eventos">EVENTOS</a><a href="/minha-colecao">MINHA COLEÇÃO</a></div></header>
+    <section className="teams-hero">
+      <div className="eyebrow">JOGUE JUNTO • SUBA NO RANKING</div>
+      <h1>ENCONTRE SEU <span>ESQUADRÃO.</span></h1>
+      <p>Crie sua equipe, reúna seus parceiros e encontre jogadores para formar seu próximo squad.</p>
+      <div className="teams-hero-bottom"><div><b>{teams.length}</b><span>EQUIPES CRIADAS</span></div><div><b>{members.length}</b><span>JOGADORES EM EQUIPES</span></div><button onClick={() => userId ? setShowForm(value => !value) : router.push("/conta")}>＋ CRIAR EQUIPE</button></div>
+    </section>
+
+    {error && <div className="teams-error" role="alert">{error}</div>}
+
+    {showForm && <section className="team-create-panel">
+      <div><div className="eyebrow">NOVO ESQUADRÃO</div><h2>CRIE SUA <span>EQUIPE.</span></h2><p>Você será o líder e o primeiro integrante.</p></div>
+      <form onSubmit={createTeam}>
+        <label>Nome da equipe<input value={name} onChange={e => setName(e.target.value)} minLength={3} maxLength={40} required placeholder="Ex.: Lobos da Ilha"/></label>
+        <label>Tag (2–5 caracteres)<input value={tag} onChange={e => setTag(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0,5))} minLength={2} maxLength={5} required placeholder="Ex.: LDI"/></label>
+        <label>Região<select value={region} onChange={e => setRegion(e.target.value)}>{regionOptions.map(value => <option key={value}>{value}</option>)}</select></label>
+        <label className="team-description-field">Descrição<textarea value={description} onChange={e => setDescription(e.target.value)} maxLength={240} rows={3} placeholder="Apresente o estilo e os objetivos da equipe..."/></label>
+        <label className="team-check"><input type="checkbox" checked={recruiting} onChange={e => setRecruiting(e.target.checked)}/> <span>RECRUTANDO INTEGRANTES</span></label>
+        <div className="team-form-actions"><button className="account-submit" type="submit" disabled={saving}>{saving ? "CRIANDO..." : "CRIAR EQUIPE →"}</button><button type="button" onClick={() => setShowForm(false)}>CANCELAR</button></div>
+      </form>
+    </section>}
+
+    {myTeam && <section className="my-team-banner"><div><div className="eyebrow">SUA EQUIPE ATUAL</div><h2>[{myTeam.tag}] {myTeam.name}</h2><p>{myMembership?.role === "owner" ? "Você é o líder desta equipe." : "Você faz parte deste esquadrão."}</p></div><span>{myTeam.region}</span></section>}
+
+    <section className="teams-directory">
+      <div className="teams-directory-heading"><div><div className="eyebrow">COMUNIDADE LOOTIX</div><h2>ESQUADRÕES <span>DA ILHA.</span></h2><p>Explore equipes abertas e encontre seus próximos companheiros.</p></div><div className="teams-filters"><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar equipe ou tag..."/><select value={regionFilter} onChange={e => setRegionFilter(e.target.value)}><option value="ALL">Todas as regiões</option>{regionOptions.map(value => <option key={value}>{value}</option>)}</select></div></div>
+      {loading ? <div className="catalog-state">CARREGANDO EQUIPES...</div> : filteredTeams.length === 0 ? <div className="teams-empty"><span>🛡️</span><h3>NENHUMA EQUIPE ENCONTRADA</h3><p>Seja o primeiro a criar um esquadrão para sua região.</p></div> : <div className="teams-grid">{filteredTeams.map(team => {
+        const roster = members.filter(member => member.team_id === team.id);
+        const leader = roster.find(member => member.role === "owner");
+        const isMine = roster.some(member => member.user_id === userId);
+        const isLeader = team.owner_id === userId;
+        return <article className="team-card" key={team.id}>
+          <div className="team-card-top"><div className="team-emblem">{team.tag.slice(0,3)}</div><div className="team-card-meta"><span>{team.region} • {roster.length} INTEGRANTE{roster.length === 1 ? "" : "S"}</span><b className={team.is_recruiting ? "recruiting" : "closed"}>{team.is_recruiting ? "● RECRUTANDO" : "● FECHADA"}</b></div></div>
+          <h3>{team.name}</h3><p className="team-card-description">{team.description || "Equipe da comunidade LOOTIX."}</p>
+          <div className="team-leader">LÍDER <b>{leader ? profileName(leader.user_id) : "Jogador LOOTIX"}</b></div>
+          <div className="team-roster">{roster.slice(0,5).map(member => <span title={profileName(member.user_id)} key={member.id}>{profileName(member.user_id).slice(0,1).toUpperCase()}</span>)}{roster.length > 5 && <small>+{roster.length - 5}</small>}</div>
+          {isLeader && <div className="team-manage-list">{roster.filter(member => member.role !== "owner").map(member => <div key={member.id}><span>{profileName(member.user_id)}</span><button onClick={() => removeMember(member)} aria-label={"Remover " + profileName(member.user_id)}>REMOVER</button></div>)}</div>}
+          <div className="team-card-actions">{isLeader ? <button className="team-delete-button" onClick={() => deleteTeam(team.id)}>EXCLUIR EQUIPE</button> : isMine ? <button className="team-leave-button" onClick={() => leaveTeam(team.id)}>SAIR DA EQUIPE</button> : <button onClick={() => joinTeam(team)} disabled={!team.is_recruiting || Boolean(myMembership)}>{!team.is_recruiting ? "RECRUTAMENTO FECHADO" : myMembership ? "VOCÊ JÁ TEM EQUIPE" : "ENTRAR NA EQUIPE →"}</button>}</div>
+        </article>;
+      })}</div>}
+    </section>
+    <footer className="catalog-footer">LOOTIX • Sistema comunitário de equipes. Perfis privados aparecem com identificação genérica na lista de integrantes.</footer>
+  </main>;
+}
