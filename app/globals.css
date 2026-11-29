@@ -203,3 +203,32 @@
   .public-collection-heading { display: block; }
   .share-profile { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* LOOTIX collection comparison */
+.compare-settings { margin-top: 4rem; }
+.compare-form { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; }
+.compare-form label { display: grid; gap: .55rem; color: #dce5f1; font-size: .76rem; font-weight: 800; letter-spacing: .08em; }
+.compare-form input { width: 100%; padding: .9rem 1rem; background: #080f1c; border: 1px solid #34445b; border-radius: 9px; color: #fff; font: inherit; }
+.compare-form .account-submit { white-space: nowrap; }
+.compare-results { max-width: 1200px; margin: 3rem auto; }
+.compare-player-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
+.compare-player-row h2 { font-size: clamp(1.5rem, 4vw, 2.6rem); margin: .6rem 0; }
+.compare-player-row h2 span { color: #a7f432; }
+.compare-player-row small { color: #a7f432; }
+.compare-player-row > a { color: #a7f432; font-weight: 900; text-decoration: none; }
+.compare-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+.compare-stats > div { display: grid; gap: .4rem; padding: 1.5rem; background: #101a2a; border: 1px solid #26354a; border-radius: 12px; }
+.compare-stats strong { color: #a7f432; font-size: 2.5rem; }
+.compare-stats span { color: #aab7c8; font-size: .68rem; font-weight: 900; }
+.compare-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0; }
+.compare-tabs button { padding: .75rem 1rem; border: 1px solid #34445b; border-radius: 7px; background: #101a2a; color: #aab7c8; font-size: .72rem; font-weight: 900; cursor: pointer; }
+.compare-tabs button.active { background: #a7f432; color: #101a0a; border-color: #a7f432; }
+@media (max-width: 700px) {
+  .compare-form { grid-template-columns: 1fr; }
+  .compare-player-row { align-items: flex-start; flex-direction: column; }
+  .compare-stats { gap: .5rem; }
+  .compare-stats > div { padding: .9rem; }
+  .compare-stats strong { font-size: 1.8rem; }
+  .compare-stats span { font-size: .58rem; }
+}
