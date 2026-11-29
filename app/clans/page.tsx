@@ -220,7 +220,7 @@ export default function ClansPage() {
         const isLeader = team.owner_id === userId;
         return <article className="team-card" key={team.id}>
           <div className="team-card-top"><div className="team-emblem">{team.tag.slice(0,3)}</div><div className="team-card-meta"><span>{team.region} • {roster.length} INTEGRANTE{roster.length === 1 ? "" : "S"}</span><b className={team.is_recruiting ? "recruiting" : "closed"}>{team.is_recruiting ? "● RECRUTANDO" : "● FECHADA"}</b></div></div>
-          <h3>{team.name}</h3><p className="team-card-description">{team.description || "Clã da comunidade LOOTIX."}</p>
+          <h3><a href={"/clans/" + team.id}>{team.name} ↗</a></h3><p className="team-card-description">{team.description || "Clã da comunidade LOOTIX."}</p>
           <div className="team-leader">LÍDER <b>{leader ? profileName(leader.user_id) : "Jogador LOOTIX"}</b></div>
           <div className="clan-xp-panel"><div><b>NÍVEL {Math.floor((team.xp || 0)/500)+1}</b><span>{team.xp || 0} / {(Math.floor((team.xp || 0)/500)+1)*500} XP</span></div><div className="clan-xp-track"><i style={{width: (((team.xp || 0)%500)/500*100) + "%"}}/></div></div>
           <div className="team-roster">{roster.slice(0,5).map(member => <span title={profileName(member.user_id)} key={member.id}>{profileName(member.user_id).slice(0,1).toUpperCase()}</span>)}{roster.length > 5 && <small>+{roster.length - 5}</small>}</div>
