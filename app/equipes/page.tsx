@@ -27,6 +27,9 @@ export default function TeamsPage() {
   const [description, setDescription] = useState("");
   const [region, setRegion] = useState("BR");
   const [recruiting, setRecruiting] = useState(true);
+  const [inviteUsername, setInviteUsername] = useState("");
+  const [inviteFeedback, setInviteFeedback] = useState("");
+  const [inviting, setInviting] = useState(false);
 
   async function refresh() {
     const [{ data: teamRows, error: teamError }, { data: memberRows, error: memberError }] = await Promise.all([
@@ -99,6 +102,36 @@ export default function TeamsPage() {
     setSaving(false);
   }
 
+  async function invitePlayer(team: Team) {
+    const username = inviteUsername.trim().replace(/^@/, "").toLowerCase();
+    if (!username || !userId) return;
+    setInviting(true); setInviteFeedback("");
+    const { data: player, error: profileError } = await supabase
+      .from("user_profiles")
+      .select("user_id,username")
+      .eq("username", username)
+      .eq("is_public", true)
+      .maybeSingle();
+    if (profileError || !player) {
+      setInviteFeedback("Jogador não encontrado ou perfil privado.");
+      setInviting(false); return;
+    }
+    if (player.user_id === userId) {
+      setInviteFeedback("Você já é o líder desta equipe.");
+      setInviting(false); return;
+    }
+    const { error: inviteError } = await supabase.from("community_team_invites").insert({
+      team_id: team.id, inviter_id: userId, invitee_id: player.user_id
+    });
+    if (inviteError) {
+      setInviteFeedback(inviteError.code === "23505" ? "Já existe um convite pendente para esse jogador." : "Não foi possível enviar. Confira se o jogador já está em uma equipe.");
+    } else {
+      setInviteFeedback("Convite enviado para @" + player.username + "!");
+      setInviteUsername("");
+    }
+    setInviting(false);
+  }
+
   async function joinTeam(team: Team) {
     if (!userId) { router.push("/conta"); return; }
     setError("");
@@ -167,7 +200,7 @@ export default function TeamsPage() {
           <h3>{team.name}</h3><p className="team-card-description">{team.description || "Equipe da comunidade LOOTIX."}</p>
           <div className="team-leader">LÍDER <b>{leader ? profileName(leader.user_id) : "Jogador LOOTIX"}</b></div>
           <div className="team-roster">{roster.slice(0,5).map(member => <span title={profileName(member.user_id)} key={member.id}>{profileName(member.user_id).slice(0,1).toUpperCase()}</span>)}{roster.length > 5 && <small>+{roster.length - 5}</small>}</div>
-          {isLeader && <div className="team-manage-list">{roster.filter(member => member.role !== "owner").map(member => <div key={member.id}><span>{profileName(member.user_id)}</span><button onClick={() => removeMember(member)} aria-label={"Remover " + profileName(member.user_id)}>REMOVER</button></div>)}</div>}
+          {isLeader && <div className="team-manage-list">{roster.filter(member => member.role !== "owner").map(member => <div key={member.id}><span>{profileName(member.user_id)}</span><button onClick={() => removeMember(member)} aria-label={"Remover " + profileName(member.user_id)}>REMOVER</button></div>)}</div><form className="team-invite-form" onSubmit={event => { event.preventDefault(); void invitePlayer(team); }}><label>CONVIDAR JOGADOR PELO @USUÁRIO<input value={inviteUsername} onChange={event => setInviteUsername(event.target.value)} placeholder="@nome_do_jogador" maxLength={20}/></label><button type="submit" disabled={inviting || !inviteUsername.trim()}>{inviting ? "ENVIANDO..." : "ENVIAR CONVITE →"}</button>{inviteFeedback && <small role="status">{inviteFeedback}</small>}</form>}
           <div className="team-card-actions">{isLeader ? <button className="team-delete-button" onClick={() => deleteTeam(team.id)}>EXCLUIR EQUIPE</button> : isMine ? <button className="team-leave-button" onClick={() => leaveTeam(team.id)}>SAIR DA EQUIPE</button> : <button onClick={() => joinTeam(team)} disabled={!team.is_recruiting || Boolean(myMembership)}>{!team.is_recruiting ? "RECRUTAMENTO FECHADO" : myMembership ? "VOCÊ JÁ TEM EQUIPE" : "ENTRAR NA EQUIPE →"}</button>}</div>
         </article>;
       })}</div>}
