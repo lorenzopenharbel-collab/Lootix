@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";\nimport DailyDrop from "./daily-drop";
+import { useState } from "react";
+import DailyDrop from "./daily-drop";
 
 const sections = [
   { icon: "🗺️", title: "Mapa", desc: "Explore o mapa, descubra locais e planeje sua próxima partida.", href: "/mapa", tag: "MAPA INTERATIVO" },
@@ -68,7 +69,9 @@ export default function Home() {
 
       <section className="ticker"><div>MAPA INTERATIVO <i>✦</i> COSMÉTICOS <i>✦</i> LOJA <i>✦</i> XP & MISSÕES <i>✦</i> EVENTOS <i>✦</i> NOTÍCIAS <i>✦</i> MAPA INTERATIVO <i>✦</i> COSMÉTICOS <i>✦</i> LOJA <i>✦</i></div></section>
 
-      <DailyDrop />\n\n      <section className="visual-showcase">
+      <DailyDrop />
+
+      <section className="visual-showcase">
         <div className="visual-heading"><div><div className="eyebrow">EXPLORE A ILHA</div><h2>SEU UNIVERSO.<br /><span>EM ALTA DEFINIÇÃO.</span></h2></div><p>Da coleção ao campo de batalha: cada descoberta merece destaque.</p></div>
         <div className="visual-grid">
           <a className="visual-tile visual-map" href="/mapa"><div className="visual-art map-art"><div className="map-ring ring-one"/><div className="map-ring ring-two"/><div className="map-land land-one"/><div className="map-land land-two"/><span className="map-pin pin-one">✦</span><span className="map-pin pin-two">⌖</span><span className="map-pin pin-three">◆</span></div><div className="visual-tile-copy"><small>01 / EXPLORAÇÃO</small><b>MAPA DA ILHA</b><span>Descubra cada ponto de interesse ↗</span></div></a>
