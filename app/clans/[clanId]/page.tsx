@@ -16,6 +16,10 @@ const symbolGlyph: Record<Branding["symbol"], string> = { star: "✦", crown: "�
 
 const roleNames: Record<Member["role"], string> = { owner: "LÍDER", captain: "CAPITÃO", officer: "OFICIAL", member: "MEMBRO" };
 
+const clanLevelRewards = [{"level":1,"title":"Recruta","reward":"Insígnia inicial","icon":"🛡️"},{"level":2,"title":"Combatente","reward":"Emblema de Bronze","icon":"🥉"},{"level":3,"title":"Veterano","reward":"Título Veterano","icon":"⚔️"},{"level":5,"title":"Elite","reward":"Moldura Prateada","icon":"🥈"},{"level":7,"title":"Lenda","reward":"Título Lenda","icon":"🔥"},{"level":10,"title":"Mítico","reward":"Emblema Mítico","icon":"💎"},{"level":15,"title":"Imortal","reward":"Moldura Lendária","icon":"👑"},{"level":20,"title":"Eterno","reward":"Título Eterno","icon":"🌟"}] as const;
+const getClanLevel = (xp: number) => Math.floor(Math.max(0, xp) / 500) + 1;
+const getClanTitle = (level: number) => [...clanLevelRewards].reverse().find(item => item.level <= level)?.title || "Recruta";
+
 export default function ClanDetailPage() {
   const params = useParams<{ clanId: string }>();
   const clanId = params.clanId;
@@ -87,8 +91,11 @@ export default function ClanDetailPage() {
   const member = members.find(item => item.user_id === userId);
   const leader = members.find(item => item.role === "owner");
   const xp = clan?.xp || 0;
-  const level = Math.floor(xp / 500) + 1;
-  const progress = (xp % 500) / 500 * 100;
+  const level = getClanLevel(xp);
+  const progress = (Math.max(0, xp) % 500) / 500 * 100;
+  const unlockedClanRewards = clanLevelRewards.filter(item => item.level <= level);
+  const nextClanReward = clanLevelRewards.find(item => item.level > level) || null;
+  const clanTitle = getClanTitle(level);
   const nameOf = (id: string) => profiles[id]?.display_name || (profiles[id]?.username ? "@" + profiles[id].username : "Jogador LOOTIX");
   const wins = showdowns.filter(match => match.winner_team_id === clanId).length;
   const losses = showdowns.filter(match => match.winner_team_id && match.winner_team_id !== clanId).length;
@@ -146,6 +153,12 @@ export default function ClanDetailPage() {
         <section className="clan-war-record"><div className="eyebrow">HISTÓRICO COMPETITIVO</div><h2>REGISTRO DE <span>BATALHA.</span></h2><div className="clan-war-record-grid"><article><b>{wins}</b><span>VITÓRIAS</span></article><article><b>{losses}</b><span>DERROTAS</span></article><article><b>{draws}</b><span>EMPATES</span></article><article><b>{winRate}%</b><span>APROVEITAMENTO</span></article></div><p>{showdowns.length ? showdowns.length + " confrontos com resultado confirmado." : "Este clã ainda não possui resultados confirmados no Clan Wars."}</p></section>
         <section className="clan-victory-gallery"><div className="eyebrow">MOMENTOS DE GLÓRIA</div><h2>GALERIA DE <span>VITÓRIAS.</span></h2><p>Os resultados confirmados do seu clã no LOOTIX Clan Wars.</p><div className="clan-victory-grid">{showdowns.filter(match => match.winner_team_id === clanId).slice(0,3).map(match => { const rivalId = match.challenger_team_id === clanId ? match.challenged_team_id : match.challenger_team_id; const selfScore = match.challenger_team_id === clanId ? match.challenger_score : match.challenged_score; const rivalScore = match.challenger_team_id === clanId ? match.challenged_score : match.challenger_score; const rival = rivalTeams[rivalId]; return <article key={match.id} className="clan-victory-card"><div className="clan-victory-trophy">🏆</div><div className="clan-victory-label">VITÓRIA CONFIRMADA</div><strong>VS {rival ? "[" + rival.tag + "] " + rival.name : "CLÃ ADVERSÁRIO"}</strong><div className="clan-victory-score"><b>{selfScore ?? "—"}</b><span>:</span><b>{rivalScore ?? "—"}</b></div><small>{new Date(match.created_at).toLocaleDateString("pt-BR")}</small></article>; })}{showdowns.filter(match => match.winner_team_id === clanId).length === 0 && <div className="clan-victory-empty">🏆<b>PRIMEIRA VITÓRIA A CAMINHO</b><span>Quando o clã vencer um confronto confirmado, ele aparecerá aqui.</span></div>}</div></section>
         <section className="clan-detail-xp"><div><div><span>PROGRESSO DO CLÃ</span><b>NÍVEL {level} • {xp} / {level * 500} XP</b></div><div className="clan-xp-track"><i style={{ width: progress + "%" }}/></div></div><small>{Math.max(0, level * 500 - xp)} XP PARA O PRÓXIMO NÍVEL</small></section>
+        <section className="clan-level-rewards">
+          <div className="clan-level-rewards-heading"><div><div className="eyebrow">PROGRESSÃO DO ESQUADRÃO</div><h2>CLAN <span>LEVELS.</span></h2><p>O nível coletivo desbloqueia títulos e identidade visual exclusivos dentro da LOOTIX.</p></div><div className="clan-level-current"><small>TÍTULO ATUAL</small><b>{clanTitle}</b><span>NÍVEL {level}</span></div></div>
+          <div className="clan-level-reward-grid">{unlockedClanRewards.map(item => <article className="clan-level-reward unlocked" key={item.level}><span>{item.icon}</span><div><b>{item.reward}</b><small>NÍVEL {item.level} • DESBLOQUEADO</small></div><i>✓</i></article>)}
+          {nextClanReward && <article className="clan-level-reward next"><span>{nextClanReward.icon}</span><div><b>{nextClanReward.reward}</b><small>NÍVEL {nextClanReward.level} • PRÓXIMO DESBLOQUEIO</small></div><i>🔒</i></article>}</div>
+          <div className="clan-level-footnote">Recompensas cosméticas da comunidade LOOTIX; não são itens oficiais nem concedem conteúdo na conta Fortnite.</div>
+        </section>
         <div className="clan-detail-columns">
           <section className="clan-detail-panel"><div className="eyebrow">QUEM FAZ PARTE</div><h2>ELENCO DO <span>CLÃ.</span></h2><div className="clan-detail-roster">{members.map(person => { const profile = profiles[person.user_id]; const label = nameOf(person.user_id); return <article className="clan-roster-player" key={person.id}><div className="clan-player-avatar">{profile?.avatar_url ? <img src={profile.avatar_url} alt=""/> : label.slice(0,1).toUpperCase()}</div><div className="clan-player-info"><b>{label}</b><small>{profile?.username ? "@" + profile.username : "JOGADOR LOOTIX"}</small><small>DESDE {new Date(person.joined_at).toLocaleDateString("pt-BR")}</small></div><span className={"clan-role clan-role-" + person.role}>{roleNames[person.role]}</span>{profile?.username ? <a href={"/jogador/" + profile.username} aria-label={"Ver perfil de " + label}>↗</a> : <span className="clan-profile-private">•</span>}</article>; })}{members.length === 0 && <p className="clans-activity-empty">Este clã ainda não tem integrantes listados.</p>}</div></section>
           <section className="clan-detail-panel"><div className="eyebrow">HISTÓRICO</div><h2>ÚLTIMAS <span>ATIVIDADES.</span></h2><div className="clan-detail-history">{activities.map(item => <article key={item.id}><span>{item.activity_type === "clan_founded" ? "🛡️" : item.activity_type === "member_joined" ? "⚡" : "🎖️"}</span><div><b>{item.actor_id ? nameOf(item.actor_id) : "Jogador LOOTIX"}</b><p>{activityText(item)}</p><small>{new Date(item.created_at).toLocaleString("pt-BR")}</small></div>{Number(item.metadata?.xp || 0) > 0 && <em>+{Number(item.metadata.xp)} XP</em>}</article>)}{activities.length === 0 && <p className="clans-activity-empty">O histórico aparecerá conforme o clã evoluir.</p>}</div></section>
