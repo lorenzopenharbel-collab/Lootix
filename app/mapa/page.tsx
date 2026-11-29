@@ -19,6 +19,7 @@ export default function MapPage() {
   useEffect(() => {
     try { setFavorites(JSON.parse(localStorage.getItem("lootix-map-favorites") || "[]")); } catch { setFavorites([]); }
     try { setDropId(localStorage.getItem("lootix-map-drop") || ""); } catch { setDropId(""); }
+    try { setRouteIds(JSON.parse(localStorage.getItem("lootix-map-route") || "[]")); } catch { setRouteIds([]); }
   }, []);
 
   useEffect(() => {
@@ -28,6 +29,10 @@ export default function MapPage() {
   useEffect(() => {
     try { if (dropId) localStorage.setItem("lootix-map-drop", dropId); else localStorage.removeItem("lootix-map-drop"); } catch {}
   }, [dropId]);
+
+  useEffect(() => {
+    try { localStorage.setItem("lootix-map-route", JSON.stringify(routeIds)); } catch {}
+  }, [routeIds]);
 
   useEffect(() => {
     fetch("/api/map").then(async response => {
