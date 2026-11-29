@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const sections = [
   { icon: "🗺️", title: "Mapa", desc: "Explore o mapa, descubra locais e planeje sua próxima partida.", href: "#mapa", tag: "EM BREVE" },
-  { icon: "👕", title: "Skins & cosméticos", desc: "Encontre roupas, emotes, picaretas e acessórios.", href: "#cosmeticos", tag: "CATÁLOGO" },
+  { icon: "👕", title: "Skins & cosméticos", desc: "Encontre roupas, emotes, picaretas e acessórios.", href: "/skins", tag: "CATÁLOGO AO VIVO" },
   { icon: "🛍️", title: "Loja", desc: "Acompanhe os itens disponíveis e os preços em V-Bucks.", href: "#loja", tag: "DIÁRIO" },
   { icon: "⚡", title: "Calculadora de XP", desc: "Calcule quanto falta para alcançar seu próximo objetivo.", href: "#xp", tag: "FERRAMENTA" },
   { icon: "📅", title: "Agenda", desc: "Fique de olho em eventos, atualizações e torneios.", href: "#agenda", tag: "EVENTOS" },
@@ -25,7 +25,7 @@ export default function Home() {
       <header className="navbar">
         <a className="brand" href="#"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a>
         <nav>
-          <a href="#explorar">Explorar</a><a href="#mapa">Mapa</a><a href="#loja">Loja</a><a href="#xp">Calculadora XP</a>
+          <a href="#explorar">Explorar</a><a href="/skins">Skins</a><a href="#mapa">Mapa</a><a href="#loja">Loja</a><a href="#xp">Calculadora XP</a>
         </nav>
         <a className="nav-cta" href="#explorar">Explorar agora <span>↗</span></a>
       </header>
