@@ -149,7 +149,7 @@ export default function NotificationsPage() {
   const dateLabel = (value: string) => new Date(value).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 
   return <main className="profile-page notifications-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/social">SOCIAL</a><a href="/mensagens">MENSAGENS</a><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/desafios">DESAFIOS</a><a href="/conquistas">CONQUISTAS</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/social">SOCIAL</a><a href="/mensagens">MENSAGENS</a><a href="/amigos">AMIGOS</a><a href="/minha-colecao">MINHA COLEÇÃO</a><a href="/desafios">DESAFIOS</a><a href="/conquistas">CONQUISTAS</a></div></header>
     <section className="notifications-hero">
       <div className="eyebrow">CENTRAL DE AVISOS</div>
       <h1>SUAS <span>NOTIFICAÇÕES.</span></h1>
