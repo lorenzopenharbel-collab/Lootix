@@ -14,6 +14,7 @@ const categories = [
 export default function MyCollectionPage() {
   const router = useRouter();
   const [items, setItems] = useState<OwnedItem[]>([]);
+  const [catalogTotal, setCatalogTotal] = useState(0);
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
@@ -32,6 +33,9 @@ export default function MyCollectionPage() {
       setLoading(false);
     }
     load();
+    fetch("/api/cosmetics").then(response => response.ok ? response.json() : null).then(payload => {
+      if (active && Array.isArray(payload?.data)) setCatalogTotal(payload.data.length);
+    }).catch(() => {});
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!session) router.replace("/conta");
     });
@@ -56,7 +60,7 @@ export default function MyCollectionPage() {
   return <main className="catalog-page">
     <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/cosmeticos">CATÁLOGO</a><button onClick={logout}>SAIR</button></div></header>
     <section className="catalog-hero"><div className="eyebrow">SEU INVENTÁRIO PESSOAL</div><h1>MINHA<br/><span>COLEÇÃO.</span></h1><p>Marque os cosméticos que você já possui no Fortnite. Sua coleção fica salva nesta conta e só você pode visualizar ou alterar seus itens.</p></section>
-    <section className="collection-stats"><div><strong>{items.length}</strong><span>ITENS NA COLEÇÃO</span></div><div><strong>{new Set(items.map(item => item.type)).size}</strong><span>CATEGORIAS COM ITENS</span></div><a href="/cosmeticos">+ ADICIONAR ITENS</a></section>
+    <section className="collection-stats"><div><strong>{items.length}</strong><span>ITENS NA COLEÇÃO</span></div><div><strong>{new Set(items.map(item => item.type)).size}</strong><span>CATEGORIAS COM ITENS</span></div><div><strong>{catalogTotal ? Math.min(100, Math.round(items.length / catalogTotal * 100)) : 0}%</strong><span>DO CATÁLOGO COLETADO</span></div><a href="/cosmeticos">+ ADICIONAR ITENS</a></section>
     <div className="collection-tools"><input className="catalog-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar na minha coleção..."/><div className="collection-filters">{categories.map(cat => <button key={cat.id} className={category === cat.id ? "active" : ""} onClick={() => setCategory(cat.id)}>{cat.label}</button>)}</div></div>
     {loading && <div className="catalog-state">CARREGANDO SUA COLEÇÃO...</div>}
     {error && <div className="catalog-state">{error}</div>}
