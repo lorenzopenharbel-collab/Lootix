@@ -18,10 +18,9 @@ export default function CreatorProfilePage(){
  const [profile,setProfile]=useState<Profile|null>(null);const [posts,setPosts]=useState<Post[]>([]);const [likes,setLikes]=useState<Like[]>([]);const [catalog,setCatalog]=useState<Record<string,Cosmetic>>({});
  const [uid,setUid]=useState("");const [following,setFollowing]=useState(false);const [followers,setFollowers]=useState(0);const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const [notFound,setNotFound]=useState(false);const [tab,setTab]=useState("TODOS");
  useEffect(()=>{let active=true;async function load(){
-  const [{data:userData},{data:person},{data:feed},{data:cosmeticPayload}]=await Promise.all([
+  const [{data:userData},{data:person},{data:cosmeticPayload}]=await Promise.all([
    supabase.auth.getUser(),
    supabase.from("user_profiles").select("user_id,username,display_name,bio,avatar_url,profile_theme,banner_style").eq("username",username).eq("is_public",true).maybeSingle(),
-   Promise.resolve({data:null as Post[]|null}),
    fetch("/api/cosmetics").then(r=>r.ok?r.json():null).catch(()=>null)
   ]);
   if(!active)return;const userId=userData.user?.id||"";setUid(userId);
