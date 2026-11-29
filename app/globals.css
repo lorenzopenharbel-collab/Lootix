@@ -300,3 +300,34 @@
 .achievement-actions a { padding: .9rem 1.2rem; border: 1px solid #425a31; border-radius: 8px; color: #dff4c2; font-size: .75rem; font-weight: 900; text-decoration: none; }
 @media (max-width: 850px) { .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 1rem; } }
 @media (max-width: 560px) { .achievement-grid { grid-template-columns: 1fr; } .achievement-card p { min-height: 0; } }
+
+
+/* LOOTIX weekly and seasonal challenges */
+.challenges-hero { max-width: 1200px; margin: 5rem auto 2.5rem; padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #3c512c; border-radius: 18px; background: radial-gradient(circle at 85% 15%, #293d24, #101a2a 58%); }
+.challenges-hero h1 { margin: 1rem 0; font-size: clamp(3rem, 9vw, 6rem); line-height: .88; letter-spacing: -.06em; }
+.challenges-hero h1 span, .challenge-section-title h2 span { color: #a7f432; }
+.challenges-hero > p { max-width: 650px; color: #b1bfd0; line-height: 1.6; }
+.challenge-period { display: inline-grid; gap: .35rem; margin-top: 1.3rem; padding: .9rem 1.2rem; border: 1px solid #42632a; border-radius: 10px; background: #142414; }
+.challenge-period span { color: #a7f432; font-size: .64rem; font-weight: 900; }
+.challenge-period strong { color: #f4f7fb; }
+.challenge-section, .season-challenge { max-width: 1200px; margin: 2rem auto; }
+.challenge-section-title { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+.challenge-section-title h2 { margin: .4rem 0 0; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.challenge-count { color: #a7f432; font-size: .7rem; font-weight: 900; white-space: nowrap; }
+.weekly-challenge-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.weekly-challenge { padding: 1.35rem; border: 1px solid #2b3a4f; border-radius: 14px; background: #101a2a; }
+.weekly-challenge.challenge-done { border-color: #607d36; background: linear-gradient(145deg, #1b2b1b, #101a2a 65%); }
+.weekly-challenge-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.weekly-challenge-top span { font-size: 1.7rem; }
+.weekly-challenge-top b { color: #a7f432; font-size: .58rem; letter-spacing: .08em; }
+.weekly-challenge h3 { margin: 1rem 0 .4rem; color: #f4f7fb; font-size: 1.1rem; }
+.weekly-challenge p { min-height: 48px; color: #a4b1c2; font-size: .84rem; line-height: 1.5; }
+.season-challenge { display: flex; align-items: center; gap: 1.5rem; padding: clamp(1.3rem, 4vw, 2rem); border: 1px solid #475e2e; border-radius: 16px; background: linear-gradient(110deg, #1c301c, #101a2a 72%); }
+.season-art { display: grid; place-items: center; width: 100px; height: 100px; flex-shrink: 0; border-radius: 20px; background: #304823; font-size: 3rem; }
+.season-content { flex: 1; min-width: 0; }
+.season-content h2 { margin: .45rem 0; color: #f4f7fb; font-size: clamp(1.3rem, 3vw, 2rem); }
+.season-content p { color: #a4b1c2; line-height: 1.5; }
+.season-status { display: inline-block; margin-top: .8rem; color: #a7f432; font-size: .64rem; font-weight: 900; letter-spacing: .08em; }
+.challenge-disclaimer { max-width: 1200px; margin: 1.5rem auto; color: #8d9bb0; font-size: .76rem; line-height: 1.6; }
+@media (max-width: 850px) { .weekly-challenge-grid { grid-template-columns: 1fr 1fr; margin: 0 1rem; } .challenge-section, .season-challenge, .challenge-disclaimer { margin-left: 1rem; margin-right: 1rem; } }
+@media (max-width: 560px) { .weekly-challenge-grid { grid-template-columns: 1fr; } .weekly-challenge p { min-height: 0; } .season-challenge { align-items: flex-start; gap: .9rem; } .season-art { width: 62px; height: 62px; font-size: 2rem; border-radius: 14px; } .challenge-section-title { align-items: flex-start; flex-direction: column; } }
