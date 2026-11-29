@@ -71,6 +71,7 @@ export default function ShopPage() {
         <h1>LOJA DE<br/><span>ITENS.</span></h1>
         <p>Veja os cosméticos disponíveis na rotação atual e confira os preços em V-Bucks. A lista é carregada automaticamente da API comunitária.</p>
       </section>
+      <section className="shop-feature-banner"><div className="shop-feature-copy"><span className="eyebrow">DROP ATUALIZADO · CENTRAL DE OFERTAS</span><h2>SEU PRÓXIMO<br/><span>LOOT FAVORITO.</span></h2><p>Explore a rotação, descubra conjuntos e confira os preços em V-Bucks em um só lugar.</p><a href="#shop-offers">EXPLORAR OFERTAS ↓</a></div><div className="shop-feature-orbit"><div className="shop-orbit-ring"></div><div className="shop-orbit-core">🛍️</div><span className="shop-orbit-tag">LOOTIX<br/>STORE</span><span className="shop-orbit-coin">V-BUCKS</span></div></section>
       <div className="shop-summary">
         <div><span className="shop-summary-icon">🛍️</span><div><b>{entries.length.toLocaleString("pt-BR")}</b><small>OFERTAS NA ROTAÇÃO</small></div></div>
         <div><span className="shop-summary-icon">🪙</span><div><b>V-BUCKS</b><small>PREÇOS DO JOGO</small></div></div>
@@ -83,7 +84,7 @@ export default function ShopPage() {
       {loading && <div className="catalog-state">Consultando a rotação atual da loja...</div>}
       {error && <div className="catalog-state">{error} Tente atualizar a página em instantes.</div>}
       {!loading && !error && filtered.length === 0 && <div className="catalog-state">Nenhuma oferta encontrada para essa busca.</div>}
-      <section className="shop-grid">
+      <section className="shop-grid" id="shop-offers">
         {filtered.map((entry, index) => {
           const item = entry.items?.[0];
           const image = entry.bundle?.image || item?.images?.featured || item?.images?.icon || item?.images?.smallIcon || entry.newDisplayAsset?.materialInstances?.[0]?.images?.OfferImage;
