@@ -20,7 +20,7 @@ const sections = [
   { icon: "👥", title: "LOOTIX Social", desc: "Encontre jogadores, siga perfis e acompanhe o feed da comunidade.", href: "/social", tag: "REDE SOCIAL LOOTIX" },
   { icon: "🛡️", title: "Clãs LOOTIX", desc: "Fund e seu clã, recrute jogadores, abra o chat e suba no ranking.", href: "/clans", tag: "LOOTIX CLANS" },
   { icon: "🛡️", title: "Equipes", desc: "Acesse o sistema clássico de equipes e esquadrões.", href: "/equipes", tag: "SQUADS LOOTIX" },
-  { icon: "⚔️", title: "Confrontos de equipes", desc: "Desafie outros esquadrões, aceite partidas e organize confrontos.", href: "/confrontos", tag: "ARENA DA COMUNIDADE" },
+  { icon: "⚔️", title: "LOOTIX Clan Wars", desc: "Crie rivalidades entre clãs, combine confrontos e registre resultados.", href: "/clan-wars", tag: "GUERRAS DE CLÃS" },
   { icon: "🚀", title: "Meu progresso", desc: "Suba de nível, acompanhe suas missões e evolua como colecionador.", href: "/progresso", tag: "NÍVEIS & MISSÕES" },
   { icon: "🎟️", title: "Passe de temporada", desc: "Avance por 20 níveis e desbloqueie recompensas exclusivas LOOTIX.", href: "/temporadas", tag: "TEMPORADA 01" },
   { icon: "🎨", title: "Personalizar LOOTIX", desc: "Mude as cores da plataforma com temas como Cubo Kevin e Peixoto.", href: "/configuracoes", tag: "SEU ESTILO" },
