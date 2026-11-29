@@ -1,9 +1,10 @@
-export const revalidate = 900;
-
 export async function GET() {
   try {
+    // The shop payload can exceed Next.js's 2 MB Data Cache limit.
+    // Avoid caching the upstream fetch in the build data cache; the CDN
+    // still receives the explicit response caching policy below.
     const response = await fetch("https://fortnite-api.com/v2/shop?language=pt-BR", {
-      next: { revalidate: 900 },
+      cache: "no-store",
       headers: { Accept: "application/json" }
     });
     if (!response.ok) {
