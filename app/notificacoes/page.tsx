@@ -39,7 +39,7 @@ export default function NotificationsPage() {
     else setItems((data || []) as Notification[]);
     const { data: inviteRows } = await supabase.from("community_team_invites")
       .select("id,team_id,inviter_id,invitee_id,status,created_at")
-      .eq("status", "pending").order("created_at", { ascending: false });
+      .eq("status", "pending").eq("invitee_id", user.id).order("created_at", { ascending: false });
     const pending = (inviteRows || []) as TeamInvite[];
     setInvites(pending);
     const teamIds = [...new Set(pending.map(invite => invite.team_id))];
@@ -74,7 +74,7 @@ export default function NotificationsPage() {
       else setItems((data || []) as Notification[]);
       const { data: inviteRows } = await supabase.from("community_team_invites")
         .select("id,team_id,inviter_id,invitee_id,status,created_at")
-        .eq("status", "pending").order("created_at", { ascending: false });
+        .eq("status", "pending").eq("invitee_id", user.id).order("created_at", { ascending: false });
       const pending = (inviteRows || []) as TeamInvite[];
       if (!active) return;
       setInvites(pending);
