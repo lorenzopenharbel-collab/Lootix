@@ -9,6 +9,9 @@ type Member = { id: string; team_id: string; user_id: string; role: "owner" | "c
 type Profile = { user_id: string; username: string; display_name: string; avatar_url?: string | null };
 type Activity = { id: string; team_id: string; actor_id: string | null; activity_type: string; metadata: Record<string, unknown>; created_at: string };
 type Showdown = { id: string; challenger_team_id: string; challenged_team_id: string; challenger_score: number | null; challenged_score: number | null; result_status: string; winner_team_id: string | null; created_at: string };
+type Branding = { team_id: string; shield_shape: "classic" | "angular" | "round" | "royal"; symbol: "star" | "crown" | "flame" | "bolt" | "wolf" | "skull" | "target" | "dragon"; primary_color: string; secondary_color: string; banner_style: "grid" | "stripes" | "energy" | "stealth"; updated_at?: string };
+const defaultBranding: Omit<Branding, "team_id"> = { shield_shape: "classic", symbol: "star", primary_color: "#a5f04b", secondary_color: "#111927", banner_style: "grid" };
+const symbolGlyph: Record<Branding["symbol"], string> = { star: "✦", crown: "♛", flame: "♨", bolt: "ϟ", wolf: "狼", skull: "☠", target: "◎", dragon: "龍" };
 
 const roleNames: Record<Member["role"], string> = { owner: "LÍDER", captain: "CAPITÃO", officer: "OFICIAL", member: "MEMBRO" };
 
@@ -21,6 +24,10 @@ export default function ClanDetailPage() {
   const [profiles, setProfiles] = useState<Record<string, Profile>>({});
   const [activities, setActivities] = useState<Activity[]>([]);
   const [showdowns, setShowdowns] = useState<Showdown[]>([]);
+  const [branding, setBranding] = useState<Omit<Branding, "team_id">>(defaultBranding);
+  const [brandingOpen, setBrandingOpen] = useState(false);
+  const [brandingSaving, setBrandingSaving] = useState(false);
+  const [brandingFeedback, setBrandingFeedback] = useState("");
   const [userId, setUserId] = useState("");
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState(false);
@@ -28,11 +35,12 @@ export default function ClanDetailPage() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [{ data: clanRow, error: clanError }, { data: memberRows, error: memberError }, { data: activityRows }, { data: showdownRows }] = await Promise.all([
+    const [{ data: clanRow, error: clanError }, { data: memberRows, error: memberError }, { data: activityRows }, { data: showdownRows }, { data: brandingRow }] = await Promise.all([
       supabase.from("community_teams").select("*").eq("id", clanId).maybeSingle(),
       supabase.from("community_team_members").select("*").eq("team_id", clanId).order("joined_at", { ascending: true }),
       supabase.from("community_team_activity").select("*").eq("team_id", clanId).order("created_at", { ascending: false }).limit(20),
-      supabase.from("community_team_challenges").select("id,challenger_team_id,challenged_team_id,challenger_score,challenged_score,result_status,winner_team_id,created_at").or("challenger_team_id.eq." + clanId + ",challenged_team_id.eq." + clanId).eq("result_status", "confirmed").order("created_at", { ascending: false }).limit(100)
+      supabase.from("community_team_challenges").select("id,challenger_team_id,challenged_team_id,challenger_score,challenged_score,result_status,winner_team_id,created_at").or("challenger_team_id.eq." + clanId + ",challenged_team_id.eq." + clanId).eq("result_status", "confirmed").order("created_at", { ascending: false }).limit(100),
+      supabase.from("community_team_branding").select("*").eq("team_id", clanId).maybeSingle()
     ]);
     if (clanError || memberError || !clanRow) {
       setError("Não foi possível encontrar este clã. Ele pode ter sido removido ou estar indisponível.");
@@ -42,6 +50,7 @@ export default function ClanDetailPage() {
     const roster = (memberRows || []) as Member[];
     const history = (activityRows || []) as Activity[];
     setClan(clanRow as Clan);
+    if (brandingRow) { const { team_id: _teamId, updated_at: _updatedAt, ...savedBranding } = brandingRow as Branding; setBranding({ ...defaultBranding, ...savedBranding }); } else setBranding(defaultBranding);
     setMembers(roster);
     setActivities(history);
     setShowdowns((showdownRows || []) as Showdown[]);
@@ -89,6 +98,15 @@ export default function ClanDetailPage() {
     setJoining(false);
   }
 
+  async function saveBranding() {
+    if (!clan || clan.owner_id !== userId) return;
+    setBrandingSaving(true); setBrandingFeedback("");
+    const { error: saveError } = await supabase.from("community_team_branding").upsert({ team_id: clan.id, ...branding, updated_at: new Date().toISOString() }, { onConflict: "team_id" });
+    if (saveError) setBrandingFeedback("Não foi possível salvar. Confira sua conexão e tente novamente.");
+    else setBrandingFeedback("IDENTIDADE DO CLÃ SALVA!");
+    setBrandingSaving(false);
+  }
+
   const activityText = (item: Activity) => {
     if (item.activity_type === "clan_founded") return "fundou este clã";
     if (item.activity_type === "member_joined") return "entrou para o clã";
@@ -102,11 +120,12 @@ export default function ClanDetailPage() {
       <a className="clan-back-link" href="/clans">← VOLTAR AOS CLÃS</a>
       {loading ? <div className="catalog-state">CARREGANDO PERFIL DO CLÃ...</div> : error && !clan ? <div className="teams-error" role="alert">{error}</div> : clan && <>
         <section className="clan-detail-hero">
-          <div className="clan-detail-emblem clan-custom-crest"><span>✦</span><b>{clan.tag.slice(0, 3)}</b><small>LOOTIX</small></div>
+          <div className={"clan-detail-emblem clan-custom-crest crest-shape-" + branding.shield_shape} style={{ borderColor: branding.primary_color, color: branding.primary_color, backgroundColor: branding.secondary_color }}><span>{symbolGlyph[branding.symbol]}</span><b>{clan.tag.slice(0, 3)}</b><small>LOOTIX</small></div>
           <div className="clan-detail-copy"><div className="eyebrow">LOOTIX CLANS • REGIÃO {clan.region}</div><h1>[{clan.tag}] {clan.name}</h1><p>{clan.description || "Um clã da comunidade LOOTIX pronto para conquistar a ilha."}</p><div className="clan-detail-status"><span className={clan.is_recruiting ? "recruiting" : "closed"}>{clan.is_recruiting ? "● RECRUTANDO" : "● RECRUTAMENTO FECHADO"}</span><span>FUNDADO EM {new Date(clan.created_at).toLocaleDateString("pt-BR")}</span></div></div>
           <div className="clan-detail-actions">{member ? <><span className="clan-member-pill">✓ VOCÊ É INTEGRANTE</span><a href={"/equipes/" + clan.id + "/chat"}>ABRIR CHAT ↗</a></> : <button onClick={() => void joinClan()} disabled={!clan.is_recruiting || joining}>{joining ? "ENTRANDO..." : clan.is_recruiting ? "ENTRAR NO CLÃ →" : "RECRUTAMENTO FECHADO"}</button>}</div>
         </section>
         {error && <div className="teams-error" role="alert">{error}</div>}
+        {clan.owner_id === userId && <section className="clan-customizer-panel"><div className="clan-customizer-heading"><div><div className="eyebrow">IDENTIDADE DO CLÃ</div><h2>CLAN <span>CUSTOMIZER.</span></h2><p>Monte um visual único para representar seu esquadrão.</p></div><button type="button" onClick={() => setBrandingOpen(!brandingOpen)}>{brandingOpen ? "FECHAR EDITOR −" : "PERSONALIZAR CLÃ +"}</button></div>{brandingOpen && <div className="clan-customizer-content"><div className={"clan-banner-preview banner-" + branding.banner_style} style={{ borderColor: branding.primary_color }}><div className={"clan-customizer-preview-crest crest-shape-" + branding.shield_shape} style={{ borderColor: branding.primary_color, color: branding.primary_color, backgroundColor: branding.secondary_color }}><span>{symbolGlyph[branding.symbol]}</span><b>{clan.tag.slice(0, 3)}</b></div><div><small>LOOTIX CLAN</small><strong>[{clan.tag}] {clan.name}</strong><span>SEU ESQUADRÃO. SUA MARCA.</span></div></div><div className="clan-customizer-controls"><label>FORMATO DO ESCUDO<select value={branding.shield_shape} onChange={event => setBranding({ ...branding, shield_shape: event.target.value as Branding["shield_shape"] })}><option value="classic">Clássico</option><option value="angular">Angular</option><option value="round">Arredondado</option><option value="royal">Real</option></select></label><label>SÍMBOLO<select value={branding.symbol} onChange={event => setBranding({ ...branding, symbol: event.target.value as Branding["symbol"] })}><option value="star">Estrela</option><option value="crown">Coroa</option><option value="flame">Chama</option><option value="bolt">Raio</option><option value="wolf">Lobo</option><option value="skull">Caveira</option><option value="target">Alvo</option><option value="dragon">Dragão</option></select></label><label>ESTILO DO BANNER<select value={branding.banner_style} onChange={event => setBranding({ ...branding, banner_style: event.target.value as Branding["banner_style"] })}><option value="grid">Grade tática</option><option value="stripes">Listras</option><option value="energy">Energia</option><option value="stealth">Furtivo</option></select></label><label className="clan-color-control">COR PRINCIPAL<input type="color" value={branding.primary_color} onChange={event => setBranding({ ...branding, primary_color: event.target.value })}/></label><label className="clan-color-control">COR SECUNDÁRIA<input type="color" value={branding.secondary_color} onChange={event => setBranding({ ...branding, secondary_color: event.target.value })}/></label></div><div className="clan-customizer-save"><span role="status">{brandingFeedback}</span><button type="button" onClick={() => void saveBranding()} disabled={brandingSaving}>{brandingSaving ? "SALVANDO..." : "SALVAR IDENTIDADE →"}</button></div></div>}</section>}
         <section className="clan-detail-stats">
           <article><span>INTEGRANTES</span><b>{members.length}</b></article>
           <article><span>NÍVEL DO CLÃ</span><b>{level}</b></article>
