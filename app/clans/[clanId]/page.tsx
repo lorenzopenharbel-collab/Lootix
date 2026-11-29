@@ -1,0 +1,118 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase";
+
+type Clan = { id: string; owner_id: string; name: string; tag: string; description: string; region: string; is_recruiting: boolean; xp: number; created_at: string };
+type Member = { id: string; team_id: string; user_id: string; role: "owner" | "captain" | "officer" | "member"; joined_at: string };
+type Profile = { user_id: string; username: string; display_name: string; avatar_url?: string | null };
+type Activity = { id: string; team_id: string; actor_id: string | null; activity_type: string; metadata: Record<string, unknown>; created_at: string };
+
+const roleNames: Record<Member["role"], string> = { owner: "LÍDER", captain: "CAPITÃO", officer: "OFICIAL", member: "MEMBRO" };
+
+export default function ClanDetailPage() {
+  const params = useParams<{ clanId: string }>();
+  const clanId = params.clanId;
+  const router = useRouter();
+  const [clan, setClan] = useState<Clan | null>(null);
+  const [members, setMembers] = useState<Member[]>([]);
+  const [profiles, setProfiles] = useState<Record<string, Profile>>({});
+  const [activities, setActivities] = useState<Activity[]>([]);
+  const [userId, setUserId] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [joining, setJoining] = useState(false);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const [{ data: clanRow, error: clanError }, { data: memberRows, error: memberError }, { data: activityRows }] = await Promise.all([
+      supabase.from("community_teams").select("*").eq("id", clanId).maybeSingle(),
+      supabase.from("community_team_members").select("*").eq("team_id", clanId).order("joined_at", { ascending: true }),
+      supabase.from("community_team_activity").select("*").eq("team_id", clanId).order("created_at", { ascending: false }).limit(20)
+    ]);
+    if (clanError || memberError || !clanRow) {
+      setError("Não foi possível encontrar este clã. Ele pode ter sido removido ou estar indisponível.");
+      setLoading(false);
+      return;
+    }
+    const roster = (memberRows || []) as Member[];
+    const history = (activityRows || []) as Activity[];
+    setClan(clanRow as Clan);
+    setMembers(roster);
+    setActivities(history);
+    const ids = [...new Set([...roster.map(item => item.user_id), ...history.map(item => item.actor_id).filter((id): id is string => Boolean(id))])];
+    if (ids.length) {
+      const { data } = await supabase.from("user_profiles").select("user_id,username,display_name,avatar_url").in("user_id", ids);
+      const lookup: Record<string, Profile> = {};
+      (data || []).forEach(profile => { lookup[profile.user_id] = profile as Profile; });
+      setProfiles(lookup);
+    } else setProfiles({});
+    setLoading(false);
+  }, [clanId]);
+
+  useEffect(() => {
+    let active = true;
+    async function init() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (active && user) setUserId(user.id);
+      await load();
+    }
+    void init();
+    return () => { active = false; };
+  }, [load]);
+
+  const member = members.find(item => item.user_id === userId);
+  const leader = members.find(item => item.role === "owner");
+  const xp = clan?.xp || 0;
+  const level = Math.floor(xp / 500) + 1;
+  const progress = (xp % 500) / 500 * 100;
+  const nameOf = (id: string) => profiles[id]?.display_name || (profiles[id]?.username ? "@" + profiles[id].username : "Jogador LOOTIX");
+
+  async function joinClan() {
+    if (!clan) return;
+    if (!userId) { router.push("/conta"); return; }
+    if (member || !clan.is_recruiting) return;
+    setJoining(true);
+    setError("");
+    const { error: joinError } = await supabase.from("community_team_members").insert({ team_id: clan.id, user_id: userId, role: "member" });
+    if (joinError) setError(joinError.code === "23505" ? "Você já faz parte de um clã." : "Não foi possível entrar. Talvez você já esteja em outro clã.");
+    else await load();
+    setJoining(false);
+  }
+
+  const activityText = (item: Activity) => {
+    if (item.activity_type === "clan_founded") return "fundou este clã";
+    if (item.activity_type === "member_joined") return "entrou para o clã";
+    if (item.activity_type === "role_changed") return "atualizou um cargo";
+    return "participou de uma atividade";
+  };
+
+  return <main className="profile-page clan-detail-page">
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/clans">CLÃS</a><a href="/equipes">EQUIPES</a><a href="/ranking">RANKING</a><a href="/perfil">MEU PERFIL</a></div></header>
+    <section className="clan-detail-shell">
+      <a className="clan-back-link" href="/clans">← VOLTAR AOS CLÃS</a>
+      {loading ? <div className="catalog-state">CARREGANDO PERFIL DO CLÃ...</div> : error && !clan ? <div className="teams-error" role="alert">{error}</div> : clan && <>
+        <section className="clan-detail-hero">
+          <div className="clan-detail-emblem">{clan.tag.slice(0, 3)}</div>
+          <div className="clan-detail-copy"><div className="eyebrow">LOOTIX CLANS • REGIÃO {clan.region}</div><h1>[{clan.tag}] {clan.name}</h1><p>{clan.description || "Um clã da comunidade LOOTIX pronto para conquistar a ilha."}</p><div className="clan-detail-status"><span className={clan.is_recruiting ? "recruiting" : "closed"}>{clan.is_recruiting ? "● RECRUTANDO" : "● RECRUTAMENTO FECHADO"}</span><span>FUNDADO EM {new Date(clan.created_at).toLocaleDateString("pt-BR")}</span></div></div>
+          <div className="clan-detail-actions">{member ? <><span className="clan-member-pill">✓ VOCÊ É INTEGRANTE</span><a href={"/equipes/" + clan.id + "/chat"}>ABRIR CHAT ↗</a></> : <button onClick={() => void joinClan()} disabled={!clan.is_recruiting || joining}>{joining ? "ENTRANDO..." : clan.is_recruiting ? "ENTRAR NO CLÃ →" : "RECRUTAMENTO FECHADO"}</button>}</div>
+        </section>
+        {error && <div className="teams-error" role="alert">{error}</div>}
+        <section className="clan-detail-stats">
+          <article><span>INTEGRANTES</span><b>{members.length}</b></article>
+          <article><span>NÍVEL DO CLÃ</span><b>{level}</b></article>
+          <article><span>XP TOTAL</span><b>{xp.toLocaleString("pt-BR")}</b></article>
+          <article><span>REGIÃO</span><b>{clan.region}</b></article>
+        </section>
+        <section className="clan-detail-xp"><div><div><span>PROGRESSO DO CLÃ</span><b>NÍVEL {level} • {xp} / {level * 500} XP</b></div><div className="clan-xp-track"><i style={{ width: progress + "%" }}/></div></div><small>{Math.max(0, level * 500 - xp)} XP PARA O PRÓXIMO NÍVEL</small></section>
+        <div className="clan-detail-columns">
+          <section className="clan-detail-panel"><div className="eyebrow">QUEM FAZ PARTE</div><h2>ELENCO DO <span>CLÃ.</span></h2><div className="clan-detail-roster">{members.map(person => { const profile = profiles[person.user_id]; const label = nameOf(person.user_id); return <article key={person.id}><div className="clan-player-avatar">{profile?.avatar_url ? <img src={profile.avatar_url} alt=""/> : label.slice(0,1).toUpperCase()}</div><div className="clan-player-info"><b>{label}</b><small>DESDE {new Date(person.joined_at).toLocaleDateString("pt-BR")}</small></div><span className={"clan-role clan-role-" + person.role}>{roleNames[person.role]}</span><a href={"/jogador/" + (profile?.username || "")} aria-label={"Ver perfil de " + label}>↗</a></article>; })}{members.length === 0 && <p className="clans-activity-empty">Este clã ainda não tem integrantes listados.</p>}</div></section>
+          <section className="clan-detail-panel"><div className="eyebrow">HISTÓRICO</div><h2>ÚLTIMAS <span>ATIVIDADES.</span></h2><div className="clan-detail-history">{activities.map(item => <article key={item.id}><span>{item.activity_type === "clan_founded" ? "🛡️" : item.activity_type === "member_joined" ? "⚡" : "🎖️"}</span><div><b>{item.actor_id ? nameOf(item.actor_id) : "Jogador LOOTIX"}</b><p>{activityText(item)}</p><small>{new Date(item.created_at).toLocaleString("pt-BR")}</small></div>{Number(item.metadata?.xp || 0) > 0 && <em>+{Number(item.metadata.xp)} XP</em>}</article>)}{activities.length === 0 && <p className="clans-activity-empty">O histórico aparecerá conforme o clã evoluir.</p>}</div></section>
+        </div>
+        <div className="clan-detail-footer"><a href="/clans">EXPLORAR OUTROS CLÃS ↗</a>{member?.role === "owner" && <a href="/clans">GERENCIAR MEU CLÃ ↗</a>}</div>
+      </>}
+    </section>
+    <footer className="catalog-footer">LOOTIX • Perfis comunitários de clãs, independentes dos sistemas oficiais da Epic Games.</footer>
+  </main>;
+}
