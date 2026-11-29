@@ -1555,3 +1555,12 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .map-route-stop button{width:25px;height:25px;background:#182638;border:1px solid #ffffff20;color:#ff9b9b;font-size:17px;cursor:pointer}
 .map-clear-route{margin-top:10px;width:100%;padding:10px;background:#142534;border:1px solid #39d5e866;color:#39d5e8;font-size:9px;font-weight:900;letter-spacing:1px;cursor:pointer}
 .map-clear-route:hover{background:#1c3948}
+
+
+/* LOOTIX DROP INTELLIGENCE */
+.poi-marker.drop-point>span{width:15px;height:15px;background:#fff;border:3px solid #a5f04b;box-shadow:0 0 0 5px #a5f04b55,0 0 22px #a5f04b}
+.poi-marker.drop-point em{border:1px solid #a5f04b;color:#dfffaa}
+.map-drop-card{display:grid;gap:7px;margin:12px 0;padding:13px;background:linear-gradient(120deg,#263a24,#14251f);border:1px solid #a5f04b66;border-radius:4px}
+.map-drop-card small{color:#c2ed9a;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.map-drop-card strong{font-family:'Barlow Condensed';font-size:21px;color:#fff}
+.map-drop-card button{justify-self:start;padding:6px 8px;background:transparent;border:1px solid #a5f04b66;color:#d4f6b5;font-size:8px;font-weight:900;letter-spacing:1px;cursor:pointer}
