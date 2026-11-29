@@ -45,6 +45,9 @@ export default function ProfileSettingsPage() {
       if (!active) return;
       setUserId(user.id);
       setEmail(user.email || "");
+      const { data: owned } = await supabase.from("user_cosmetics").select("id,name,image_url,type").eq("user_id", user.id).eq("type", "outfit").not("image_url", "is", null).order("added_at", { ascending: false });
+      if (!active) return;
+      setOwnedSkins((owned || []).map((item: any) => ({ id: item.id, name: item.name, image: item.image_url })));
       const { data, error } = await supabase.from("user_profiles").select("*").eq("user_id", user.id).maybeSingle();
       if (!active) return;
       if (data) {
@@ -81,6 +84,9 @@ export default function ProfileSettingsPage() {
       display_name: displayName.trim(),
       bio: bio.trim(),
       avatar_url: avatarUrl || null,
+      profile_theme: profileTheme,
+      banner_style: bannerStyle,
+      showcase_cosmetic_ids: showcaseIds.slice(0, 3),
       is_public: isPublic,
       updated_at: new Date().toISOString()
     }, { onConflict: "user_id" });
