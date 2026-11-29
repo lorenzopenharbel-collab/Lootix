@@ -842,3 +842,17 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .public-badge.unearned{opacity:.48;filter:grayscale(.8)}
 @media(max-width:760px){.public-badges-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.public-badges-grid{gap:.4rem}.public-badge{min-height:88px}.public-badge>span{width:38px;height:38px;font-size:1.2rem}.public-badge small{font-size:.5rem}}
+
+/* Rank-based avatar frames and collectible player titles */
+.player-avatar{position:relative;isolation:isolate;border:3px solid #53657b;box-shadow:0 0 0 5px #53657b22,0 10px 28px #0008}
+.player-avatar img{position:relative;z-index:1}
+.avatar-frame-recruit{border-color:#7c8b9d;box-shadow:0 0 0 5px #7c8b9d25,0 10px 28px #0008}
+.avatar-frame-explorer{border-color:#4dc9ed;box-shadow:0 0 0 5px #4dc9ed35,0 0 24px #4dc9ed55}
+.avatar-frame-hunter{border-color:#e9a84d;box-shadow:0 0 0 5px #e9a84d35,0 0 25px #e9a84d55}
+.avatar-frame-master{border-color:#b49aff;box-shadow:0 0 0 5px #b49aff35,0 0 28px #9b7aff77}
+.avatar-frame-legend{border-color:#ffe078;box-shadow:0 0 0 5px #ffe07840,0 0 32px #ffc83e99}
+.player-title{display:inline-flex;align-items:center;gap:.35rem;margin:.15rem 0 .65rem;padding:.4rem .65rem;border:1px solid #526174;border-radius:6px;background:#172334;color:#c7d3e1;font-size:.58rem;font-weight:900;letter-spacing:.65px}
+.title-explorer{border-color:#4dc9ed88;color:#8ee7ff;background:#102b37}
+.title-hunter{border-color:#e9a84d88;color:#ffd18a;background:#302313}
+.title-master{border-color:#b49aff88;color:#d6c8ff;background:#241d3b}
+.title-legend{border-color:#ffe078aa;color:#ffe99a;background:#332a13;box-shadow:0 0 18px #ffc83e22}
