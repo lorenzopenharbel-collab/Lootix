@@ -1824,3 +1824,45 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .creator-passport-bottom>span{font-size:8px;color:#b8c6d4;font-weight:900;letter-spacing:.8px}
 .creator-passport-bottom button{margin-left:auto;border:1px solid #a5f04b80;background:#a5f04b18;color:#d3ff9c;padding:10px 13px;font-size:8px;font-weight:900;letter-spacing:1px;cursor:pointer}
 @media(max-width:600px){.creator-passport{margin:18px 5% 0;padding:17px}.creator-passport-main{gap:12px}.creator-passport-avatar{width:58px;height:58px;flex-basis:58px}.creator-passport-level{min-width:55px}.creator-passport-level strong{font-size:43px}.creator-passport-bottom{gap:12px}.creator-passport-bottom button{width:100%;margin-left:0}}
+
+
+/* LOOTIX CREATOR SEASONS */
+.creator-seasons-hero{position:relative;overflow:hidden;margin:30px auto 0;max-width:1240px;padding:54px 5%;background:radial-gradient(ellipse at 82% 20%,#315e55 0%,#1a3040 38%,#101927 78%);border:1px solid #a5f04b44}
+.creator-seasons-hero:after{content:"S";position:absolute;right:5%;top:-105px;font-family:'Barlow Condensed';font-size:390px;font-weight:900;color:#ffffff08;pointer-events:none}
+.creator-seasons-kicker{display:inline-block;margin-top:24px;padding:8px 11px;border:1px solid #a5f04b66;color:#c9f59a;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.creator-seasons-hero h1{position:relative;z-index:1;font-family:'Barlow Condensed';font-size:clamp(58px,9vw,104px);line-height:.88;letter-spacing:-2px;margin:24px 0 16px}
+.creator-seasons-hero h1 span,.creator-seasons-rules h2 span,.creator-seasons-leaderboard h2 span,.creator-seasons-archive h2 span,.creator-ranking-season-cta h2 span{color:#a5f04b}
+.creator-seasons-hero>p{position:relative;z-index:1;max-width:580px;color:#b5c2d0;font-size:13px;line-height:1.8}
+.creator-seasons-status{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:550px;margin:27px 0 0;padding:13px 15px;background:#0a121dcc;border-left:3px solid #a5f04b;font-size:9px;font-weight:900;letter-spacing:1.1px}
+.creator-seasons-status span{color:#bce986}.creator-seasons-status b{color:#e7edf4}
+.creator-seasons-dates{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:650px;margin-top:18px}
+.creator-seasons-dates>div{padding:14px;background:#0c1725aa;border:1px solid #ffffff17}
+.creator-seasons-dates small,.creator-seasons-dates strong{display:block}.creator-seasons-dates small{font-size:8px;color:#9aaabd;letter-spacing:1.2px;font-weight:900}.creator-seasons-dates strong{font-size:12px;margin-top:7px}
+.creator-seasons-rules{max-width:1240px;margin:0 auto;padding:54px 5%;display:grid;grid-template-columns:1fr 1.2fr;gap:35px;align-items:center;background:#0c1420;border-bottom:1px solid #ffffff12}
+.creator-seasons-rules h2,.creator-seasons-leaderboard h2,.creator-seasons-archive h2,.creator-ranking-season-cta h2{font-family:'Barlow Condensed';font-size:clamp(36px,5vw,54px);margin:12px 0}
+.creator-seasons-rules p,.creator-seasons-archive>p{max-width:470px;color:#9eacbd;font-size:11px;line-height:1.8}
+.creator-season-score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.creator-season-score>div{padding:19px 12px;background:linear-gradient(145deg,#18283a,#111b29);border:1px solid #ffffff14}
+.creator-season-score b,.creator-season-score span{display:block}.creator-season-score b{font-family:'Barlow Condensed';font-size:37px;color:#a5f04b}.creator-season-score span{font-size:8px;color:#aab8c8;font-weight:900;letter-spacing:.7px}
+.creator-seasons-leaderboard,.creator-seasons-archive{max-width:1240px;margin:0 auto;padding:56px 5%}
+.creator-seasons-leaderboard .creator-ranking-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}
+.creator-seasons-leaderboard .creator-ranking-title h2{margin-bottom:0}
+.creator-seasons-leaderboard .creator-ranking-title>a{font-size:9px;font-weight:900;letter-spacing:1px;color:#a5f04b}
+.creator-season-podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;margin:24px 0}
+.creator-season-podium-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:22px 10px;background:linear-gradient(150deg,#1b2c3c,#101824);border:1px solid #ffffff16;min-width:0}
+.creator-season-podium-card.place-1{border-color:#a5f04b88;min-height:225px}.creator-season-podium-card.place-2,.creator-season-podium-card.place-3{min-height:195px}
+.creator-season-podium-card>span{font-size:25px}.creator-season-avatar{width:58px;height:58px;border-radius:12px;border:1px solid #a5f04b88;background:#253a4a;overflow:hidden;display:grid;place-items:center;font-size:25px}
+.creator-season-avatar img{width:100%;height:100%;object-fit:cover}
+.creator-season-podium-card>b{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.creator-season-podium-card>small{font-size:9px;color:#91a1b4}.creator-season-podium-card>strong{font-family:'Barlow Condensed';font-size:23px;color:#a5f04b}
+.creator-season-table{border:1px solid #ffffff15}
+.creator-season-row{display:grid;grid-template-columns:42px minmax(100px,1fr) minmax(140px,1fr) 90px;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #ffffff12}
+.creator-season-row:last-child{border-bottom:0}.creator-season-row>b{font-family:'Barlow Condensed';font-size:20px;color:#a5f04b}
+.creator-season-row>span{font-size:11px;font-weight:900;min-width:0}.creator-season-row>span small{display:block;color:#8495a9;font-size:9px;font-weight:500;margin-top:4px}
+.creator-season-row>small{font-size:9px;color:#9eacbd}.creator-season-row>strong{text-align:right;font-size:10px;color:#c7f58c}
+.creator-season-empty{padding:45px 20px;text-align:center;background:#111b29;border:1px solid #ffffff15}
+.creator-season-empty>span{font-size:38px}.creator-season-empty h3{font-family:'Barlow Condensed';font-size:28px;margin:15px 0 8px}.creator-season-empty p{max-width:510px;margin:0 auto 18px;color:#9eacbd;font-size:11px;line-height:1.8}.creator-season-empty a{display:inline-block;padding:12px 16px;background:#a5f04b;color:#111a12;font-size:9px;font-weight:900;letter-spacing:1px}
+.creator-seasons-archive{padding-top:10px}.creator-seasons-archive-card{display:flex;align-items:center;gap:15px;padding:18px;background:#111b29;border:1px solid #ffffff17}
+.creator-seasons-archive-card>span{font-size:28px}.creator-seasons-archive-card>div{flex:1}.creator-seasons-archive-card b,.creator-seasons-archive-card small{display:block}.creator-seasons-archive-card b{font-size:10px;letter-spacing:1px}.creator-seasons-archive-card small{font-size:9px;color:#91a1b4;margin-top:5px}.creator-seasons-archive-card>strong{font-size:8px;letter-spacing:1px;color:#a5f04b}
+.creator-ranking-season-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:30px 0;padding:27px;background:linear-gradient(110deg,#172c3a,#111a28);border:1px solid #a5f04b55}
+.creator-ranking-season-cta>div{max-width:620px}.creator-ranking-season-cta h2{font-size:36px}.creator-ranking-season-cta p{font-size:11px;color:#a5b2c1;line-height:1.7;margin:0}.creator-ranking-season-cta>a{flex-shrink:0;padding:13px 16px;background:#a5f04b;color:#111a12;font-size:9px;font-weight:900;letter-spacing:.7px}
+@media(max-width:700px){.creator-seasons-hero{margin:15px 4%;padding:32px 6%}.creator-seasons-hero:after{font-size:220px;top:-45px;right:0}.creator-seasons-dates{gap:6px}.creator-seasons-dates>div{padding:10px 8px}.creator-seasons-dates strong{font-size:10px}.creator-seasons-rules{grid-template-columns:1fr;padding:38px 5%;gap:15px}.creator-season-score{gap:6px}.creator-season-score>div{padding:13px 8px}.creator-season-score b{font-size:30px}.creator-season-score span{font-size:7px}.creator-seasons-leaderboard,.creator-seasons-archive{padding:38px 5%}.creator-season-podium{gap:6px}.creator-season-podium-card{padding:15px 6px}.creator-season-podium-card.place-1{min-height:205px}.creator-season-podium-card.place-2,.creator-season-podium-card.place-3{min-height:180px}.creator-season-row{grid-template-columns:27px minmax(85px,1fr) 76px;gap:8px;padding:12px 9px}.creator-season-row>small{display:none}.creator-season-row>strong{font-size:9px}.creator-ranking-season-cta{display:block;padding:22px}.creator-ranking-season-cta>a{display:inline-block;margin-top:16px}.creator-seasons-leaderboard .creator-ranking-title{align-items:start;flex-direction:column}}
