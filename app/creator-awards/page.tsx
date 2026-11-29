@@ -17,7 +17,7 @@ export default function CreatorAwardsPage(){
    supabase.from("social_posts").select("id,user_id,created_at").like("body",marker+"%").gte("created_at",start).order("created_at",{ascending:false}).limit(5000),
    supabase.from("social_follows").select("following_id,created_at").eq("status","accepted").gte("created_at",start).limit(10000)
   ]);
-  if(!active)return;if(pErr||postError||fErr){setError("Não foi possível calcular as premiações agora.");setLoading(false);return;}
+  if(!active)return;if(pErr||postErr||fErr){setError("Não foi possível calcular as premiações agora.");setLoading(false);return;}
   const rows=(posts||[]) as Post[];const ids=rows.map(p=>p.id);let likes:Like[]=[];
   if(ids.length){const {data,error:likeError}=await supabase.from("social_post_likes").select("post_id,created_at").in("post_id",ids).gte("created_at",start).limit(20000);if(likeError){setError("As curtidas não puderam ser consultadas.");setLoading(false);return;}likes=(data||[]) as Like[];}
   if(!active)return;const owner:Record<string,string>={},combos:Record<string,number>={},hearts:Record<string,number>={},fans:Record<string,number>={};
