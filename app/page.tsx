@@ -19,6 +19,7 @@ const sections = [
   { icon: "🏟️", title: "Eventos", desc: "Acompanhe torneios e organize seu calendário pessoal de eventos.", href: "/eventos", tag: "CALENDÁRIO DA COMUNIDADE" },
   { icon: "🤝", title: "Amigos", desc: "Veja seus amigos, solicitações e quem está online.", href: "/amigos", tag: "LOOTIX FRIENDS" },
   { icon: "💬", title: "Mensagens", desc: "Converse em particular com outros jogadores da comunidade.", href: "/mensagens", tag: "CHAT LOOTIX" },
+  { icon: "🧩", title: "Combo Community", desc: "Descubra, curta, comente e remixe combinações criadas por jogadores.", href: "/combo-community", tag: "COMUNIDADE CRIATIVA" },
   { icon: "🧪", title: "Skin Lab", desc: "Monte combos com skins, picaretas, acessórios, asas-deltas e emotes.", href: "/skin-lab", tag: "LOOTIX CREATIVE LAB" },
   { icon: "🖼️", title: "Vitrines de jogadores", desc: "Exiba seus seis cosméticos favoritos em uma página compartilhável.", href: "/perfil", tag: "LOOTIX SHOWCASE" },
   { icon: "✍️", title: "Creator Hub", desc: "Publique guias, dicas, estratégias e combinações criadas por jogadores.", href: "/creator-hub", tag: "CRIE & COMPARTILHE" },
