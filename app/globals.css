@@ -1643,3 +1643,23 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .landing-list b{color:#d4e9bd}
 @media(max-width:900px){.analytics-grid{grid-template-columns:1fr 1fr}.analytics-chart{grid-column:1/-1}}
 @media(max-width:520px){.match-analytics{padding:14px}.match-analytics-title{align-items:start;flex-direction:column}.analytics-grid{grid-template-columns:1fr}.analytics-chart{grid-column:auto}.analytics-record-grid{gap:9px}}
+
+
+.lootix-player-card{max-width:1200px;margin:2rem auto;padding:clamp(18px,3vw,32px);overflow:hidden;border:1px solid #a5f04b66;border-radius:18px;background:radial-gradient(circle at 90% 10%,#a5f04b22,transparent 30%),linear-gradient(125deg,#172638,#0c1420 68%);box-shadow:0 18px 55px #0005}
+.player-card-topline,.player-card-footer{display:flex;justify-content:space-between;gap:12px;color:#9eacbf;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.player-card-topline span:first-child{color:var(--accent)}
+.player-card-main{display:flex;align-items:center;gap:22px;padding:28px 0 22px}
+.player-card-avatar{width:104px;height:104px;flex:none;overflow:hidden;border:3px solid var(--accent);border-radius:18px;background:#233449;display:grid;place-items:center;font-size:42px}
+.player-card-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.player-card-identity{display:grid;gap:5px;min-width:0}.player-card-identity small,.player-card-level small{color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.5px}
+.player-card-identity h2{font-family:'Barlow Condensed';font-size:clamp(28px,5vw,46px);line-height:1;margin:0;overflow-wrap:anywhere}
+.player-card-identity>span{color:#aab7c8;font-size:12px}.player-card-identity>b{font-size:10px;color:#d9e5f2;margin-top:4px}
+.player-card-level{margin-left:auto;display:grid;text-align:center;gap:3px}.player-card-level strong{font-family:'Barlow Condensed';font-size:56px;line-height:1;color:var(--accent)}.player-card-level span{font-size:10px;color:#aab7c8}
+.player-card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:15px 0;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20}
+.player-card-stats div{display:grid;gap:4px;text-align:center}.player-card-stats b{font-family:'Barlow Condensed';font-size:27px}.player-card-stats span{font-size:9px;color:#9eacbf;font-weight:900;letter-spacing:1px}
+.player-card-footer{padding-top:16px;font-size:8px}.player-card-footer span:first-child{color:var(--accent)}
+.player-card-actions{max-width:1200px;margin:-.8rem auto 2.5rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player-card-actions button{border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#10170c;padding:12px 17px;font-size:10px;font-weight:900;letter-spacing:.7px;cursor:pointer}
+.player-card-actions .player-card-copy{background:transparent;color:var(--text);border-color:#536174}
+.player-card-actions small{color:var(--accent);font-size:11px}
+@media(max-width:650px){.lootix-player-card{margin:1rem 0;padding:17px}.player-card-main{gap:13px;flex-wrap:wrap}.player-card-avatar{width:76px;height:76px;border-radius:14px}.player-card-level{margin-left:auto}.player-card-level strong{font-size:42px}.player-card-footer{font-size:7px;letter-spacing:.5px}.player-card-actions{margin:0 0 2rem}.player-card-actions button{flex:1}}
