@@ -43,7 +43,7 @@ export default function DiscoverPage(){
   const list=profiles.filter(p=>(p.username+" "+p.display_name+" "+(p.bio||"")).toLowerCase().includes(q));
   return list.sort((a,b)=>{
    if(sort==="collectors")return (collectionCounts[b.user_id]||0)-(collectionCounts[a.user_id]||0);
-   if(sort==="newest")return b.username.localeCompare(a.username);
+   if(sort==="newest")return a.username.localeCompare(b.username);
    const score=(id:string)=>follows.filter(f=>f.following_id===id).length*3+(collectionCounts[id]||0);
    return score(b.user_id)-score(a.user_id);
   });
