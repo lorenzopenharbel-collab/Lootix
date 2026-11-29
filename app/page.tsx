@@ -1,0 +1,72 @@
+"use client";
+
+import { useState } from "react";
+
+const sections = [
+  { icon: "🗺️", title: "Mapa", desc: "Explore o mapa, descubra locais e planeje sua próxima partida.", href: "#mapa", tag: "EM BREVE" },
+  { icon: "👕", title: "Skins & cosméticos", desc: "Encontre roupas, emotes, picaretas e acessórios.", href: "#cosmeticos", tag: "CATÁLOGO" },
+  { icon: "🛍️", title: "Loja", desc: "Acompanhe os itens disponíveis e os preços em V-Bucks.", href: "#loja", tag: "DIÁRIO" },
+  { icon: "⚡", title: "Calculadora de XP", desc: "Calcule quanto falta para alcançar seu próximo objetivo.", href: "#xp", tag: "FERRAMENTA" },
+  { icon: "📅", title: "Agenda", desc: "Fique de olho em eventos, atualizações e torneios.", href: "#agenda", tag: "EVENTOS" },
+  { icon: "📰", title: "Notícias", desc: "Novidades, atualizações e informações da comunidade.", href: "#noticias", tag: "NOVIDADES" }
+];
+
+export default function Home() {
+  const [query, setQuery] = useState("");
+  const [level, setLevel] = useState("50");
+  const [target, setTarget] = useState("100");
+  const [xp, setXp] = useState("80000");
+  const filtered = sections.filter((item) => (item.title + " " + item.desc).toLowerCase().includes(query.toLowerCase()));
+  const remaining = Math.max(0, (Number(target) - Number(level)) * 80000 - Number(xp));
+
+  return (
+    <main>
+      <div className="topline"><span>✦ CENTRAL DA COMUNIDADE</span><span>PROJETO INDEPENDENTE • NÃO OFICIAL</span></div>
+      <header className="navbar">
+        <a className="brand" href="#"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a>
+        <nav>
+          <a href="#explorar">Explorar</a><a href="#mapa">Mapa</a><a href="#loja">Loja</a><a href="#xp">Calculadora XP</a>
+        </nav>
+        <a className="nav-cta" href="#explorar">Explorar agora <span>↗</span></a>
+      </header>
+
+      <section className="hero">
+        <div className="hero-grid" />
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="pulse" /> SEU UNIVERSO FORTNITE, EM UM SÓ LUGAR</div>
+          <h1>CAIA NA ILHA.<br /><span>DOMINE O LOOT.</span></h1>
+          <p>Seu ponto de encontro para explorar o mapa, descobrir cosméticos, acompanhar a loja e planejar sua evolução.</p>
+          <div className="hero-actions"><a className="button-primary" href="#explorar">Explorar LOOTIX <span>→</span></a><a className="button-ghost" href="#xp">Calcular meu XP</a></div>
+          <div className="hero-note"><span>✦</span> Feito por fãs, para fãs. Sempre em evolução.</div>
+        </div>
+        <div className="hero-art" aria-label="Arte abstrata temática de jogo">
+          <div className="orb orb-one" /><div className="orb orb-two" /><div className="island"><div className="island-top" /><div className="island-rock" /><div className="island-light" /></div>
+          <div className="float-card card-a"><span>⚡</span><div><b>XP TRACKER</b><small>Seu progresso</small></div></div>
+          <div className="float-card card-b"><span>🎒</span><div><b>LOOT DROP</b><small>Novas descobertas</small></div></div>
+          <div className="hero-stamp">DROP<br /><b>IN</b></div>
+        </div>
+        <div className="hero-bottom"><span>01 / HUB DO JOGADOR</span><span>MAPA • ITENS • XP • NOTÍCIAS</span><span>SCROLL PARA EXPLORAR ↓</span></div>
+      </section>
+
+      <section className="ticker"><div>MAPA INTERATIVO <i>✦</i> COSMÉTICOS <i>✦</i> LOJA <i>✦</i> XP & MISSÕES <i>✦</i> EVENTOS <i>✦</i> NOTÍCIAS <i>✦</i> MAPA INTERATIVO <i>✦</i> COSMÉTICOS <i>✦</i> LOJA <i>✦</i></div></section>
+
+      <section className="content-section" id="explorar">
+        <div className="section-heading"><div><div className="eyebrow">SEU KIT DE SOBREVIVÊNCIA</div><h2>TUDO QUE VOCÊ<br /><span>PRECISA SABER.</span></h2></div><p>Uma central feita para deixar sua experiência mais organizada. Escolha uma área e comece a explorar.</p></div>
+        <div className="search-wrap"><span>⌕</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="O que você está procurando?" aria-label="Buscar ferramentas" /><kbd>BUSCAR</kbd></div>
+        <div className="feature-grid">
+          {filtered.map((item, index) => <a className="feature-card" href={item.href} key={item.title}><div className="feature-top"><span className="feature-icon">{item.icon}</span><span className="feature-tag">{item.tag}</span></div><div><h3>{item.title}</h3><p>{item.desc}</p></div><div className="feature-link">ABRIR ÁREA <span>↗</span></div><div className="card-number">0{index + 1}</div></a>)}
+          {filtered.length === 0 && <p className="empty-state">Nenhuma área encontrada. Tente outra busca.</p>}
+        </div>
+      </section>
+
+      <section className="xp-section" id="xp">
+        <div className="xp-copy"><div className="eyebrow">FERRAMENTA LOOTIX</div><h2>SEU PRÓXIMO<br /><span>NÍVEL COMEÇA AQUI.</span></h2><p>Faça uma estimativa de XP para planejar sua evolução no passe. A ferramenta usa uma estimativa configurável e não consulta sua conta do jogo.</p></div>
+        <div className="xp-calculator"><div className="calc-title"><span>⚡</span><div><b>CALCULADORA DE XP</b><small>SIMULADOR DE PROGRESSO</small></div><span className="calc-live">BETA</span></div><div className="calc-fields"><label>NÍVEL ATUAL<input type="number" min="1" value={level} onChange={e => setLevel(e.target.value)} /></label><label>NÍVEL DESEJADO<input type="number" min="1" value={target} onChange={e => setTarget(e.target.value)} /></label><label className="wide">XP JÁ ACUMULADO NO NÍVEL<input type="number" min="0" value={xp} onChange={e => setXp(e.target.value)} /></label></div><div className="calc-result"><small>XP ESTIMADO RESTANTE</small><strong>{remaining.toLocaleString("pt-BR")}</strong><span>XP para alcançar o nível {target || "—"}</span></div><p className="calc-disclaimer">Estimativa ilustrativa: o XP real necessário pode variar conforme a temporada e as regras do passe.</p></div>
+      </section>
+
+      <section className="coming-section" id="mapa"><div className="coming-icon">🧭</div><div><div className="eyebrow">PRÓXIMA PARADA</div><h2>O MAPA ESTÁ<br /><span>EM CONSTRUÇÃO.</span></h2><p>Estamos preparando as áreas interativas do LOOTIX. O mapa e os dados ao vivo serão conectados nas próximas etapas.</p></div><div className="coming-side"><span>ROADMAP</span><b>01 — ESTRUTURA</b><b>02 — CATÁLOGO & LOJA</b><b>03 — MAPA INTERATIVO</b><b>04 — DADOS AO VIVO</b></div></section>
+
+      <footer><a className="brand" href="#"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><p>Projeto independente de fãs. Não é afiliado, patrocinado ou endossado pela Epic Games.</p><span>© 2026 LOOTIX • FEITO PARA A COMUNIDADE</span></footer>
+    </main>
+  );
+}
