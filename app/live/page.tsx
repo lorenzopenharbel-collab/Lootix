@@ -1,0 +1,38 @@
+"use client";
+
+import {useCallback,useEffect,useMemo,useState} from "react";
+import {supabase} from "@/lib/supabase";
+type NewsItem={title?:string;body?:string;image?:string;tabTitle?:string;date?:string;video?:string};
+type ShopItem={name?:string;images?:{icon?:string;featured?:string};rarity?:{displayValue?:string};type?:{displayValue?:string}};
+type ShopEntry={finalPrice?:number;regularPrice?:number;bundle?:{name?:string;image?:string};items?:ShopItem[]};
+type Feed={id:string;user_id:string;body:string;created_at:string};
+type Person={user_id:string;username:string;display_name:string;avatar_url:string|null};
+const COMBO="〔LOOTIX COMBO〕",EVENT="〔LOOTIX EVENT ENTRY〕";
+function newsRows(data:any):NewsItem[]{const br=data?.br||data?.en||data;const rows=[...(Array.isArray(br?.motd?.news)?br.motd.news:[]),...(Array.isArray(br?.homepage)?br.homepage:[]),...(Array.isArray(br?.emergency)?br.emergency:[])];return rows.slice(0,8);}
+function shopRows(data:any):ShopEntry[]{if(Array.isArray(data?.entries))return data.entries;if(data&&typeof data==="object")return Object.values(data).flatMap((x:any)=>Array.isArray(x?.entries)?x.entries:[]);return[];}
+function postTitle(body:string){try{const raw=body.startsWith(COMBO)?body.slice(COMBO.length).trim():body.startsWith(EVENT)?body.slice(EVENT.length).trim():"";const p=JSON.parse(raw);return p.name||p.title||"Nova criação da comunidade";}catch{return"Nova atividade da comunidade";}}
+export default function LootixLivePage(){
+ const [news,setNews]=useState<NewsItem[]>([]);const [shop,setShop]=useState<ShopEntry[]>([]);const [feed,setFeed]=useState<Feed[]>([]);const [people,setPeople]=useState<Record<string,Person>>({});const [updated,setUpdated]=useState("");const [loading,setLoading]=useState(true);const [errors,setErrors]=useState<string[]>([]);const [tick,setTick]=useState(0);
+ const refresh=useCallback(async()=>{const issues:string[]=[];const [n,s]=await Promise.all([fetch("/api/news",{cache:"no-store"}).then(async r=>{if(!r.ok)throw new Error("notícias");return r.json();}).catch(()=>{issues.push("Notícias");return null;}),fetch("/api/shop",{cache:"no-store"}).then(async r=>{if(!r.ok)throw new Error("loja");return r.json();}).catch(()=>{issues.push("Loja");return null;})]);setNews(n?newsRows(n.data):[]);setShop(s?shopRows(s.data).slice(0,12):[]);const {data,error}=await supabase.from("social_posts").select("id,user_id,body,created_at").or("body.like."+COMBO+"%,body.like."+EVENT+"%").order("created_at",{ascending:false}).limit(12);if(error)issues.push("Comunidade");else{const rows=(data||[]) as Feed[];setFeed(rows);const ids=[...new Set(rows.map(x=>x.user_id))];if(ids.length){const {data:profiles}=await supabase.from("user_profiles").select("user_id,username,display_name,avatar_url").in("user_id",ids);const map:Record<string,Person>={};((profiles||[]) as Person[]).forEach(p=>map[p.user_id]=p);setPeople(map);}}setErrors(issues);setUpdated(new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}));setLoading(false);},[]);
+ useEffect(()=>{refresh();const id=window.setInterval(()=>{setTick(v=>v+1);refresh();},120000);return()=>window.clearInterval(id);},[refresh]);
+ const featuredShop=useMemo(()=>shop.slice(0,6),[shop]);
+ return <main className="catalog-page lootix-live-page">
+  <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/loja">LOJA</a><a href="/noticias">NOTÍCIAS</a><a href="/eventos">EVENTOS</a><a href="/social">COMUNIDADE</a></div></header>
+  <section className="lootix-live-hero"><div className="eyebrow"><span className="lootix-live-pulse"/> LOOTIX NETWORK / CENTRAL DE ACONTECIMENTOS</div><div className="lootix-live-brand">LOOTIX <span>LIVE.</span></div><p>O que está acontecendo no Fortnite e na comunidade LOOTIX, reunido em um só lugar.</p><div className="lootix-live-status"><span>● ATUALIZAÇÃO AUTOMÁTICA A CADA 2 MINUTOS</span><span>ÚLTIMA CONSULTA: {updated||"—"}</span><button onClick={()=>{setLoading(true);refresh();}}>↻ ATUALIZAR AGORA</button></div></section>
+  {errors.length>0&&<div className="lootix-live-warning">Algumas fontes estão indisponíveis no momento: {errors.join(", ")}. As demais áreas continuam funcionando.</div>}
+  <section className="lootix-live-grid">
+   <div className="lootix-live-main">
+    <section className="lootix-live-section"><div className="lootix-live-section-head"><div><div className="eyebrow">FORTNITE / COMUNICADOS</div><h2>ÚLTIMAS <span>NOTÍCIAS.</span></h2></div><a href="/noticias">VER TODAS ↗</a></div>
+     {loading?<div className="catalog-state">CONSULTANDO AS FONTES...</div>:news.length===0?<div className="lootix-live-empty">Não há notícias disponíveis nesta consulta.</div>:<div className="lootix-live-news">{news.map((n,i)=><article key={i} className="lootix-live-news-card">{n.image&&<img src={n.image} alt="" loading="lazy"/>}<div><small>FORTNITE • {n.date?new Date(n.date).toLocaleDateString("pt-BR"):"COMUNICADO"}</small><h3>{n.title||n.tabTitle||"Atualização Fortnite"}</h3><p>{n.body||"Confira o comunicado completo na central de notícias."}</p></div></article>)}</div>}
+    </section>
+    <section className="lootix-live-section"><div className="lootix-live-section-head"><div><div className="eyebrow">LOOTIX / ATIVIDADE DOS JOGADORES</div><h2>ACONTECE NA <span>COMUNIDADE.</span></h2></div><a href="/social">ABRIR SOCIAL ↗</a></div>
+     {loading?<div className="catalog-state">CARREGANDO ATIVIDADES...</div>:feed.length===0?<div className="lootix-live-empty">As próximas criações e eventos da comunidade aparecerão aqui.</div>:<div className="lootix-live-feed">{feed.map(post=>{const p=people[post.user_id];const isEvent=post.body.startsWith(EVENT);return <article key={post.id}><span className="lootix-live-feed-icon">{isEvent?"🎨":"🧩"}</span><div><small>{isEvent?"CREATOR EVENT":"COMBO COMMUNITY"} • {new Date(post.created_at).toLocaleString("pt-BR")}</small><b>{postTitle(post.body)}</b><span>por {p?.display_name||p?.username||"Jogador LOOTIX"}</span></div><a href={isEvent?"/creator-events":"/combo-community"}>ABRIR ↗</a></article>})}</div>}
+    </section>
+   </div>
+   <aside className="lootix-live-aside"><section className="lootix-live-section"><div className="eyebrow">FORTNITE / LOJA</div><h2>DESTAQUES DA <span>LOJA.</span></h2><a className="lootix-live-all" href="/loja">ABRIR LOJA COMPLETA ↗</a>
+    {loading?<div className="catalog-state">CARREGANDO...</div>:featuredShop.length===0?<div className="lootix-live-empty">A loja não está disponível nesta consulta.</div>:<div className="lootix-live-shop">{featuredShop.map((entry,i)=>{const item=entry.items?.[0];const image=entry.bundle?.image||item?.images?.featured||item?.images?.icon;return <article key={i}>{image&&<img src={image} alt={entry.bundle?.name||item?.name||"Cosmético"}/>}<div><b>{entry.bundle?.name||item?.name||"Oferta Fortnite"}</b><small>{entry.items?.length||1} cosmético(s)</small></div><strong>{typeof entry.finalPrice==="number"?entry.finalPrice.toLocaleString("pt-BR")+" V-Bucks":"Ver loja"}</strong></article>})}</div>}
+   </section><section className="lootix-live-note"><span>ⓘ</span><div><b>TRANSPARÊNCIA DAS FONTES</b><p>As notícias e ofertas vêm das APIs consultadas pela LOOTIX. A comunidade é alimentada por publicações dos jogadores. A atualização automática não garante dados instantâneos nem substitui os canais oficiais.</p></div></section></aside>
+  </section>
+  <footer className="catalog-footer">LOOTIX LIVE • Central comunitária independente. Fortnite é uma marca da Epic Games; LOOTIX não é afiliada nem endossada pela Epic Games.</footer>
+ </main>;
+}
