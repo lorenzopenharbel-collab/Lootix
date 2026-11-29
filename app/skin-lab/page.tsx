@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase";
 
 type Cosmetic={id:string;name:string;type?:{value?:string;displayValue?:string};rarity?:{value?:string;displayValue?:string};images?:{icon?:string;smallIcon?:string;featured?:string};set?:{name?:string;partOf?:string}};
 type Slot={id:string;label:string;type:string;icon:string};
@@ -18,6 +20,8 @@ const emptyItems=()=>Object.fromEntries(slots.map(slot=>[slot.id,null])) as Reco
 const rarityLabel=(item:Cosmetic)=>item.rarity?.displayValue||item.rarity?.value||"COSMÉTICO";
 
 export default function SkinLabPage(){
+ const router=useRouter();
+ const [userId,setUserId]=useState("");
  const [catalog,setCatalog]=useState<Cosmetic[]>([]);
  const [selected,setSelected]=useState<Record<string,Cosmetic|null>>(emptyItems);
  const [activeSlot,setActiveSlot]=useState("outfit");
@@ -32,6 +36,7 @@ export default function SkinLabPage(){
 
  useEffect(()=>{
   let active=true;
+  supabase.auth.getUser().then(({data})=>{if(active&&data.user)setUserId(data.user.id);});
   fetch("/api/cosmetics").then(async response=>{if(!response.ok)throw new Error("Catálogo temporariamente indisponível.");return response.json();}).then(payload=>{
    if(!active)return;
    setCatalog(Array.isArray(payload?.data)?payload.data:[]);
@@ -55,6 +60,15 @@ export default function SkinLabPage(){
   const build:Build={id:Date.now().toString(36),name:buildName.trim()||"Meu combo LOOTIX",createdAt:new Date().toISOString(),items:selected};
   const next=[build,...savedBuilds].slice(0,30);setSavedBuilds(next);localStorage.setItem("lootix-skin-lab-builds",JSON.stringify(next));setNotice("COMBO SALVO NESTE DISPOSITIVO!");setShowSaved(true);
  };
+ const publishCombo=async()=>{
+  if(!selectedCount){setNotice("Escolha pelo menos um cosmético antes de publicar.");return;}
+  if(!userId){router.push("/conta");return;}
+  const combo={name:buildName.trim()||"Combo LOOTIX",items:Object.fromEntries(slots.filter(slot=>selected[slot.id]).map(slot=>[slot.id,selected[slot.id]!.id]))};
+  setNotice("PUBLICANDO NA COMUNIDADE...");
+  const {error:e}=await supabase.from("social_posts").insert({user_id:userId,body:"〔LOOTIX COMBO〕 "+JSON.stringify(combo)});
+  if(e){setNotice("Não foi possível publicar. Tente novamente.");return;}
+  setNotice("COMBO PUBLICADO! ELE JÁ ESTÁ NA COMBO COMMUNITY.");
+ };
  const shareBuild=async()=>{
   if(!selectedCount){setNotice("Monte um combo antes de compartilhar.");return;}
   const payload={name:buildName.trim()||"Combo LOOTIX",...selected};
@@ -74,7 +88,7 @@ export default function SkinLabPage(){
    <section className="skin-lab-builder">
     <div className="skin-lab-section-head"><div><div className="eyebrow">SUA BANCADA</div><h2>MONTE SEU <span>COMBO.</span></h2></div><span className="skin-lab-counter">{selectedCount}/6</span></div>
     <div className="skin-lab-preview-grid">{slots.map(slot=>{const item=selected[slot.id];return <div key={slot.id} className={"skin-lab-slot-wrap "+(activeSlot===slot.id?"active ":"")+(item?"filled":"")}><button type="button" className="skin-lab-slot" onClick={()=>{setActiveSlot(slot.id);setQuery("");}}><span className="skin-lab-slot-label">{slot.icon} {slot.label}</span><div className="skin-lab-slot-art">{item&&imageOf(item)?<img src={imageOf(item)} alt={item.name}/>:<b>{item?"✦":"+"}</b>}</div><strong>{item?.name||"ESCOLHER ITEM"}</strong>{item&&<small>{rarityLabel(item)}</small>}</button>{item&&<button type="button" className="skin-lab-remove-slot" onClick={()=>remove(slot.id)}>REMOVER ×</button>}</div>})}</div>
-    <div className="skin-lab-build-controls"><label>NOME DA COMBINAÇÃO<input value={buildName} onChange={e=>setBuildName(e.target.value.slice(0,45))} maxLength={45} placeholder="Ex.: Guerreiro da Tempestade"/></label><div className="skin-lab-action-row"><button type="button" onClick={saveBuild}>SALVAR COMBO</button><button type="button" onClick={shareBuild}>COMPARTILHAR ↗</button><button type="button" className="skin-lab-clear" onClick={clearBuild}>LIMPAR</button></div>{notice&&<p className="skin-lab-notice" role="status">{notice}</p>}</div>
+    <div className="skin-lab-build-controls"><label>NOME DA COMBINAÇÃO<input value={buildName} onChange={e=>setBuildName(e.target.value.slice(0,45))} maxLength={45} placeholder="Ex.: Guerreiro da Tempestade"/></label><div className="skin-lab-action-row"><button type="button" onClick={saveBuild}>SALVAR COMBO</button><button type="button" onClick={shareBuild}>COMPARTILHAR ↗</button><button type="button" onClick={publishCombo}>PUBLICAR NA COMUNIDADE ✦</button><button type="button" className="skin-lab-clear" onClick={clearBuild}>LIMPAR</button></div>{notice&&<p className="skin-lab-notice" role="status">{notice}</p>}</div>
    </section>
    <section className="skin-lab-catalog"><div className="eyebrow">SELECIONE SEUS ITENS</div><h2>CATÁLOGO <span>DE COMBOS.</span></h2><div className="skin-lab-slot-tabs">{slots.map(slot=><button type="button" key={slot.id} className={activeSlot===slot.id?"active":""} onClick={()=>{setActiveSlot(slot.id);setQuery("");}}>{slot.icon} {slot.label}</button>)}</div><input className="skin-lab-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={"Buscar "+slots.find(slot=>slot.id===activeSlot)?.label.toLowerCase()+"..."}/>
     {loading&&<div className="catalog-state">CARREGANDO CATÁLOGO...</div>}{error&&<div className="catalog-state">{error}</div>}{!loading&&!error&&available.length===0&&<div className="catalog-state">NENHUM ITEM ENCONTRADO NESTA CATEGORIA.</div>}
