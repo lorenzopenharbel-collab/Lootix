@@ -555,3 +555,39 @@
 .team-chat-composer button { padding: .8rem 1.1rem; border: 1px solid #a7f432; border-radius: 6px; background: #a7f432; color: #10170c; font-size: .68rem; font-weight: 950; cursor: pointer; }
 .team-chat-composer button:disabled { opacity: .55; cursor: not-allowed; }
 @media (max-width: 620px) { .team-chat-heading { align-items: flex-start; flex-direction: column; } .team-chat-messages { min-height: 330px; padding: .8rem; } .team-chat-message { width: 94%; } .team-chat-composer > div { align-items: flex-start; flex-direction: column; } .team-chat-composer button { width: 100%; } }
+
+
+/* LOOTIX player progression and healthy engagement */
+.progress-hero,.progress-missions,.progress-next,.progress-links { width:calc(100% - 2rem);max-width:1200px;margin:3rem auto; }
+.progress-hero { padding:clamp(1.5rem,5vw,3.5rem);border:1px solid #3a512e;border-radius:18px;background:radial-gradient(circle at 85% 12%,#2b4327,#101a2a 60%); }
+.progress-hero h1 { margin:.8rem 0;font-size:clamp(3rem,9vw,6.5rem);line-height:.92;letter-spacing:-.065em; }
+.progress-hero h1 span,.progress-missions h2 span { color:#a7f432; }
+.progress-hero>p,.progress-subtitle { max-width:680px;color:#aebbd0;font-size:.86rem;line-height:1.65; }
+.progress-level-card { display:flex;align-items:center;gap:1rem;max-width:760px;margin:2rem 0 1rem;padding:1.2rem;border:1px solid #435b35;border-radius:13px;background:#111f1b; }
+.progress-level-icon { display:grid;place-items:center;width:64px;height:64px;flex-shrink:0;border-radius:12px;background:#293f24;font-size:2rem; }
+.progress-level-info { flex:1;min-width:0; }
+.progress-level-top { display:flex;justify-content:space-between;gap:.7rem;margin-bottom:.7rem;color:#eaf3e4;font-size:.72rem;font-weight:950; }
+.progress-level-top b { color:#a7f432;white-space:nowrap; }
+.progress-xp-track { height:12px;overflow:hidden;border-radius:20px;background:#29384a; }
+.progress-xp-track i { display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#78b92d,#c2ff5a);transition:width .35s ease; }
+.progress-level-info small { display:block;margin-top:.5rem;color:#9eacbf;font-size:.68rem; }
+.progress-stats { display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:1.7rem; }
+.progress-stats>div { display:grid;gap:.2rem; }
+.progress-stats b { color:#a7f432;font-size:1.8rem; }
+.progress-stats span { color:#9eacbf;font-size:.62rem;font-weight:900; }
+.progress-missions h2 { margin:.5rem 0;font-size:clamp(1.8rem,4vw,3rem); }
+.progress-mission-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem; }
+.progress-mission { padding:1.2rem;border:1px solid #2c3b50;border-radius:13px;background:#101a2a; }
+.progress-mission.completed { border-color:#58753a;background:linear-gradient(145deg,#1b2b20,#101a2a); }
+.progress-mission-icon { font-size:1.8rem; }
+.progress-mission-state { margin:.6rem 0;color:#a7f432;font-size:.6rem;font-weight:950; }
+.progress-mission h3 { margin:.4rem 0;font-size:1.05rem; }
+.progress-mission p { min-height:2.5rem;color:#9eacbf;font-size:.76rem;line-height:1.5; }
+.progress-mission>a { display:inline-block;margin-top:.9rem;color:#a7f432;font-size:.66rem;font-weight:950; }
+.progress-next { display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem;border:1px solid #34465b;border-radius:13px;background:#101a2a; }
+.progress-next h2 { margin:.4rem 0;font-size:1.4rem; }
+.progress-next p { margin:0;color:#9eacbf;font-size:.78rem; }
+.progress-next>a,.progress-links>a { color:#a7f432;font-size:.68rem;font-weight:950; }
+.progress-links { display:flex;flex-wrap:wrap;gap:.8rem; }
+.progress-links>a { padding:.9rem 1rem;border:1px solid #34465b;border-radius:8px;background:#101a2a; }
+@media(max-width:760px) { .progress-mission-grid { grid-template-columns:1fr; } .progress-next { align-items:flex-start;flex-direction:column; } }
