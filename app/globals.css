@@ -1541,3 +1541,17 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .map-zoom-controls span{min-width:48px;text-align:center;color:#b9c7d5;font-size:9px;font-weight:900}
 .poi-filter-note{margin:10px 0;color:#8293a8;font-size:9px;letter-spacing:.3px}
 @media(max-width:700px){.map-toolbar{align-items:stretch}.map-toolbar .catalog-search,.map-category-select,.map-toggle{width:100%;min-width:0}.map-zoom-controls{top:7px;right:7px}.map-zoom-controls button{width:29px;height:29px}.poi-marker em{font-size:7px}}
+
+
+/* LOOTIX MAP INTELLIGENCE */
+.map-route-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 4px #39d5e8aa)}
+.poi-marker.route-stop>span{background:#39d5e8;border-color:#07131b;box-shadow:0 0 0 4px #39d5e855,0 0 18px #39d5e8}
+.poi-marker.favorite>span{background:#ffd45b;box-shadow:0 0 0 3px #ffd45b55,0 0 15px #ffd45b}
+.poi-marker.route-stop.favorite>span{background:#fff;border-color:#39d5e8}
+.poi-action-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.poi-action-row button{flex:1;min-width:110px;border-color:#a5f04b66;color:var(--accent)}
+.map-planner,.map-favorites{margin-top:20px;padding-top:15px;border-top:1px solid #ffffff18}
+.map-route-stop{display:flex;justify-content:space-between;align-items:center;padding:9px 4px;border-bottom:1px solid #ffffff12;color:#d8e4ef;font-size:10px}
+.map-route-stop button{width:25px;height:25px;background:#182638;border:1px solid #ffffff20;color:#ff9b9b;font-size:17px;cursor:pointer}
+.map-clear-route{margin-top:10px;width:100%;padding:10px;background:#142534;border:1px solid #39d5e866;color:#39d5e8;font-size:9px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.map-clear-route:hover{background:#1c3948}
