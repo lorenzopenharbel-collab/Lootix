@@ -113,7 +113,7 @@ export default function CosmeticsPage() {
       const image = item.images?.featured || item.images?.icon || item.images?.smallIcon;
       const isOwned = owned.has(item.id);
       const rarityLabel = rarityNames[item.rarity?.value || ""] || item.rarity?.displayValue || "Cosmético";
-      return <article className="cosmetic-card" key={item.id}>
+      return <article className={"cosmetic-card rarity-card rarity-" + (item.rarity?.value || "default")} key={item.id}>
         <div className="cosmetic-art">{image ? <img src={image} alt={item.name} loading="lazy"/> : <span>🎮</span>}</div>
         <div className="cosmetic-info"><span className="rarity-label">{rarityLabel}</span><h3 title={item.name}>{item.name}</h3><p>{item.type?.displayValue || item.type?.value || "Cosmético"}</p><button className={"favorite-button " + (favorites.has(item.id) ? "is-favorite" : "")} disabled={busyFavorite === item.id} onClick={() => toggleFavorite(item)} aria-label={favorites.has(item.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}>{busyFavorite === item.id ? "..." : favorites.has(item.id) ? "★ FAVORITO" : "☆ FAVORITAR"}</button><button className={"owned-button " + (isOwned ? "is-owned" : "")} disabled={busyId === item.id} onClick={() => toggleOwned(item)}>{busyId === item.id ? "SALVANDO..." : isOwned ? "✓ TENHO ESTE ITEM" : "＋ TENHO ESTE ITEM"}</button></div>
       </article>;
