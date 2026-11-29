@@ -11,6 +11,9 @@ type Activity = { id: string; team_id: string; actor_id: string | null; activity
 
 const regionOptions = ["BR", "NAE", "NAW", "EU", "ASIA", "OCE", "ME", "GLOBAL"];
 
+const getClanLevel = (xp: number) => Math.floor(Math.max(0, xp) / 500) + 1;
+const getClanTitle = (level: number) => level >= 20 ? "ETERNO" : level >= 15 ? "IMORTAL" : level >= 10 ? "MÍTICO" : level >= 7 ? "LENDA" : level >= 5 ? "ELITE" : level >= 3 ? "VETERANO" : level >= 2 ? "COMBATENTE" : "RECRUTA";
+
 export default function ClansPage() {
   const router = useRouter();
   const [teams, setTeams] = useState<Team[]>([]);
@@ -203,7 +206,7 @@ export default function ClansPage() {
       <div className="eyebrow">DISPUTA DA COMUNIDADE</div>
       <h2>RANKING DE <span>CLÃS.</span></h2>
       <p>Classificação por XP conquistado pelos integrantes. Cada novo membro soma 75 XP; fundar um clã concede 100 XP.</p>
-      <div className="clans-ranking-list">{[...teams].sort((a,b) => (b.xp || 0)-(a.xp || 0) || a.name.localeCompare(b.name)).slice(0,5).map((team,index) => <div className="clans-ranking-row" key={team.id}><b className="clans-rank-number">{String(index+1).padStart(2,"0")}</b><span className="clans-rank-tag">{team.tag}</span><strong>{team.name}</strong><small>NÍVEL {Math.floor((team.xp || 0)/500)+1} • {team.xp || 0} XP</small></div>)}</div>
+      <div className="clans-ranking-list">{[...teams].sort((a,b) => (b.xp || 0)-(a.xp || 0) || a.name.localeCompare(b.name)).slice(0,5).map((team,index) => <div className="clans-ranking-row" key={team.id}><b className="clans-rank-number">{String(index+1).padStart(2,"0")}</b><span className="clans-rank-tag">{team.tag}</span><strong>{team.name}</strong><small>NÍVEL {getClanLevel(team.xp || 0)} • {getClanTitle(getClanLevel(team.xp || 0))} • {team.xp || 0} XP</small></div>)}</div>
     </section>
 
     <section className="clans-activity">
@@ -222,7 +225,7 @@ export default function ClansPage() {
           <div className="team-card-top"><div className="team-emblem">{team.tag.slice(0,3)}</div><div className="team-card-meta"><span>{team.region} • {roster.length} INTEGRANTE{roster.length === 1 ? "" : "S"}</span><b className={team.is_recruiting ? "recruiting" : "closed"}>{team.is_recruiting ? "● RECRUTANDO" : "● FECHADA"}</b></div></div>
           <h3><a href={"/clans/" + team.id}>{team.name} ↗</a></h3><p className="team-card-description">{team.description || "Clã da comunidade LOOTIX."}</p>
           <div className="team-leader">LÍDER <b>{leader ? profileName(leader.user_id) : "Jogador LOOTIX"}</b></div>
-          <div className="clan-xp-panel"><div><b>NÍVEL {Math.floor((team.xp || 0)/500)+1}</b><span>{team.xp || 0} / {(Math.floor((team.xp || 0)/500)+1)*500} XP</span></div><div className="clan-xp-track"><i style={{width: (((team.xp || 0)%500)/500*100) + "%"}}/></div></div>
+          <div className="clan-xp-panel"><div><b>NÍVEL {getClanLevel(team.xp || 0)} • {getClanTitle(getClanLevel(team.xp || 0))}</b><span>{Math.max(0,team.xp || 0)} / {getClanLevel(team.xp || 0)*500} XP</span></div><div className="clan-xp-track"><i style={{width: ((Math.max(0,team.xp || 0)%500)/500*100) + "%"}}/></div></div>
           <div className="team-roster">{roster.slice(0,5).map(member => <span title={profileName(member.user_id)} key={member.id}>{profileName(member.user_id).slice(0,1).toUpperCase()}</span>)}{roster.length > 5 && <small>+{roster.length - 5}</small>}</div>
           {isLeader && <><div className="team-manage-list">{roster.filter(member => member.role !== "owner").map(member => <div key={member.id}><span>{profileName(member.user_id)}</span><select aria-label={"Cargo de " + profileName(member.user_id)} value={member.role} onChange={event => void updateMemberRole(member, event.target.value as "member" | "officer" | "captain")}><option value="member">MEMBRO</option><option value="officer">OFICIAL</option><option value="captain">CAPITÃO</option></select><button onClick={() => removeMember(member)} aria-label={"Remover " + profileName(member.user_id)}>REMOVER</button></div>)}</div><form className="team-invite-form" onSubmit={event => { event.preventDefault(); void invitePlayer(team); }}><label>CONVIDAR JOGADOR PELO @USUÁRIO<input value={inviteUsername} onChange={event => setInviteUsername(event.target.value)} placeholder="@nome_do_jogador" maxLength={20}/></label><button type="submit" disabled={inviting || !inviteUsername.trim()}>{inviting ? "ENVIANDO..." : "ENVIAR CONVITE →"}</button>{inviteFeedback && <small role="status">{inviteFeedback}</small>}</form></>}
           <div className="team-card-actions">{isMine ? <div className="team-member-actions"><a href={"/equipes/" + team.id + "/chat"}>💬 ABRIR CHAT</a>{!isLeader && <button className="team-leave-button" onClick={() => leaveTeam(team.id)}>SAIR DO CLÃ</button>}{isLeader && <button className="team-delete-button" onClick={() => deleteTeam(team.id)}>EXCLUIR CLÃ</button>}</div> : <button onClick={() => joinTeam(team)} disabled={!team.is_recruiting || Boolean(myMembership)}>{!team.is_recruiting ? "RECRUTAMENTO FECHADO" : myMembership ? "VOCÊ JÁ TEM CLÃ" : "ENTRAR NO CLÃ →"}</button>}</div>
