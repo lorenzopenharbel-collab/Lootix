@@ -8,7 +8,7 @@ const sections = [
   { icon: "🛍️", title: "Loja", desc: "Acompanhe os itens disponíveis e os preços em V-Bucks.", href: "/loja", tag: "ATUALIZADA AO VIVO" },
   { icon: "⚡", title: "Calculadora de XP", desc: "Calcule quanto falta para alcançar seu próximo objetivo.", href: "#xp", tag: "FERRAMENTA" },
   { icon: "📅", title: "Agenda", desc: "Fique de olho em eventos, atualizações e torneios.", href: "#agenda", tag: "EVENTOS" },
-  { icon: "📰", title: "Notícias", desc: "Novidades, atualizações e informações da comunidade.", href: "#noticias", tag: "NOVIDADES" }
+  { icon: "📰", title: "Notícias", desc: "Novidades, atualizações e informações da comunidade.", href: "/noticias", tag: "DADOS AO VIVO" }
 ];
 
 export default function Home() {
@@ -25,7 +25,7 @@ export default function Home() {
       <header className="navbar">
         <a className="brand" href="#"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a>
         <nav>
-          <a href="#explorar">Explorar</a><a href="/skins">Skins</a><a href="#mapa">Mapa</a><a href="/loja">Loja</a><a href="#xp">Calculadora XP</a>
+          <a href="#explorar">Explorar</a><a href="/skins">Skins</a><a href="#mapa">Mapa</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="#xp">Calculadora XP</a>
         </nav>
         <a className="nav-cta" href="#explorar">Explorar agora <span>↗</span></a>
       </header>
