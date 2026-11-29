@@ -61,6 +61,15 @@ export default function Home() {
 
       <section className="ticker"><div>MAPA INTERATIVO <i>✦</i> COSMÉTICOS <i>✦</i> LOJA <i>✦</i> XP & MISSÕES <i>✦</i> EVENTOS <i>✦</i> NOTÍCIAS <i>✦</i> MAPA INTERATIVO <i>✦</i> COSMÉTICOS <i>✦</i> LOJA <i>✦</i></div></section>
 
+      <section className="visual-showcase">
+        <div className="visual-heading"><div><div className="eyebrow">EXPLORE A ILHA</div><h2>SEU UNIVERSO.<br /><span>EM ALTA DEFINIÇÃO.</span></h2></div><p>Da coleção ao campo de batalha: cada descoberta merece destaque.</p></div>
+        <div className="visual-grid">
+          <a className="visual-tile visual-map" href="/mapa"><div className="visual-art map-art"><div className="map-ring ring-one"/><div className="map-ring ring-two"/><div className="map-land land-one"/><div className="map-land land-two"/><span className="map-pin pin-one">✦</span><span className="map-pin pin-two">⌖</span><span className="map-pin pin-three">◆</span></div><div className="visual-tile-copy"><small>01 / EXPLORAÇÃO</small><b>MAPA DA ILHA</b><span>Descubra cada ponto de interesse ↗</span></div></a>
+          <a className="visual-tile visual-skins" href="/cosmeticos"><div className="visual-art skin-art"><div className="skin-halo"/><div className="skin-diamond">✦</div><div className="skin-orbit orbit-a"/><div className="skin-orbit orbit-b"/><span className="skin-chip chip-a">RARO</span><span className="skin-chip chip-b">LENDÁRIO</span></div><div className="visual-tile-copy"><small>02 / PERSONALIZAÇÃO</small><b>SKINS & COSMÉTICOS</b><span>Monte uma coleção lendária ↗</span></div></a>
+          <a className="visual-tile visual-arena" href="/confrontos"><div className="visual-art arena-art"><div className="arena-grid-lines"/><div className="arena-vs"><b>LOOT</b><span>VS</span><b>IX</b></div><div className="arena-light light-a"/><div className="arena-light light-b"/></div><div className="visual-tile-copy"><small>03 / COMPETIÇÃO</small><b>ARENA LOOTIX</b><span>Desafie equipes e marque pontos ↗</span></div></a>
+        </div>
+      </section>
+
       <section className="content-section" id="explorar">
         <div className="section-heading"><div><div className="eyebrow">SEU KIT DE SOBREVIVÊNCIA</div><h2>TUDO QUE VOCÊ<br /><span>PRECISA SABER.</span></h2></div><p>Uma central feita para deixar sua experiência mais organizada. Escolha uma área e comece a explorar.</p></div>
         <div className="search-wrap"><span>⌕</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="O que você está procurando?" aria-label="Buscar ferramentas" /><kbd>BUSCAR</kbd></div>
