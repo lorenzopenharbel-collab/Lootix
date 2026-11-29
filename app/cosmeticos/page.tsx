@@ -24,7 +24,8 @@ export default function CosmeticsPage() {
   const [visible,setVisible] = useState(60);
   const [loading,setLoading] = useState(true);
   const [busyId,setBusyId] = useState("");
-  const [error,setError] = useState("");\n  const [selectedItem,setSelectedItem] = useState<Cosmetic | null>(null);
+  const [error,setError] = useState("");
+  const [selectedItem,setSelectedItem] = useState<Cosmetic | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -141,6 +142,7 @@ export default function CosmeticsPage() {
         </div>
       </section>
     </div>}
-\n    <footer className="catalog-footer">Os itens são marcados manualmente. A LOOTIX não consulta nem altera seu inventário da Epic Games.</footer>
+
+    <footer className="catalog-footer">Os itens são marcados manualmente. A LOOTIX não consulta nem altera seu inventário da Epic Games.</footer>
   </main>;
 }
