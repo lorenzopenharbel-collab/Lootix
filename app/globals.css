@@ -530,3 +530,28 @@
 .team-invite-actions { display: flex; gap: .5rem; flex-shrink: 0; }
 .team-invite-actions button:last-child { border-color: #586b5b; background: transparent; color: #d5e0d5; }
 @media (max-width: 600px) { .team-invite-card { align-items: flex-start; flex-direction: column; } .team-invite-actions { width: 100%; } .team-invite-actions button { flex: 1; } }
+
+
+/* LOOTIX private team chat */
+.team-member-actions { display: grid; gap: .55rem; margin-top: .5rem; }
+.team-member-actions > a { display: block; padding: .85rem 1rem; border: 1px solid #a7f432; border-radius: 6px; background: #a7f432; color: #10170c; text-align: center; text-decoration: none; font-size: .68rem; font-weight: 950; }
+.team-member-actions > button { width: 100%; padding: .75rem; border-radius: 6px; font-size: .62rem; font-weight: 900; cursor: pointer; }
+.team-chat-shell { width: calc(100% - 2rem); max-width: 1100px; margin: 3.5rem auto; }
+.team-chat-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.3rem; }
+.team-chat-heading h1 { margin: .6rem 0; font-size: clamp(1.7rem, 5vw, 3.2rem); overflow-wrap: anywhere; }
+.team-chat-heading h1 { color: #a7f432; }
+.team-chat-heading p { color: #9eacbf; font-size: .82rem; }
+.team-chat-heading > a { color: #a7f432; font-size: .65rem; font-weight: 900; white-space: nowrap; }
+.team-chat-messages { display: flex; flex-direction: column; gap: .8rem; min-height: 380px; max-height: 62vh; overflow-y: auto; padding: 1.2rem; border: 1px solid #293b51; border-radius: 14px; background: #0b1421; }
+.team-chat-message { align-self: flex-start; width: min(82%, 720px); padding: .9rem 1rem; border: 1px solid #2c3d53; border-radius: 12px 12px 12px 3px; background: #142238; }
+.team-chat-message.own-message { align-self: flex-end; border-color: #526d31; border-radius: 12px 12px 3px 12px; background: #1c2b1e; }
+.team-chat-message-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; color: #a7f432; font-size: .68rem; }
+.team-chat-message-meta time { color: #8291a6; font-size: .62rem; }
+.team-chat-message p { margin: .55rem 0 0; color: #e8edf5; font-size: .88rem; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+.team-chat-composer { display: grid; gap: .65rem; margin-top: .8rem; padding: 1rem; border: 1px solid #293b51; border-radius: 12px; background: #101a2a; }
+.team-chat-composer textarea { width: 100%; resize: vertical; padding: .85rem; border: 1px solid #34445b; border-radius: 7px; background: #0b1421; color: #f4f7fb; font: inherit; font-size: .88rem; }
+.team-chat-composer > div { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.team-chat-composer small { color: #8291a6; font-size: .65rem; }
+.team-chat-composer button { padding: .8rem 1.1rem; border: 1px solid #a7f432; border-radius: 6px; background: #a7f432; color: #10170c; font-size: .68rem; font-weight: 950; cursor: pointer; }
+.team-chat-composer button:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 620px) { .team-chat-heading { align-items: flex-start; flex-direction: column; } .team-chat-messages { min-height: 330px; padding: .8rem; } .team-chat-message { width: 94%; } .team-chat-composer > div { align-items: flex-start; flex-direction: column; } .team-chat-composer button { width: 100%; } }
