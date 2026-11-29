@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
-type Cosmetic = { id: string; name: string; description?: string; type?: { value?: string; displayValue?: string }; rarity?: { value?: string; displayValue?: string }; images?: { icon?: string; featured?: string; smallIcon?: string } };
+type Cosmetic = { id: string; name: string; description?: string; type?: { value?: string; displayValue?: string }; rarity?: { value?: string; displayValue?: string }; images?: { icon?: string; featured?: string; smallIcon?: string }; set?: { name?: string; partOf?: string }; introduction?: { chapter?: string; season?: string; text?: string }; added?: string; shopHistory?: string[] };
 const categories = [
   { id: "all", label: "Todos" }, { id: "outfit", label: "Skins" }, { id: "pickaxe", label: "Picaretas" },
   { id: "backpack", label: "Acessórios" }, { id: "glider", label: "Asas-deltas" }, { id: "emote", label: "Emotes" }, { id: "wrap", label: "Envelopamentos" }, { id: "other", label: "Outros" }
@@ -24,7 +24,7 @@ export default function CosmeticsPage() {
   const [visible,setVisible] = useState(60);
   const [loading,setLoading] = useState(true);
   const [busyId,setBusyId] = useState("");
-  const [error,setError] = useState("");
+  const [error,setError] = useState("");\n  const [selectedItem,setSelectedItem] = useState<Cosmetic | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -115,10 +115,32 @@ export default function CosmeticsPage() {
       const rarityLabel = rarityNames[item.rarity?.value || ""] || item.rarity?.displayValue || "Cosmético";
       return <article className={"cosmetic-card rarity-card rarity-" + (item.rarity?.value || "default")} key={item.id}>
         <div className="cosmetic-art">{image ? <img src={image} alt={item.name} loading="lazy"/> : <span>🎮</span>}</div>
-        <div className="cosmetic-info"><span className="rarity-label">{rarityLabel}</span><h3 title={item.name}>{item.name}</h3><p>{item.type?.displayValue || item.type?.value || "Cosmético"}</p><button className={"favorite-button " + (favorites.has(item.id) ? "is-favorite" : "")} disabled={busyFavorite === item.id} onClick={() => toggleFavorite(item)} aria-label={favorites.has(item.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}>{busyFavorite === item.id ? "..." : favorites.has(item.id) ? "★ FAVORITO" : "☆ FAVORITAR"}</button><button className={"owned-button " + (isOwned ? "is-owned" : "")} disabled={busyId === item.id} onClick={() => toggleOwned(item)}>{busyId === item.id ? "SALVANDO..." : isOwned ? "✓ TENHO ESTE ITEM" : "＋ TENHO ESTE ITEM"}</button></div>
+        <div className="cosmetic-info"><span className="rarity-label">{rarityLabel}</span><h3 title={item.name}>{item.name}</h3><p>{item.type?.displayValue || item.type?.value || "Cosmético"}</p><button className="cosmetic-details-button" onClick={() => setSelectedItem(item)}>VER DETALHES ↗</button><button className={"favorite-button " + (favorites.has(item.id) ? "is-favorite" : "")} disabled={busyFavorite === item.id} onClick={() => toggleFavorite(item)} aria-label={favorites.has(item.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}>{busyFavorite === item.id ? "..." : favorites.has(item.id) ? "★ FAVORITO" : "☆ FAVORITAR"}</button><button className={"owned-button " + (isOwned ? "is-owned" : "")} disabled={busyId === item.id} onClick={() => toggleOwned(item)}>{busyId === item.id ? "SALVANDO..." : isOwned ? "✓ TENHO ESTE ITEM" : "＋ TENHO ESTE ITEM"}</button></div>
       </article>;
     })}</section>
     {!loading && filtered.length > visible && <div className="catalog-load"><button onClick={() => setVisible(value => value + 60)}>CARREGAR MAIS ITENS</button></div>}
-    <footer className="catalog-footer">Os itens são marcados manualmente. A LOOTIX não consulta nem altera seu inventário da Epic Games.</footer>
+
+    {selectedItem && <div className="cosmetic-modal-backdrop" role="presentation" onClick={() => setSelectedItem(null)}>
+      <section className="cosmetic-modal" role="dialog" aria-modal="true" aria-label={"Detalhes de " + selectedItem.name} onClick={event => event.stopPropagation()}>
+        <button className="cosmetic-modal-close" onClick={() => setSelectedItem(null)} aria-label="Fechar detalhes">✕</button>
+        <div className={"cosmetic-modal-art rarity-" + (selectedItem.rarity?.value || "default")}>
+          {(selectedItem.images?.featured || selectedItem.images?.icon || selectedItem.images?.smallIcon) && <img src={selectedItem.images?.featured || selectedItem.images?.icon || selectedItem.images?.smallIcon} alt={selectedItem.name}/>}
+        </div>
+        <div className="cosmetic-modal-info">
+          <span className="rarity-label">{rarityNames[selectedItem.rarity?.value || ""] || selectedItem.rarity?.displayValue || "Cosmético"}</span>
+          <h2>{selectedItem.name}</h2>
+          <p>{selectedItem.description || "Este cosmético faz parte do catálogo de Fortnite."}</p>
+          <div className="cosmetic-modal-facts">
+            <div><small>TIPO</small><b>{selectedItem.type?.displayValue || selectedItem.type?.value || "Cosmético"}</b></div>
+            <div><small>CONJUNTO</small><b>{selectedItem.set?.name || selectedItem.set?.partOf || "Não informado"}</b></div>
+            <div><small>CAPÍTULO</small><b>{selectedItem.introduction?.chapter || "Não informado"}</b></div>
+            <div><small>TEMPORADA</small><b>{selectedItem.introduction?.season || "Não informado"}</b></div>
+          </div>
+          <div className="cosmetic-modal-id">ID DO ITEM <code>{selectedItem.id}</code></div>
+          <button className="owned-button is-owned" onClick={() => { setSelectedItem(null); void toggleOwned(selectedItem); }}>{owned.has(selectedItem.id) ? "✓ JÁ ESTÁ NA MINHA COLEÇÃO" : "＋ ADICIONAR À MINHA COLEÇÃO"}</button>
+        </div>
+      </section>
+    </div>}
+\n    <footer className="catalog-footer">Os itens são marcados manualmente. A LOOTIX não consulta nem altera seu inventário da Epic Games.</footer>
   </main>;
 }
