@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 
 type Match = { id:string; date:string; mode:string; result:string; placement:number; eliminations:number; landing:string; notes:string };
 const KEY="lootix-match-history-v1";
@@ -19,7 +20,7 @@ export default function MatchCenterPage(){
  useEffect(()=>{if(ready){try{localStorage.setItem(KEY,JSON.stringify(matches));}catch{}}},[matches,ready]);
  const stats=useMemo(()=>({played:matches.length,wins:matches.filter(m=>m.result==="Vitória Royale").length,elims:matches.reduce((n,m)=>n+m.eliminations,0),avg:matches.length?matches.reduce((n,m)=>n+m.placement,0)/matches.length:0}),[matches]);
  const visible=matches.filter(m=>filter==="Todas"||m.result===filter).sort((a,b)=>b.date.localeCompare(a.date));
- function addMatch(e:React.FormEvent){e.preventDefault();const p=Math.max(1,Math.min(100,Number(placement)||1));const k=Math.max(0,Math.min(99,Number(eliminations)||0));setMatches(current=>[{id:Date.now().toString(),date,mode,result,placement:p,eliminations:k,landing:landing.trim(),notes:notes.trim()},...current]);setLanding("");setNotes("");}
+ function addMatch(e:FormEvent){e.preventDefault();const p=Math.max(1,Math.min(100,Number(placement)||1));const k=Math.max(0,Math.min(99,Number(eliminations)||0));setMatches(current=>[{id:Date.now().toString(),date,mode,result,placement:p,eliminations:k,landing:landing.trim(),notes:notes.trim()},...current]);setLanding("");setNotes("");}
  function removeMatch(id:string){setMatches(current=>current.filter(m=>m.id!==id));}
  function exportHistory(){const blob=new Blob([JSON.stringify(matches,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="lootix-historico-de-partidas.json";a.click();URL.revokeObjectURL(url);}
  return <main className="catalog-page match-page">
