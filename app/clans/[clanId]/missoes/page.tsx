@@ -132,7 +132,7 @@ export default function ClanMissionsPage() {
           <div className="clan-mission-progress-track"><i style={{ width: percent + "%" }}/></div>
           <div className="clan-mission-reward"><span>RECOMPENSA DO CLÃ</span><b>＋{mission.reward_xp} XP</b></div>
           <div className="clan-mission-deadline">{completed ? "Concluída em " + new Date(mission.completed_at as string).toLocaleDateString("pt-BR") : "Prazo: " + new Date(mission.ends_at).toLocaleDateString("pt-BR")}</div>
-          {completed ? <div className="clan-mission-contributed">XP CREDITADO AO CLÃ ✓</div> : contributed ? <div className="clan-mission-contributed">✓ VOCÊ JÁ CONTRIBUIU</div> : <button className="clan-mission-contribute" disabled={!isMember || expired || joiningMission === mission.id} onClick={() => void contribute(mission)}>{joiningMission === mission.id ? "REGISTRANDO..." : !userId ? "ENTRAR PARA CONTRIBUIR" : !isMember ? "APENAS INTEGRANTES" : "CONTRIBUIR ⚡"}</button>}
+          {completed ? <div className="clan-mission-contributed">XP CREDITADO AO CLÃ ✓</div> : contributed ? <div className="clan-mission-contributed">✓ VOCÊ JÁ CONTRIBUIU</div> : <button className="clan-mission-contribute" disabled={(Boolean(userId) && !isMember) || expired || joiningMission === mission.id} onClick={() => void contribute(mission)}>{joiningMission === mission.id ? "REGISTRANDO..." : !userId ? "ENTRAR PARA CONTRIBUIR" : !isMember ? "APENAS INTEGRANTES" : "CONTRIBUIR ⚡"}</button>}
         </article>;
       })}</div>}
     </section>
