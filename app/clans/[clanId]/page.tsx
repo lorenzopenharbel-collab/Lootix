@@ -89,7 +89,7 @@ export default function ClanDetailPage() {
   };
 
   return <main className="profile-page clan-detail-page">
-    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/clans">CLÃS</a><a href="/equipes">EQUIPES</a><a href="/ranking">RANKING</a><a href="/perfil">MEU PERFIL</a></div></header>
+    <header className="catalog-nav"><a className="brand" href="/"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a><div className="collection-nav"><a href="/clans">CLÃS</a><a href="/clan-wars">CLAN WARS</a><a href="/equipes">EQUIPES</a><a href="/ranking">RANKING</a><a href="/perfil">MEU PERFIL</a></div></header>
     <section className="clan-detail-shell">
       <a className="clan-back-link" href="/clans">← VOLTAR AOS CLÃS</a>
       {loading ? <div className="catalog-state">CARREGANDO PERFIL DO CLÃ...</div> : error && !clan ? <div className="teams-error" role="alert">{error}</div> : clan && <>
