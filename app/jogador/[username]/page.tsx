@@ -20,6 +20,17 @@ export default function PublicPlayerPage() {
   const level = Math.floor(xp / 500) + 1;
   const categories = new Set(items.map(item => item.type)).size;
   const rank = items.length >= 100 ? { name: "Lenda do Loot", icon: "👑", tone: "legend" } : items.length >= 50 ? { name: "Mestre Colecionador", icon: "💎", tone: "master" } : items.length >= 20 ? { name: "Caçador de Loot", icon: "🏆", tone: "hunter" } : items.length >= 5 ? { name: "Explorador", icon: "⚡", tone: "explorer" } : { name: "Recruta", icon: "🎮", tone: "recruit" };
+  const badges = [
+    { id: "first", icon: "🌱", name: "Primeiro Loot", unlocked: items.length >= 1 },
+    { id: "ten", icon: "🎒", name: "Colecionador", unlocked: items.length >= 10 },
+    { id: "twentyfive", icon: "💎", name: "Caçador de Raridades", unlocked: items.length >= 25 },
+    { id: "fifty", icon: "🔥", name: "Mestre do Loot", unlocked: items.length >= 50 },
+    { id: "hundred", icon: "👑", name: "Lenda da Ilha", unlocked: items.length >= 100 },
+    { id: "categories", icon: "🧩", name: "Versátil", unlocked: categories >= 3 },
+    { id: "skins", icon: "🧥", name: "Estilista", unlocked: items.filter(item => item.type === "outfit").length >= 10 },
+    { id: "emotes", icon: "🕺", name: "Rei da Festa", unlocked: items.filter(item => item.type === "emote").length >= 10 }
+  ];
+  const unlockedBadges = badges.filter(badge => badge.unlocked);
 
   useEffect(() => {
     let active = true;
@@ -47,6 +58,7 @@ export default function PublicPlayerPage() {
       <div className="player-total"><strong>{items.length}</strong><span>ITENS NA COLEÇÃO</span><div className="player-level-mini">NÍVEL {level} · {xp.toLocaleString("pt-BR")} XP</div></div>
     </section>
     <section className="player-achievement-strip"><div className={"player-rank-emblem rank-" + rank.tone}><span>{rank.icon}</span><div><small>PATENTE DA COMUNIDADE</small><strong>{rank.name}</strong></div></div><div className="player-stat-chip"><b>{categories}</b><span>CATEGORIAS</span></div><div className="player-stat-chip"><b>{level}</b><span>NÍVEL LOOTIX</span></div><div className="player-stat-chip"><b>{xp.toLocaleString("pt-BR")}</b><span>XP TOTAL</span></div></section>
+    <section className="public-badges-section"><div className="public-badges-heading"><div><div className="eyebrow">VITRINE DE CONQUISTAS</div><h2>MEDALHAS <span>DESBLOQUEADAS.</span></h2></div><b>{unlockedBadges.length}/{badges.length}</b></div><div className="public-badges-grid">{badges.map(badge => <div key={badge.id} className={"public-badge " + (badge.unlocked ? "earned" : "unearned")} title={badge.name}><span>{badge.unlocked ? badge.icon : "🔒"}</span><small>{badge.name}</small></div>)}</div></section>
     <section className="public-collection-heading"><div><div className="eyebrow">INVENTÁRIO COMPARTILHADO</div><h2>COLEÇÃO DO<br/><span>JOGADOR.</span></h2></div><p>Itens adicionados manualmente pelo jogador. A LOOTIX não sincroniza com a conta Epic Games.</p></section>
     {items.length === 0 ? <div className="catalog-state">Este jogador ainda não adicionou itens à coleção.</div> : <section className="cosmetic-grid">{items.map(item => <article className="cosmetic-card" key={item.id}><div className="cosmetic-art">{item.image_url ? <img src={item.image_url} alt={item.name} loading="lazy"/> : <span>🎮</span>}</div><div className="cosmetic-info"><span className="rarity-label">{labels[item.type] || item.rarity || "Cosmético"}</span><h3 title={item.name}>{item.name}</h3>{item.rarity && <small>{item.rarity}</small>}</div></article>)}</section>}
     <footer className="catalog-footer">Perfil público criado na LOOTIX • Projeto independente de fãs.</footer>
