@@ -8,7 +8,10 @@ type Profile={user_id:string;username:string;display_name:string;bio:string|null
 type Post={id:string;user_id:string;body:string;created_at:string};
 type Like={id:string;post_id:string;user_id:string};
 type Cosmetic={id:string;name:string;images?:{featured?:string;icon?:string;smallIcon?:string}};
-type Combo={name:string;items:Record<string,string>};\ntype EquippedReward={reward_kind:string;reward_id:string};\nconst creatorRewardNames:Record<string,string>={creator_in_action:"Criador em Ação",community_inspiration:"Inspiração",rising_creator:"Em Ascensão",creator_active:"Criador Ativo"};\nconst creatorRewardIcons:Record<string,string>={creator_in_action:"🧩",community_inspiration:"✨",rising_creator:"🚀",creator_active:"🎨"};
+type Combo={name:string;items:Record<string,string>};
+type EquippedReward={reward_kind:string;reward_id:string};
+const creatorRewardNames:Record<string,string>={creator_in_action:"Criador em Ação",community_inspiration:"Inspiração",rising_creator:"Em Ascensão",creator_active:"Criador Ativo"};
+const creatorRewardIcons:Record<string,string>={creator_in_action:"🧩",community_inspiration:"✨",rising_creator:"🚀",creator_active:"🎨"};
 const marker="〔LOOTIX COMBO〕";
 const slots=[{id:"outfit",label:"SKIN",icon:"🧍"},{id:"backpack",label:"ACESSÓRIO",icon:"🎒"},{id:"pickaxe",label:"PICARETA",icon:"⛏️"},{id:"glider",label:"ASA-DELTA",icon:"🪂"},{id:"emote",label:"EMOTE",icon:"🕺"},{id:"wrap",label:"ENVELOPAMENTO",icon:"🎯"}];
 function decode(body:string):Combo|null{try{if(!body.startsWith(marker))return null;const value=JSON.parse(body.slice(marker.length).trim());if(typeof value.name!=="string"||!value.items||typeof value.items!=="object")return null;return value as Combo;}catch{return null;}}
