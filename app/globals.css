@@ -917,3 +917,36 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .season-history-teaser p{font-size:10px;color:#aab8c8;margin:0;line-height:1.7}
 .season-history-teaser>a{flex:none;padding:13px 16px;background:var(--accent);color:#10170c;font-size:8px;font-weight:900;letter-spacing:.8px}
 @media(max-width:650px){.season-history-teaser{align-items:flex-start;flex-direction:column;padding:26px 6%}}
+
+/* LOOTIX player reward inventory */
+.reward-inventory-hero{padding:76px 8% 55px;background:radial-gradient(ellipse at 80% 25%,#594c2870,transparent 42%),linear-gradient(115deg,#172637,#0a111c)}
+.reward-inventory-hero h1{font-family:'Barlow Condensed';font-size:clamp(58px,8vw,88px);line-height:.9;margin:18px 0}
+.reward-inventory-hero h1 span,.reward-inventory-heading h2 span,.reward-inventory-section>h2 span{color:var(--accent)}
+.reward-inventory-hero>p{max-width:540px;color:#adbac9;font-size:12px;line-height:1.8}
+.reward-inventory-count{display:inline-flex;align-items:center;gap:13px;margin-top:16px;padding:12px 16px;border:1px solid #a5f04b55;background:#a5f04b0d}
+.reward-inventory-count strong{font-family:'Barlow Condensed';font-size:34px;color:var(--accent)}
+.reward-inventory-count small{font-size:15px;color:#9aa8bb}
+.reward-inventory-count span{font-size:8px;letter-spacing:1px;color:#c5d0dc}
+.reward-inventory-section{padding:48px 8%;background:#0c1420;border-bottom:1px solid var(--line)}
+.reward-inventory-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+.reward-inventory-heading h2,.reward-inventory-section>h2{font-family:'Barlow Condensed';font-size:42px;margin:9px 0 0}
+.reward-inventory-heading>a{padding:11px 14px;border:1px solid #536174;font-size:8px;font-weight:900;letter-spacing:.8px}
+.reward-inventory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.reward-inventory-card{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:linear-gradient(145deg,#182638,#101824);border:1px solid #ffffff20}
+.reward-inventory-card.unlocked{border-color:#a5f04b88;background:radial-gradient(circle at 50% 0%,#a5f04b20,transparent 65%),#111d27;box-shadow:inset 0 0 25px #a5f04b0a}
+.reward-inventory-icon{font-size:38px;margin-bottom:10px}
+.reward-inventory-card>small{font-size:8px;letter-spacing:1.3px;color:var(--accent);font-weight:900}
+.reward-inventory-card h3{font-family:'Barlow Condensed';font-size:22px;margin:9px 0}
+.reward-inventory-card>span{font-size:8px;letter-spacing:1px;color:var(--accent);font-weight:900}
+.reward-inventory-card.locked{opacity:.62}
+.reward-inventory-card p{font-size:9px;color:#9aa8bb;line-height:1.6;margin:0}
+.reward-inventory-empty{padding:28px;border:1px dashed #526174;color:#9aa8bb;font-size:11px;text-align:center}
+.locked-reward-section>h2{margin:10px 0 22px}
+.profile-reward-shortcut{display:flex;align-items:center;gap:13px;margin:22px 0;padding:14px 16px;border:1px solid #a5f04b55;background:linear-gradient(100deg,#a5f04b12,#132131)}
+.profile-reward-shortcut>span{font-size:26px}
+.profile-reward-shortcut>div{display:grid;gap:4px;flex:1}
+.profile-reward-shortcut b{font-size:9px;letter-spacing:1px}
+.profile-reward-shortcut small{font-size:9px;color:#9eacbd}
+.profile-reward-shortcut>a{font-size:8px;font-weight:900;color:var(--accent);letter-spacing:1px}
+@media(max-width:760px){.reward-inventory-hero{padding:60px 6% 42px}.reward-inventory-section{padding:38px 6%}.reward-inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reward-inventory-heading h2,.reward-inventory-section>h2{font-size:35px}}
+@media(max-width:390px){.reward-inventory-grid{grid-template-columns:1fr}.reward-inventory-heading{align-items:flex-start;flex-direction:column}}
