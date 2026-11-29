@@ -1495,3 +1495,12 @@ body[data-lootix-theme="kevin"] .brand-mark,body[data-lootix-theme="peixoto"] .b
 .shop-card-items small{color:var(--accent)}
 @media(max-width:850px){.shop-filter-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-search-field{grid-column:1/-1}}
 @media(max-width:520px){.shop-filter-panel{padding:16px}.shop-filter-heading{align-items:flex-start;flex-direction:column}.shop-filter-heading button{width:100%}.shop-filter-controls{grid-template-columns:1fr}.shop-search-field{grid-column:auto}}
+
+
+/* COSMETIC DISCOVERY FILTERS */
+.catalog-page .catalog-toolbar{align-items:center}
+.catalog-page .catalog-search{min-width:240px}
+.catalog-page .catalog-select{min-width:170px;max-width:230px;cursor:pointer}
+.catalog-page .catalog-select:focus,.catalog-page .catalog-search:focus{border-color:var(--accent);box-shadow:0 0 0 2px #a6ff0030}
+@media(max-width:760px){.catalog-page .catalog-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-page .catalog-search{grid-column:1/-1;min-width:0}.catalog-page .catalog-select{width:100%;min-width:0;max-width:none}}
+@media(max-width:420px){.catalog-page .catalog-toolbar{grid-template-columns:1fr}.catalog-page .catalog-search{grid-column:auto}}
