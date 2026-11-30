@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 export default function RecoverPasswordPage() {
   const router = useRouter();
@@ -34,6 +34,9 @@ export default function RecoverPasswordPage() {
     setMessage("");
     setSuccess(false);
     try {
+      if (!isSupabaseConfigured) {
+        throw new Error("A recuperação de senha ainda não está disponível. A autenticação ainda não foi configurada neste ambiente.");
+      }
       if (mode === "request") {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/recuperar-senha`,
@@ -65,6 +68,7 @@ export default function RecoverPasswordPage() {
       <div className="eyebrow">SEGURANÇA DA SUA CONTA</div>
       <h1>{mode === "request" ? "RECUPERE SUA" : "NOVA"}<br/><span>SENHA.</span></h1>
       <p>{mode === "request" ? "Informe o e-mail cadastrado e enviaremos um link seguro para redefinir sua senha." : "Crie uma nova senha para voltar à sua conta LOOTIX."}</p>
+      {!isSupabaseConfigured && <div className="account-message" role="status">A recuperação de senha estará disponível quando a conexão de autenticação for configurada.</div>}
       <form onSubmit={submit}>
         {mode === "request" ? (
           <label>E-MAIL CADASTRADO<input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" placeholder="voce@email.com"/></label>
