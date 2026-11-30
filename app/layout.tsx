@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ThemeProvider from "./theme-provider";
+import InstallPrompt from "./install-prompt";
 
 export const metadata: Metadata = {
   title: "LOOTIX — Seu hub de Fortnite",
@@ -29,7 +30,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
-      <body><ThemeProvider>{children}</ThemeProvider></body>
+      <body><ThemeProvider>{children}</ThemeProvider><InstallPrompt /></body>
     </html>
   );
 }
