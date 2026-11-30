@@ -30,14 +30,15 @@ Este documento é uma lista de requisitos para elaborar e revisar a política de
 ## Antes de lançar
 A política publicada deve refletir exatamente o comportamento implementado. Não declarar coleta, compartilhamento, criptografia, exclusão ou certificações sem comprovação.
 
-
 ## Auditoria técnica inicial — 30/11/2026
 
 Verificações realizadas no projeto Supabase de produção:
 - 22 tabelas no schema `public` examinadas; RLS está habilitado em todas.
-- As políticas consultadas restringem dados de conta, mensagens privadas e notificações por usuário ou participantes, conforme cada recurso. Esta é uma revisão inicial, não uma auditoria formal de segurança.
+- A revisão das políticas indica controles por proprietário ou participantes para dados privados, mas esta é uma revisão inicial, não uma auditoria formal de segurança.
 - O advisor de segurança apontou a proteção contra senhas comprometidas desativada. **Pendente:** habilitar no painel Supabase Auth e testar o fluxo de senha antes do lançamento.
+- A documentação atual do Supabase informa que a proteção contra senhas vazadas está disponível nos planos Pro e superiores. Confirmar o plano do projeto antes de planejar essa ativação; não fazer upgrade sem avaliar custos e autorização.
 - O advisor de desempenho apontou quatro chaves estrangeiras sem índice de cobertura e uma duplicidade de políticas permissivas de leitura em `user_cosmetics`. Avaliar e versionar uma migração antes de alterar o banco.
 - Os 29 índices marcados como não utilizados não foram removidos; o projeto ainda tem pouco histórico de carga e a ausência de uso observado não demonstra que sejam dispensáveis.
+- A view `public_player_leaderboard` usa `security_invoker=true`. Não foram encontradas funções próprias com `SECURITY DEFINER` no schema público.
 
 Nenhuma configuração de autenticação, política RLS ou índice foi alterado nesta auditoria.
