@@ -21,15 +21,16 @@ Este documento separa o que está implementado do que ainda precisa ser testado.
 - [ ] Testar remoção e reinstalação.
 
 ## Qualidade e segurança
-- [ ] GitHub Actions: ESLint aprovado.
-- [ ] GitHub Actions: build de produção aprovado.
+- [x] GitHub Actions: ESLint aprovado (run #59, 30/11/2026).
+- [x] GitHub Actions: build de produção aprovado (run #59, 30/11/2026).
 - [ ] Vercel Preview: build e rotas principais aprovados.
 - [ ] Revisar variáveis de ambiente; nunca expor chaves secretas no cliente.
-- [ ] Revisar políticas RLS e permissões do Supabase antes de abrir dados de usuários.
+- [ ] Concluir revisão das políticas RLS e permissões do Supabase antes de abrir dados de usuários.
+- [ ] Testar cadastro, login, recuperação de senha e encerramento de sessão.
 - [ ] Testar limites, validação e mensagens de erro nos formulários.
 
 ## Aplicativo Android nativo
-- [ ] Confirmar versões compatíveis de Expo SDK, React Native e dependências.
+- [x] Verificações automatizadas de compatibilidade Expo, TypeScript e export Android aprovadas (run #59).
 - [ ] Instalar dependências e executar o app em dispositivo Android real.
 - [ ] Validar cada atalho e o retorno do app após abrir links externos.
 - [ ] Configurar ícone, splash screen, identificador e versão.
@@ -41,5 +42,12 @@ Este documento separa o que está implementado do que ainda precisa ser testado.
 - [ ] Autorizar explicitamente o merge e a publicação em produção.
 - [ ] Revisar domínio definitivo, analytics, suporte e política de privacidade.
 - [ ] Preparar peças de divulgação somente com telas e recursos realmente disponíveis.
+
+## Estado verificado em 30/11/2026
+- GitHub Actions run #59 concluído com sucesso nos dois jobs: web e Android.
+- Auditoria inicial confirmou RLS habilitado nas 22 tabelas públicas examinadas.
+- Advisor Supabase ainda sinaliza proteção contra senhas comprometidas desativada.
+- Acesso à API da Vercel retornou 403; variáveis de ambiente e Preview continuam sem confirmação independente.
+- A versão permanece em PR rascunho e não foi mesclada nem publicada por esta etapa.
 
 **Regra:** não anunciar recurso como disponível enquanto não estiver implementado e testado.
