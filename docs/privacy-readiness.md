@@ -41,7 +41,7 @@ Verificações realizadas no projeto Supabase:
 - Esta é uma revisão inicial das regras e permissões, não um teste de invasão nem auditoria formal de segurança.
 - O advisor de segurança apontou a proteção contra senhas comprometidas desativada. **Pendente:** habilitar no painel Supabase Auth e testar o fluxo de senha antes do lançamento.
 - A documentação atual do Supabase informa que a proteção contra senhas vazadas está disponível nos planos Pro e superiores. Confirmar o plano do projeto antes de planejar essa ativação; não fazer upgrade sem avaliar custos e autorização.
-- O advisor de desempenho apontou quatro chaves estrangeiras sem índice de cobertura e uma duplicidade de políticas permissivas de leitura em `user_cosmetics`. Avaliar e versionar uma migração antes de alterar o banco.
+- O advisor de desempenho apontou quatro chaves estrangeiras sem índice de cobertura e uma duplicidade de políticas permissivas de leitura em `user_cosmetics`. A proposta SQL para os quatro índices está em `supabase/sql/social_performance_indexes.sql`; foi versionada na branch, mas **não foi executada no banco**. Avaliar e aplicar somente em janela controlada.
 - Os 29 índices marcados como não utilizados não foram removidos; o projeto ainda tem pouco histórico de carga e a ausência de uso observado não demonstra que sejam dispensáveis.
 - A view `public_player_leaderboard` usa `security_invoker=true`. Não foram encontradas funções próprias com `SECURITY DEFINER` no schema público.
 
