@@ -25,8 +25,7 @@ export function GET() {
         justifyContent: "center",
         backgroundColor: "#07111f",
       },
-      children: icon,
-    }),
+    }, icon),
     {
       width: 192,
       height: 192,
