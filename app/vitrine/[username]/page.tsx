@@ -22,7 +22,7 @@ export default function PlayerShowcasePage(){
   if(!active)return;
   if(error||!data){setMissing(true);setLoading(false);return;}
   const player=data as Profile;setProfile(player);
-  const ids=Array.isArray(player.showcase_cosmetic_ids)?player.showcase_cosmetic_ids.slice(0,6):[];
+  const ids=Array.isArray(player.showcase_cosmetic_ids)?player.showcase_cosmetic_ids.slice(0,3):[];
   if(ids.length){const {data:cosmetics}=await supabase.from("user_cosmetics").select("id,name,type,rarity,image_url").eq("user_id",player.user_id).in("id",ids);if(!active)return;const rows=(cosmetics||[]) as Cosmetic[];setItems(ids.map(id=>rows.find(item=>item.id===id)).filter((item):item is Cosmetic=>!!item));}
   setLoading(false);
  }if(username)load();return()=>{active=false};},[username]);
