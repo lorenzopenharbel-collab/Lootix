@@ -86,8 +86,8 @@ export default function Home() {
 
       <section className="launch-ribbon" aria-label="Lançamento LOOTIX">
         <div className="launch-ribbon-mark">✦ DROP IN</div>
-        <div><small>O PRÓXIMO NÍVEL DA COMUNIDADE</small><strong>LOOTIX CHEGA EM 05.12.2026</strong></div>
-        <a href="#explorar">PREPARE-SE <span>↗</span></a>
+        <div><small>O PRÓXIMO NÍVEL DA COMUNIDADE</small><strong>LOOTIX CHEGA HOJE • 30.11.2026</strong></div>
+        <a href="#explorar">EXPLORAR AGORA <span>↗</span></a>
       </section>
 
       <section className="visual-showcase">
