@@ -17,22 +17,21 @@ export default function OfflinePage() {
         <p style={{ color: "#aebcbd", lineHeight: 1.6 }}>
           Parece que a conexão caiu. Reconecte-se à internet e tente novamente para explorar a LOOTIX.
         </p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
+        <a
+          href="/"
           style={{
+            display: "inline-block",
             marginTop: 18,
-            border: 0,
             borderRadius: 12,
             padding: "12px 20px",
             background: "#caff52",
             color: "#07111f",
             fontWeight: 900,
-            cursor: "pointer",
+            textDecoration: "none",
           }}
         >
           TENTAR NOVAMENTE
-        </button>
+        </a>
       </section>
     </main>
   );
