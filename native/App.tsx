@@ -15,22 +15,22 @@ import {
 const webUrl = "https://lootix-lp-9960.vercel.app";
 
 const features = [
-  { icon: "🗺️", title: "Mapa", subtitle: "Explore os locais do jogo", path: "/mapa", tag: "EXPLORAR" },
-  { icon: "🛍️", title: "Loja", subtitle: "Acesse a área da loja", path: "/loja", tag: "DESCOBRIR" },
-  { icon: "🎒", title: "Cosméticos", subtitle: "Veja skins e itens", path: "/cosmeticos", tag: "COLECIONAR" },
-  { icon: "⚡", title: "LOOTIX LIVE", subtitle: "Acompanhe novidades e alertas", path: "/live", tag: "AO VIVO" },
-  { icon: "🔥", title: "Combos", subtitle: "Crie combinações de itens", path: "/combo-community", tag: "CRIAR" },
-  { icon: "🏆", title: "Ranking", subtitle: "Veja a comunidade competir", path: "/ranking", tag: "COMPETIR" },
-  { icon: "🧑‍🤝‍🧑", title: "Clãs", subtitle: "Encontre sua equipe", path: "/clans", tag: "CONECTAR" },
-  { icon: "📰", title: "Notícias", subtitle: "Fique por dentro", path: "/noticias", tag: "ATUALIZAR" },
-  { icon: "📅", title: "Eventos", subtitle: "Veja a agenda da comunidade", path: "/eventos", tag: "PARTICIPAR" },
-  { icon: "👥", title: "Amigos", subtitle: "Encontre sua galera", path: "/amigos", tag: "SOCIAL" },
-  { icon: "✨", title: "Descobrir", subtitle: "Explore conteúdos da comunidade", path: "/discover", tag: "EXPLORAR" },
-  { icon: "🎯", title: "Conquistas", subtitle: "Acompanhe seus objetivos", path: "/conquistas", tag: "EVOLUIR" },
-  { icon: "📨", title: "Mensagens", subtitle: "Converse com a comunidade", path: "/mensagens", tag: "CONVERSAR" },
-  { icon: "🎒", title: "Minha coleção", subtitle: "Organize seus cosméticos", path: "/minha-colecao", tag: "MEU LOCKER" },
-  { icon: "📈", title: "Meu progresso", subtitle: "Acompanhe sua evolução", path: "/progresso", tag: "EVOLUIR" },
-  { icon: "🔔", title: "Radar de novidades", subtitle: "Veja os últimos destaques", path: "/novidades", tag: "NOVIDADES" },
+  { icon: "🗺️", title: "Mapa", subtitle: "Explore os locais do jogo", path: "/mapa", tag: "EXPLORAR", category: "Explorar" },
+  { icon: "🛍️", title: "Loja", subtitle: "Acesse a área da loja", path: "/loja", tag: "DESCOBRIR", category: "Explorar" },
+  { icon: "🎒", title: "Cosméticos", subtitle: "Veja skins e itens", path: "/cosmeticos", tag: "COLECIONAR", category: "Explorar" },
+  { icon: "⚡", title: "LOOTIX LIVE", subtitle: "Acompanhe novidades e alertas", path: "/live", tag: "AO VIVO", category: "Explorar" },
+  { icon: "🔥", title: "Combos", subtitle: "Crie combinações de itens", path: "/combo-community", tag: "CRIAR", category: "Comunidade" },
+  { icon: "🏆", title: "Ranking", subtitle: "Veja a comunidade competir", path: "/ranking", tag: "COMPETIR", category: "Comunidade" },
+  { icon: "🧑‍🤝‍🧑", title: "Clãs", subtitle: "Encontre sua equipe", path: "/clans", tag: "CONECTAR", category: "Comunidade" },
+  { icon: "📰", title: "Notícias", subtitle: "Fique por dentro", path: "/noticias", tag: "ATUALIZAR", category: "Explorar" },
+  { icon: "📅", title: "Eventos", subtitle: "Veja a agenda da comunidade", path: "/eventos", tag: "PARTICIPAR", category: "Comunidade" },
+  { icon: "👥", title: "Amigos", subtitle: "Encontre sua galera", path: "/amigos", tag: "SOCIAL", category: "Comunidade" },
+  { icon: "✨", title: "Descobrir", subtitle: "Explore conteúdos da comunidade", path: "/discover", tag: "EXPLORAR", category: "Comunidade" },
+  { icon: "🎯", title: "Conquistas", subtitle: "Acompanhe seus objetivos", path: "/conquistas", tag: "EVOLUIR", category: "Jogador" },
+  { icon: "📨", title: "Mensagens", subtitle: "Converse com a comunidade", path: "/mensagens", tag: "CONVERSAR", category: "Comunidade" },
+  { icon: "🎒", title: "Minha coleção", subtitle: "Organize seus cosméticos", path: "/minha-colecao", tag: "MEU LOCKER", category: "Jogador" },
+  { icon: "📈", title: "Meu progresso", subtitle: "Acompanhe sua evolução", path: "/progresso", tag: "EVOLUIR", category: "Jogador" },
+  { icon: "🔔", title: "Radar de novidades", subtitle: "Veja os últimos destaques", path: "/novidades", tag: "NOVIDADES", category: "Explorar" },
 ];
 
 async function openFeature(path: string) {
@@ -50,9 +50,15 @@ async function openFeature(path: string) {
 
 export default function App() {
   const [query, setQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("Tudo");
+  const categories = ["Tudo", "Explorar", "Comunidade", "Jogador"];
   const filteredFeatures = useMemo(
-    () => features.filter((feature) => `${feature.title} ${feature.subtitle}`.toLowerCase().includes(query.trim().toLowerCase())),
-    [query],
+    () => features.filter((feature) => {
+      const matchesQuery = `${feature.title} ${feature.subtitle}`.toLowerCase().includes(query.trim().toLowerCase());
+      const matchesCategory = selectedCategory === "Tudo" || feature.category === selectedCategory;
+      return matchesQuery && matchesCategory;
+    }),
+    [query, selectedCategory],
   );
 
   return (
@@ -95,6 +101,19 @@ export default function App() {
           returnKeyType="search"
           style={styles.searchInput}
         />
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categoryRow}>
+          {categories.map((category) => (
+            <Pressable
+              key={category}
+              accessibilityRole="button"
+              accessibilityState={{ selected: selectedCategory === category }}
+              onPress={() => setSelectedCategory(category)}
+              style={[styles.categoryChip, selectedCategory === category && styles.categoryChipActive]}
+            >
+              <Text style={[styles.categoryText, selectedCategory === category && styles.categoryTextActive]}>{category}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
         <View style={styles.grid}>
           {filteredFeatures.map((feature) => (
             <Pressable
@@ -162,7 +181,12 @@ const styles = StyleSheet.create({
   sectionHeading: { marginBottom: 13 },
   sectionLabel: { color: "#eaf0e7", fontSize: 13, fontWeight: "900", letterSpacing: 1.3 },
   sectionHint: { color: "#84969e", fontSize: 10, marginTop: 5 },
-  searchInput: { backgroundColor: "#0d1c2b", borderWidth: 1, borderColor: "#365064", borderRadius: 13, color: "#f2f5ec", paddingHorizontal: 15, paddingVertical: 13, fontSize: 13, marginBottom: 13 },
+  searchInput: { backgroundColor: "#0d1c2b", borderWidth: 1, borderColor: "#365064", borderRadius: 13, color: "#f2f5ec", paddingHorizontal: 15, paddingVertical: 13, fontSize: 13, marginBottom: 10 },
+  categoryRow: { gap: 8, paddingBottom: 14 },
+  categoryChip: { borderWidth: 1, borderColor: "#365064", borderRadius: 20, paddingHorizontal: 14, paddingVertical: 9, backgroundColor: "#0d1c2b" },
+  categoryChipActive: { backgroundColor: "#caff52", borderColor: "#caff52" },
+  categoryText: { color: "#b8c6c9", fontSize: 10, fontWeight: "800" },
+  categoryTextActive: { color: "#07111f" },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 11 },
   emptyState: { width: "100%", borderWidth: 1, borderColor: "#365064", borderRadius: 14, padding: 18 },
   emptyTitle: { color: "#f2f5ec", fontSize: 14, fontWeight: "900", marginBottom: 5 },
