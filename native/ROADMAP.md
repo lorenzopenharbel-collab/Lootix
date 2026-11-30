@@ -6,6 +6,8 @@
 - Acesso ao perfil.
 - Abertura das rotas web no navegador do dispositivo.
 - Mensagem amigável quando não for possível abrir um link.
+- Busca local por nome e descrição das áreas.
+- Atalhos adicionais para Mensagens, Minha coleção, Meu progresso e Radar de novidades.
 
 **Limite atual:** os atalhos dependem da plataforma web e de conexão. Eles não são telas nativas nem notificações push.
 
