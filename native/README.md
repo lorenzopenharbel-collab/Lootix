@@ -11,12 +11,15 @@ Aplicativo nativo inicial em Expo / React Native, separado do projeto Next.js da
 
 ## Requisitos e execução
 
-As versões exatas de Expo SDK, React Native e Node devem ser conferidas com a matriz oficial de compatibilidade antes de instalar ou gerar uma build. Não presuma que o projeto já compila.
+O projeto usa Expo SDK 58, React Native 0.88 e React 19.3, combinação indicada pela matriz oficial do Expo. SDK 58 exige Node.js 22.13.x ou superior. A compatibilidade declarada ainda precisa ser confirmada pela execução do CI; não presuma que o projeto já compila.
 
 ```bash
 cd native
 npm install
 npx expo start
+npm run typecheck
+npx expo-doctor
+npx expo export --platform android
 ```
 
 O plano de evolução está documentado em [ROADMAP.md](./ROADMAP.md).
