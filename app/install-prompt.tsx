@@ -11,6 +11,7 @@ export default function InstallPrompt() {
   const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(null);
   const [showIOSHelp, setShowIOSHelp] = useState(false);
   const [installed, setInstalled] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
@@ -19,9 +20,15 @@ export default function InstallPrompt() {
       });
     }
 
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (standalone) setInstalled(true);
+
     const onBeforeInstall = (event: Event) => {
       event.preventDefault();
       setInstallEvent(event as InstallPromptEvent);
+      setDismissed(false);
     };
     const onInstalled = () => {
       setInstalled(true);
@@ -39,11 +46,25 @@ export default function InstallPrompt() {
     typeof navigator !== "undefined" &&
     /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-  if (installed) return null;
+  if (installed || dismissed) return null;
   if (!installEvent && !isIOS) return null;
+
+  const buttonStyle = {
+    marginTop: 12,
+    width: "100%",
+    border: 0,
+    borderRadius: 10,
+    padding: "11px 14px",
+    background: "#caff52",
+    color: "#07111f",
+    fontWeight: 900,
+    cursor: "pointer",
+  } as const;
 
   return (
     <div
+      role="region"
+      aria-label="Instalar LOOTIX"
       style={{
         position: "fixed",
         zIndex: 1000,
@@ -79,13 +100,15 @@ export default function InstallPrompt() {
         </div>
         <div style={{ flex: 1 }}>
           <strong style={{ display: "block", fontSize: 14 }}>Leve a LOOTIX com você</strong>
-          <span style={{ display: "block", color: "#aebcbd", fontSize: 12 }}>Adicione à tela inicial para abrir como aplicativo.</span>
+          <span style={{ display: "block", color: "#aebcbd", fontSize: 12 }}>
+            Adicione à tela inicial para abrir como aplicativo.
+          </span>
         </div>
         <button
           type="button"
           aria-label="Fechar aviso de instalação"
           onClick={() => {
-            setInstallEvent(null);
+            setDismissed(true);
             setShowIOSHelp(false);
           }}
           style={{ border: 0, background: "transparent", color: "#aebcbd", fontSize: 20 }}
@@ -96,21 +119,17 @@ export default function InstallPrompt() {
       {installEvent ? (
         <button
           type="button"
+          style={buttonStyle}
           onClick={async () => {
-            await installEvent.prompt();
-            await installEvent.userChoice;
+            const currentEvent = installEvent;
             setInstallEvent(null);
-          }}
-          style={{
-            marginTop: 12,
-            width: "100%",
-            border: 0,
-            borderRadius: 10,
-            padding: "11px 14px",
-            background: "#caff52",
-            color: "#07111f",
-            fontWeight: 900,
-            cursor: "pointer",
+            try {
+              await currentEvent.prompt();
+              const choice = await currentEvent.userChoice;
+              if (choice.outcome === "accepted") setInstalled(true);
+            } catch (error) {
+              console.error("LOOTIX install prompt failed:", error);
+            }
           }}
         >
           INSTALAR LOOTIX
@@ -119,18 +138,9 @@ export default function InstallPrompt() {
         <>
           <button
             type="button"
+            style={buttonStyle}
             onClick={() => setShowIOSHelp((value) => !value)}
-            style={{
-              marginTop: 12,
-              width: "100%",
-              border: 0,
-              borderRadius: 10,
-              padding: "11px 14px",
-              background: "#caff52",
-              color: "#07111f",
-              fontWeight: 900,
-              cursor: "pointer",
-            }}
+            aria-expanded={showIOSHelp}
           >
             COMO ADICIONAR
           </button>
