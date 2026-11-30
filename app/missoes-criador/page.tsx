@@ -37,7 +37,8 @@ export default function CreatorMissionsPage(){
    supabase.from("user_profiles").select("username").eq("user_id",user.id).maybeSingle(),
    supabase.from("social_posts").select("id,user_id,body,created_at").eq("user_id",user.id).gte("created_at",since).like("body",marker+"%").order("created_at",{ascending:false}).limit(100),
    supabase.from("social_post_likes").select("id,post_id,user_id,created_at").gte("created_at",since).limit(5000),
-   supabase.from("social_follows").select("id,follower_id,following_id,created_at").eq("following_id",user.id).eq("status","accepted").gte("created_at",since).limit(1000)
+   supabase.from("social_follows").select("id,follower_id,following_id,created_at").eq("following_id",user.id).eq("status","accepted").gte("created_at",since).limit(1000),
+   supabase.from("user_creator_rewards").select("id,mission_key,reward_kind,reward_id,week_start,claimed_at").eq("user_id",user.id).order("claimed_at",{ascending:false}).limit(100)
   ]);
   if(!active)return;
   if(postError||likeError||followError||rewardError)setError("Algumas missões podem estar com dados incompletos. Tente atualizar.");
