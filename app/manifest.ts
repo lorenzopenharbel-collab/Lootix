@@ -10,11 +10,43 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
+    display_override: ["standalone", "minimal-ui"],
     orientation: "portrait",
     background_color: "#07111f",
     theme_color: "#07111f",
     categories: ["games", "entertainment", "social"],
     lang: "pt-BR",
+    prefer_related_applications: false,
+    shortcuts: [
+      {
+        name: "Mapa do Fortnite",
+        short_name: "Mapa",
+        description: "Abra o mapa e explore os locais.",
+        url: "/mapa",
+        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+      {
+        name: "Loja",
+        short_name: "Loja",
+        description: "Confira a área da loja da LOOTIX.",
+        url: "/loja",
+        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+      {
+        name: "Cosméticos",
+        short_name: "Cosméticos",
+        description: "Explore cosméticos e coleções.",
+        url: "/cosmeticos",
+        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+      {
+        name: "LOOTIX LIVE",
+        short_name: "LIVE",
+        description: "Acesse a experiência LOOTIX LIVE.",
+        url: "/live",
+        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+    ],
     icons: [
       {
         src: "/icon-192.png",
