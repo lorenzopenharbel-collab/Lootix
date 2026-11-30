@@ -18,6 +18,7 @@ export default function AccountPage() {
     setMessage("");
     try {
       if (mode === "signup") {
+        if (password.length < 8) throw new Error("Sua senha precisa ter pelo menos 8 caracteres.");
         const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/minha-colecao` } });
         if (error) throw error;
         if (data.session) router.push("/minha-colecao");
@@ -43,7 +44,7 @@ export default function AccountPage() {
       <div className="account-tabs"><button className={mode === "login" ? "active" : ""} onClick={() => {setMode("login");setMessage("");}}>ENTRAR</button><button className={mode === "signup" ? "active" : ""} onClick={() => {setMode("signup");setMessage("");}}>CRIAR CONTA</button></div>
       <form onSubmit={submit}>
         <label>E-MAIL<input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" placeholder="voce@email.com"/></label>
-        <label>SENHA<input type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={6} autoComplete={mode === "login" ? "current-password" : "new-password"} placeholder="Mínimo de 6 caracteres"/></label>
+        <label>SENHA<input type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={mode === "signup" ? 8 : 6} autoComplete={mode === "login" ? "current-password" : "new-password"} placeholder={mode === "signup" ? "Mínimo de 8 caracteres" : "Sua senha"}/></label>
         <button className="account-submit" type="submit" disabled={busy}>{busy ? "AGUARDE..." : mode === "login" ? "ENTRAR NA LOOTIX →" : "CRIAR MINHA CONTA →"}</button>
       </form>
       {mode === "login" && <a className="back-link" href="/recuperar-senha">ESQUECEU SUA SENHA?</a>}
