@@ -4,7 +4,7 @@ import ThemeProvider from "./theme-provider";
 
 export const metadata: Metadata = {
   title: "LOOTIX — Seu hub de Fortnite",
-  description: "Mapa, cosméticos, loja, XP, agenda e novidades de Fortnite em um só lugar.",
+  description: "O hub da comunidade Fortnite: mapa, cosméticos, loja, coleção, criadores, missões e novidades.",
   applicationName: "LOOTIX"
 };
 
