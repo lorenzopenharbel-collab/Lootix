@@ -2,12 +2,16 @@
 
 Aplicativo nativo inicial em Expo / React Native, separado do projeto Next.js da plataforma web.
 
-## Requisitos
+## Estado atual
 
-- Node.js 22.13 ou superior
-- Android Studio ou Expo Go compatível com SDK 58
+- Interface inicial com identidade visual LOOTIX.
+- Atalhos para Mapa, Loja, Cosméticos, LOOTIX LIVE, Combos, Ranking, Clãs, Notícias e Perfil.
+- Os atalhos abrem as respectivas rotas da plataforma web no navegador do dispositivo.
+- Ainda é um protótipo de navegação: não há telas nativas completas nem integração Supabase nesta etapa.
 
-## Executar
+## Requisitos e execução
+
+As versões exatas de Expo SDK, React Native e Node devem ser conferidas com a matriz oficial de compatibilidade antes de instalar ou gerar uma build. Não presuma que o projeto já compila.
 
 ```bash
 cd native
@@ -15,14 +19,12 @@ npm install
 npx expo start
 ```
 
-Use o QR code com um dispositivo compatível ou execute `npm run android` com um emulador Android aberto.
-
 ## Próximas integrações
 
-- Conectar autenticação e dados do Supabase.
-- Integrar as telas reais da plataforma LOOTIX.
-- Adicionar ícones PNG finais e splash screen.
-- Configurar EAS Build e gerar APK/AAB de teste.
-- Validar navegação, acessibilidade e desempenho em aparelhos Android reais.
+1. Confirmar compatibilidade de dependências e executar lint/typecheck/build.
+2. Integrar autenticação e dados do Supabase com políticas RLS revisadas.
+3. Substituir links externos por navegação nativa/WebView apenas após decidir a arquitetura.
+4. Adicionar ícones finais, splash screen, deep links e tratamento de erros.
+5. Gerar APK/AAB de teste e validar em aparelhos Android reais.
 
-Este diretório é um ponto de partida nativo. Ainda não é um APK/AAB compilado nem uma publicação na Play Store.
+Este diretório ainda não contém APK/AAB compilado e não foi publicado na Play Store.
