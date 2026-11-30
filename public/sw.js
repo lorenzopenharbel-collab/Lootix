@@ -32,7 +32,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname === "/icon.svg") {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname === "/icon.svg" || url.pathname === "/icon-192.png" || url.pathname === "/icon-512.png") {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
