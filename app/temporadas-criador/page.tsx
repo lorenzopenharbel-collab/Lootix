@@ -17,15 +17,15 @@ export default function CreatorSeasonsPage(){
  const [rows,setRows]=useState<Row[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [now,setNow]=useState<Date|null>(null);
  useEffect(()=>{setNow(new Date());},[]);
  const season=useMemo(()=>now?getSeason(now):null,[now]);
- useEffect(()=>{if(!season||season.upcoming)return;let active=true;async function load(){
+ useEffect(()=>{if(!season||season.upcoming)return;const seasonStart=season.start.toISOString();const seasonEnd=season.end.toISOString();let active=true;async function load(){
   const [{data:people,error:pErr},{data:postRows,error:postErr},{data:followRows,error:followErr}]=await Promise.all([
    supabase.from("user_profiles").select("user_id,username,display_name,avatar_url").eq("is_public",true).limit(1000),
-   supabase.from("social_posts").select("id,user_id,created_at").like("body",marker+"%").gte("created_at",season.start.toISOString()).lte("created_at",season.end.toISOString()).order("created_at",{ascending:false}).limit(5000),
-   supabase.from("social_follows").select("following_id,created_at").eq("status","accepted").gte("created_at",season.start.toISOString()).lte("created_at",season.end.toISOString()).limit(10000)
+   supabase.from("social_posts").select("id,user_id,created_at").like("body",marker+"%").gte("created_at",seasonStart).lte("created_at",seasonEnd).order("created_at",{ascending:false}).limit(5000),
+   supabase.from("social_follows").select("following_id,created_at").eq("status","accepted").gte("created_at",seasonStart).lte("created_at",seasonEnd).limit(10000)
   ]);
   if(!active)return;if(pErr||postErr||followErr){setError("Não foi possível carregar a classificação da temporada.");setLoading(false);return;}
   const posts=(postRows||[]) as Post[];const ids=posts.map(p=>p.id);let likes:Like[]=[];
-  if(ids.length){const {data,error:likeError}=await supabase.from("social_post_likes").select("post_id,created_at").in("post_id",ids).gte("created_at",season.start.toISOString()).lte("created_at",season.end.toISOString()).limit(20000);if(likeError){setError("A classificação foi carregada parcialmente: curtidas indisponíveis.");}likes=(data||[]) as Like[];}
+  if(ids.length){const {data,error:likeError}=await supabase.from("social_post_likes").select("post_id,created_at").in("post_id",ids).gte("created_at",seasonStart).lte("created_at",seasonEnd).limit(20000);if(likeError){setError("A classificação foi carregada parcialmente: curtidas indisponíveis.");}likes=(data||[]) as Like[];}
   if(!active)return;
   const byPost:Record<string,string>={},combos:Record<string,number>={},hearts:Record<string,number>={},fans:Record<string,number>={};
   posts.forEach(p=>{byPost[p.id]=p.user_id;combos[p.user_id]=(combos[p.user_id]||0)+1;});

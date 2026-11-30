@@ -46,6 +46,7 @@ export default function AccountPage() {
         <label>SENHA<input type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={6} autoComplete={mode === "login" ? "current-password" : "new-password"} placeholder="Mínimo de 6 caracteres"/></label>
         <button className="account-submit" type="submit" disabled={busy}>{busy ? "AGUARDE..." : mode === "login" ? "ENTRAR NA LOOTIX →" : "CRIAR MINHA CONTA →"}</button>
       </form>
+      {mode === "login" && <a className="back-link" href="/recuperar-senha">ESQUECEU SUA SENHA?</a>}
       {message && <div className="account-message" role="status">{message}</div>}
       <small>Seus itens são privados e vinculados à sua conta. A LOOTIX não acessa seu inventário da Epic Games.</small>
     </section>

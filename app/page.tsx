@@ -56,7 +56,7 @@ export default function Home() {
       <header className="navbar">
         <a className="brand" href="#"><span className="brand-mark">L</span> LOOT<span className="brand-accent">IX</span></a>
         <nav>
-          <a href="#explorar">Explorar</a><a href="/live">LOOTIX LIVE</a><a href="/cosmeticos">Cosméticos</a><a href="/minha-colecao">Minha coleção</a><a href="/comparar">Comparar</a><a href="/ranking">Ranking</a><a href="/liga">Liga</a><a href="/conquistas">Conquistas</a><a href="/desafios">Desafios</a><a href="/perfil">Meu perfil</a><a href="/mapa">Mapa</a><a href="/partidas">Partidas</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="/novidades">Radar</a><a href="/agenda">Agenda</a><a href="/eventos">Eventos</a><a href="/creator-hub">Criadores</a><a href="/missoes-criador">Missões Creator</a><a href="/recompensas-criador">Recompensas Creator</a><a href="/creator-awards">Creator Awards</a><a href="/discover">Descobrir</a><a href="/social">Social</a><a href="/mensagens">Mensagens</a><a href="/equipes">Equipes</a><a href="/clans">Clãs</a><a href="/confrontos">Confrontos</a><a href="/progresso">Meu progresso</a><a href="/temporadas">Temporadas</a><a href="/configuracoes">Personalizar</a><a href="#xp">Calculadora XP</a>
+          <a href="#explorar">Explorar</a><a href="/live">LOOTIX LIVE</a><a href="/cosmeticos">Cosméticos</a><a href="/minha-colecao">Minha coleção</a><a href="/comparar">Comparar</a><a href="/ranking">Ranking</a><a href="/liga">Liga</a><a href="/conquistas">Conquistas</a><a href="/desafios">Desafios</a><a href="/perfil">Meu perfil</a><a href="/mapa">Mapa</a><a href="/partidas">Partidas</a><a href="/loja">Loja</a><a href="/noticias">Notícias</a><a href="/novidades">Radar</a><a href="/agenda">Agenda</a><a href="/eventos">Eventos</a><a href="/creator-hub">Criadores</a><a href="/missoes-criador">Missões Creator</a><a href="/recompensas-criador">Recompensas Creator</a><a href="/creator-awards">Creator Awards</a><a href="/discover">Descobrir</a><a href="/social">Social</a><a href="/mensagens">Mensagens</a><a href="/equipes">Equipes</a><a href="/clans">Clãs</a><a href="/clan-wars">Confrontos</a><a href="/progresso">Meu progresso</a><a href="/temporadas">Temporadas</a><a href="/configuracoes">Personalizar</a><a href="#xp">Calculadora XP</a>
         </nav>
         <a className="nav-cta" href="#explorar">Explorar agora <span>↗</span></a>
         <div className="mobile-dock"><a href="/mapa"><span>⌖</span>MAPA</a><a href="/cosmeticos"><span>✦</span>ITENS</a><a href="/minha-colecao"><span>▣</span>COLEÇÃO</a><a href="/loja"><span>◈</span>LOJA</a><a href="/perfil"><span>◎</span>PERFIL</a></div>
@@ -84,12 +84,18 @@ export default function Home() {
 
       <DailyDrop />
 
+      <section className="launch-ribbon" aria-label="Lançamento LOOTIX">
+        <div className="launch-ribbon-mark">✦ DROP IN</div>
+        <div><small>O PRÓXIMO NÍVEL DA COMUNIDADE</small><strong>LOOTIX CHEGA EM 05.12.2026</strong></div>
+        <a href="#explorar">PREPARE-SE <span>↗</span></a>
+      </section>
+
       <section className="visual-showcase">
         <div className="visual-heading"><div><div className="eyebrow">EXPLORE A ILHA</div><h2>SEU UNIVERSO.<br /><span>EM ALTA DEFINIÇÃO.</span></h2></div><p>Da coleção ao campo de batalha: cada descoberta merece destaque.</p></div>
         <div className="visual-grid">
           <a className="visual-tile visual-map" href="/mapa"><div className="visual-art map-art"><div className="map-ring ring-one"/><div className="map-ring ring-two"/><div className="map-land land-one"/><div className="map-land land-two"/><span className="map-pin pin-one">✦</span><span className="map-pin pin-two">⌖</span><span className="map-pin pin-three">◆</span></div><div className="visual-tile-copy"><small>01 / EXPLORAÇÃO</small><b>MAPA DA ILHA</b><span>Descubra cada ponto de interesse ↗</span></div></a>
           <a className="visual-tile visual-skins" href="/cosmeticos"><div className="visual-art skin-art"><div className="skin-halo"/><div className="skin-diamond">✦</div><div className="skin-orbit orbit-a"/><div className="skin-orbit orbit-b"/><span className="skin-chip chip-a">RARO</span><span className="skin-chip chip-b">LENDÁRIO</span></div><div className="visual-tile-copy"><small>02 / PERSONALIZAÇÃO</small><b>SKINS & COSMÉTICOS</b><span>Monte uma coleção lendária ↗</span></div></a>
-          <a className="visual-tile visual-arena" href="/confrontos"><div className="visual-art arena-art"><div className="arena-grid-lines"/><div className="arena-vs"><b>LOOT</b><span>VS</span><b>IX</b></div><div className="arena-light light-a"/><div className="arena-light light-b"/></div><div className="visual-tile-copy"><small>03 / COMPETIÇÃO</small><b>ARENA LOOTIX</b><span>Desafie equipes e marque pontos ↗</span></div></a>
+          <a className="visual-tile visual-arena" href="/clan-wars"><div className="visual-art arena-art"><div className="arena-grid-lines"/><div className="arena-vs"><b>LOOT</b><span>VS</span><b>IX</b></div><div className="arena-light light-a"/><div className="arena-light light-b"/></div><div className="visual-tile-copy"><small>03 / COMPETIÇÃO</small><b>ARENA LOOTIX</b><span>Organize confrontos entre clãs ↗</span></div></a>
         </div>
       </section>
 

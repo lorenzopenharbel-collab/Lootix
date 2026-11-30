@@ -86,7 +86,7 @@ export default function ProfileSettingsPage() {
       avatar_url: avatarUrl || null,
       profile_theme: profileTheme,
       banner_style: bannerStyle,
-      showcase_cosmetic_ids: showcaseIds.slice(0, 6),
+      showcase_cosmetic_ids: showcaseIds.slice(0, 3),
       is_public: isPublic,
       updated_at: new Date().toISOString()
     }, { onConflict: "user_id" });
@@ -125,9 +125,9 @@ export default function ProfileSettingsPage() {
           <div className={"profile-card-preview profile-theme-" + profileTheme + " profile-banner-" + bannerStyle}>
             <div className="profile-card-preview-top"><span>LOOTIX PLAYER CARD</span><span>LVL 01</span></div>
             <div className="profile-card-preview-main"><div className="profile-card-preview-avatar">{avatarUrl ? <img src={avatarUrl} alt=""/> : <span>🎮</span>}</div><div className="profile-card-preview-copy"><small>JOGADOR DA COMUNIDADE</small><strong>{displayName.trim() || "SEU NOME"}</strong><span>@{username || "seunome"}</span><p>{bio.trim() || "Sua jornada começa aqui."}</p></div></div>
-            <div className="profile-card-preview-footer"><span>⚡ IDENTIDADE LOOTIX</span><span>{showcaseIds.length}/6 SKINS EM DESTAQUE</span></div>
+            <div className="profile-card-preview-footer"><span>⚡ IDENTIDADE LOOTIX</span><span>{showcaseIds.length}/3 SKINS EM DESTAQUE</span></div>
           </div>
-          <div className="showcase-picker"><b>VITRINE DE SKINS <small>{showcaseIds.length}/6 selecionadas</small></b><div className="showcase-picker-grid">{ownedSkins.filter(skin => showcaseIds.includes(skin.id)).map(skin => <button type="button" key={skin.id} className="showcase-picked" onClick={() => setShowcaseIds(ids => ids.filter(id => id !== skin.id))}><img src={skin.image} alt=""/><span>× {skin.name}</span></button>)}</div><small>Selecione as skins que já adicionou à sua coleção:</small>{ownedSkins.length === 0 && <small>Adicione skins à sua coleção para poder destacá-las aqui.</small>}<div className="showcase-picker-grid">{ownedSkins.filter(skin => !showcaseIds.includes(skin.id)).map(skin => <button type="button" key={skin.id} className="showcase-option" disabled={showcaseIds.length >= 6} onClick={() => setShowcaseIds(ids => [...ids, skin.id])} title={skin.name}><img src={skin.image} alt=""/><span>{skin.name}</span></button>)}</div></div>
+          <div className="showcase-picker"><b>VITRINE DE SKINS <small>{showcaseIds.length}/3 selecionadas</small></b><div className="showcase-picker-grid">{ownedSkins.filter(skin => showcaseIds.includes(skin.id)).map(skin => <button type="button" key={skin.id} className="showcase-picked" onClick={() => setShowcaseIds(ids => ids.filter(id => id !== skin.id))}><img src={skin.image} alt=""/><span>× {skin.name}</span></button>)}</div><small>Selecione as skins que já adicionou à sua coleção:</small>{ownedSkins.length === 0 && <small>Adicione skins à sua coleção para poder destacá-las aqui.</small>}<div className="showcase-picker-grid">{ownedSkins.filter(skin => !showcaseIds.includes(skin.id)).map(skin => <button type="button" key={skin.id} className="showcase-option" disabled={showcaseIds.length >= 3} onClick={() => setShowcaseIds(ids => [...ids, skin.id])} title={skin.name}><img src={skin.image} alt=""/><span>{skin.name}</span></button>)}</div></div>
         </section>
         <label className="public-toggle"><input type="checkbox" checked={isPublic} onChange={e => setIsPublic(e.target.checked)}/><span><b>PERFIL PÚBLICO</b><small>Quando ativado, qualquer pessoa com seu link poderá ver seu perfil e os itens da sua coleção.</small></span></label>
         <button className="account-submit" type="submit" disabled={saving}>{saving ? "SALVANDO..." : "SALVAR PERFIL →"}</button>

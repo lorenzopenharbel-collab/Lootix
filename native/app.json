@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "LOOTIX",
+    "slug": "lootix",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#07111f",
+    "android": {
+      "package": "com.lootix.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#07111f"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.lootix.app",
+      "supportsTablet": true
+    }
+  }
+}
