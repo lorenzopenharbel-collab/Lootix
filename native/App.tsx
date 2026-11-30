@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 import {
   Linking,
   Pressable,
@@ -6,6 +6,7 @@ import {
   ScrollView,
   StatusBar,
   StyleSheet,
+  TextInput,
   Alert,
   Text,
   View,
@@ -26,6 +27,10 @@ const features = [
   { icon: "👥", title: "Amigos", subtitle: "Encontre sua galera", path: "/amigos", tag: "SOCIAL" },
   { icon: "✨", title: "Descobrir", subtitle: "Explore conteúdos da comunidade", path: "/discover", tag: "EXPLORAR" },
   { icon: "🎯", title: "Conquistas", subtitle: "Acompanhe seus objetivos", path: "/conquistas", tag: "EVOLUIR" },
+  { icon: "📨", title: "Mensagens", subtitle: "Converse com a comunidade", path: "/mensagens", tag: "CONVERSAR" },
+  { icon: "🎒", title: "Minha coleção", subtitle: "Organize seus cosméticos", path: "/minha-colecao", tag: "MEU LOCKER" },
+  { icon: "📈", title: "Meu progresso", subtitle: "Acompanhe sua evolução", path: "/progresso", tag: "EVOLUIR" },
+  { icon: "🔔", title: "Radar de novidades", subtitle: "Veja os últimos destaques", path: "/novidades", tag: "NOVIDADES" },
 ];
 
 async function openFeature(path: string) {
@@ -136,7 +141,7 @@ const styles = StyleSheet.create({
   sectionHeading: { marginBottom: 13 },
   sectionLabel: { color: "#eaf0e7", fontSize: 13, fontWeight: "900", letterSpacing: 1.3 },
   sectionHint: { color: "#84969e", fontSize: 10, marginTop: 5 },
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: 11 },
+  searchInput: { backgroundColor: "#0d1c2b", borderWidth: 1, borderColor: "#365064", borderRadius: 13, color: "#f2f5ec", paddingHorizontal: 15, paddingVertical: 13, fontSize: 13, marginBottom: 13 },\n  grid: { flexDirection: "row", flexWrap: "wrap", gap: 11 },\n  emptyState: { width: "100%", borderWidth: 1, borderColor: "#365064", borderRadius: 14, padding: 18 },\n  emptyTitle: { color: "#f2f5ec", fontSize: 14, fontWeight: "900", marginBottom: 5 },\n  emptyText: { color: "#aebdc0", fontSize: 11 },
   card: { width: "48%", flexGrow: 1, minHeight: 158, padding: 14, borderRadius: 17, backgroundColor: "#0d1c2b", borderWidth: 1, borderColor: "#294256" },
   cardPressed: { opacity: 0.72, borderColor: "#caff52", transform: [{ scale: 0.98 }] },
   cardTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 13 },
