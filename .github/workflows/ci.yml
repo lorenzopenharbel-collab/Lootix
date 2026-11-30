@@ -30,3 +30,27 @@ jobs:
         run: npm run lint
       - name: Build Next.js
         run: npm run build
+
+  native:
+    name: Native Android app checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.1
+          cache: npm
+          cache-dependency-path: native/package-lock.json
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check Expo dependency compatibility
+        run: npx expo-doctor
+      - name: TypeScript check
+        run: npm run typecheck
+      - name: Export Android bundle
+        run: npx expo export --platform android
