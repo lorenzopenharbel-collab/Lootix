@@ -6,6 +6,7 @@ import {
   ScrollView,
   StatusBar,
   StyleSheet,
+  Alert,
   Text,
   View,
 } from "react-native";
@@ -21,13 +22,17 @@ const features = [
   { icon: "🏆", title: "Ranking", subtitle: "Veja a comunidade competir", path: "/ranking", tag: "COMPETIR" },
   { icon: "🧑‍🤝‍🧑", title: "Clãs", subtitle: "Encontre sua equipe", path: "/clans", tag: "CONECTAR" },
   { icon: "📰", title: "Notícias", subtitle: "Fique por dentro", path: "/noticias", tag: "ATUALIZAR" },
+  { icon: "📅", title: "Eventos", subtitle: "Veja a agenda da comunidade", path: "/eventos", tag: "PARTICIPAR" },
+  { icon: "👥", title: "Amigos", subtitle: "Encontre sua galera", path: "/amigos", tag: "SOCIAL" },
+  { icon: "✨", title: "Descobrir", subtitle: "Explore conteúdos da comunidade", path: "/discover", tag: "EXPLORAR" },
+  { icon: "🎯", title: "Conquistas", subtitle: "Acompanhe seus objetivos", path: "/conquistas", tag: "EVOLUIR" },
 ];
 
 async function openFeature(path: string) {
   try {
-    await Linking.openURL(`${webUrl}${path}`);
+    const destination = `${webUrl}${path}`;\n    const supported = await Linking.canOpenURL(destination);\n    if (!supported) {\n      Alert.alert("Não foi possível abrir", "Verifique sua conexão e tente novamente.");\n      return;\n    }\n    await Linking.openURL(destination);
   } catch (error) {
-    console.warn("Não foi possível abrir a área da LOOTIX:", error);
+    console.warn("Não foi possível abrir a área da LOOTIX:", error);\n    Alert.alert("Erro ao abrir a LOOTIX", "Tente novamente quando sua conexão estiver estável.");
   }
 }
 
