@@ -49,6 +49,12 @@ async function openFeature(path: string) {
 }
 
 export default function App() {
+  const [query, setQuery] = useState("");
+  const filteredFeatures = useMemo(
+    () => features.filter((feature) => `${feature.title} ${feature.subtitle}`.toLowerCase().includes(query.trim().toLowerCase())),
+    [query],
+  );
+
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="light-content" backgroundColor="#07111f" />
@@ -80,8 +86,17 @@ export default function App() {
           <Text style={styles.sectionLabel}>EXPLORE A LOOTIX</Text>
           <Text style={styles.sectionHint}>Toque em uma área para abrir</Text>
         </View>
+        <TextInput
+          accessibilityLabel="Buscar áreas da LOOTIX"
+          value={query}
+          onChangeText={setQuery}
+          placeholder="Buscar mapa, loja, clãs..."
+          placeholderTextColor="#82949b"
+          returnKeyType="search"
+          style={styles.searchInput}
+        />
         <View style={styles.grid}>
-          {features.map((feature) => (
+          {filteredFeatures.map((feature) => (
             <Pressable
               key={feature.path}
               accessibilityRole="button"
@@ -98,6 +113,12 @@ export default function App() {
               <Text style={styles.cardLink}>ABRIR ÁREA ↗</Text>
             </Pressable>
           ))}
+          {filteredFeatures.length === 0 && (
+            <View style={styles.emptyState}>
+              <Text style={styles.emptyTitle}>Nenhuma área encontrada</Text>
+              <Text style={styles.emptyText}>Tente buscar por outro nome.</Text>
+            </View>
+          )}
         </View>
 
         <View style={styles.quickAccess}>
@@ -141,7 +162,11 @@ const styles = StyleSheet.create({
   sectionHeading: { marginBottom: 13 },
   sectionLabel: { color: "#eaf0e7", fontSize: 13, fontWeight: "900", letterSpacing: 1.3 },
   sectionHint: { color: "#84969e", fontSize: 10, marginTop: 5 },
-  searchInput: { backgroundColor: "#0d1c2b", borderWidth: 1, borderColor: "#365064", borderRadius: 13, color: "#f2f5ec", paddingHorizontal: 15, paddingVertical: 13, fontSize: 13, marginBottom: 13 },\n  grid: { flexDirection: "row", flexWrap: "wrap", gap: 11 },\n  emptyState: { width: "100%", borderWidth: 1, borderColor: "#365064", borderRadius: 14, padding: 18 },\n  emptyTitle: { color: "#f2f5ec", fontSize: 14, fontWeight: "900", marginBottom: 5 },\n  emptyText: { color: "#aebdc0", fontSize: 11 },
+  searchInput: { backgroundColor: "#0d1c2b", borderWidth: 1, borderColor: "#365064", borderRadius: 13, color: "#f2f5ec", paddingHorizontal: 15, paddingVertical: 13, fontSize: 13, marginBottom: 13 },\n  searchInput: { backgroundColor: "#0d1c2b", borderWidth: 1, borderColor: "#365064", borderRadius: 13, color: "#f2f5ec", paddingHorizontal: 15, paddingVertical: 13, fontSize: 13, marginBottom: 13 },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 11 },
+  emptyState: { width: "100%", borderWidth: 1, borderColor: "#365064", borderRadius: 14, padding: 18 },
+  emptyTitle: { color: "#f2f5ec", fontSize: 14, fontWeight: "900", marginBottom: 5 },
+  emptyText: { color: "#aebdc0", fontSize: 11 },\n  emptyState: { width: "100%", borderWidth: 1, borderColor: "#365064", borderRadius: 14, padding: 18 },\n  emptyTitle: { color: "#f2f5ec", fontSize: 14, fontWeight: "900", marginBottom: 5 },\n  emptyText: { color: "#aebdc0", fontSize: 11 },
   card: { width: "48%", flexGrow: 1, minHeight: 158, padding: 14, borderRadius: 17, backgroundColor: "#0d1c2b", borderWidth: 1, borderColor: "#294256" },
   cardPressed: { opacity: 0.72, borderColor: "#caff52", transform: [{ scale: 0.98 }] },
   cardTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 13 },
