@@ -5,8 +5,8 @@ Aplicativo nativo inicial em Expo / React Native, separado do projeto Next.js da
 ## Estado atual
 
 - Interface inicial com identidade visual LOOTIX.
-- Atalhos para Mapa, Loja, Cosméticos, LOOTIX LIVE, Combos, Ranking, Clãs, Notícias e Perfil.
-- Os atalhos abrem as respectivas rotas da plataforma web no navegador do dispositivo.
+- Atalhos para Mapa, Loja, Cosméticos, LOOTIX LIVE, Combos, Ranking, Clãs, Notícias, Eventos, Amigos, Descobrir, Conquistas e Perfil.
+- Os atalhos abrem as respectivas rotas da plataforma web no navegador do dispositivo. O app verifica a possibilidade de abertura e exibe uma mensagem caso ocorra uma falha.
 - Ainda é um protótipo de navegação: não há telas nativas completas nem integração Supabase nesta etapa.
 
 ## Requisitos e execução
@@ -19,7 +19,7 @@ npm install
 npx expo start
 ```
 
-## Próximas integrações
+O plano de evolução está documentado em [ROADMAP.md](./ROADMAP.md).\n\n## Próximas integrações
 
 1. Confirmar compatibilidade de dependências e executar lint/typecheck/build.
 2. Integrar autenticação e dados do Supabase com políticas RLS revisadas.
