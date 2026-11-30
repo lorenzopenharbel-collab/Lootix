@@ -30,9 +30,16 @@ const features = [
 
 async function openFeature(path: string) {
   try {
-    const destination = `${webUrl}${path}`;\n    const supported = await Linking.canOpenURL(destination);\n    if (!supported) {\n      Alert.alert("Não foi possível abrir", "Verifique sua conexão e tente novamente.");\n      return;\n    }\n    await Linking.openURL(destination);
+    const destination = `${webUrl}${path}`;
+    const supported = await Linking.canOpenURL(destination);
+    if (!supported) {
+      Alert.alert("Não foi possível abrir", "Verifique sua conexão e tente novamente.");
+      return;
+    }
+    await Linking.openURL(destination);
   } catch (error) {
-    console.warn("Não foi possível abrir a área da LOOTIX:", error);\n    Alert.alert("Erro ao abrir a LOOTIX", "Tente novamente quando sua conexão estiver estável.");
+    console.warn("Não foi possível abrir a área da LOOTIX:", error);
+    Alert.alert("Erro ao abrir a LOOTIX", "Tente novamente quando sua conexão estiver estável.");
   }
 }
 
