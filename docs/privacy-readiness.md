@@ -32,9 +32,13 @@ A política publicada deve refletir exatamente o comportamento implementado. Nã
 
 ## Auditoria técnica inicial — 30/11/2026
 
-Verificações realizadas no projeto Supabase de produção:
+Verificações realizadas no projeto Supabase:
 - 22 tabelas no schema `public` examinadas; RLS está habilitado em todas.
-- A revisão das políticas indica controles por proprietário ou participantes para dados privados, mas esta é uma revisão inicial, não uma auditoria formal de segurança.
+- As políticas consultadas restringem mensagens a participantes da conversa; o remetente pode apagar somente suas próprias mensagens e o texto tem limite de 2.000 caracteres.
+- A criação de conversa exige que o usuário autenticado seja um dos participantes e que o outro perfil esteja público no momento da criação.
+- Em `social_follows`, o usuário autenticado recebeu privilégio de atualização somente na coluna `status`; não tem privilégio de atualizar `follower_id` ou `following_id`. A política também limita a resposta ao pedido recebido.
+- Perfis públicos expõem os campos de perfil consultados pela aplicação (nome de usuário, nome de exibição, biografia, avatar e personalização); revisar se cada campo deve ser público e documentar isso na política de privacidade.
+- Esta é uma revisão inicial das regras e permissões, não um teste de invasão nem auditoria formal de segurança.
 - O advisor de segurança apontou a proteção contra senhas comprometidas desativada. **Pendente:** habilitar no painel Supabase Auth e testar o fluxo de senha antes do lançamento.
 - A documentação atual do Supabase informa que a proteção contra senhas vazadas está disponível nos planos Pro e superiores. Confirmar o plano do projeto antes de planejar essa ativação; não fazer upgrade sem avaliar custos e autorização.
 - O advisor de desempenho apontou quatro chaves estrangeiras sem índice de cobertura e uma duplicidade de políticas permissivas de leitura em `user_cosmetics`. Avaliar e versionar uma migração antes de alterar o banco.
