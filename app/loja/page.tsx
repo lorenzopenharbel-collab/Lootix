@@ -16,7 +16,11 @@ type ShopEntry = {
   regularPrice?: number;
   bundle?: { name?: string; info?: string; image?: string };
   items?: ShopItem[];
-  newDisplayAsset?: { materialInstances?: Array<{ images?: { OfferImage?: string } }> };
+  brItems?: ShopItem[];
+  newDisplayAsset?: {
+    materialInstances?: Array<{ images?: { OfferImage?: string } }>;
+    renderImages?: Array<{ image?: string }>;
+  };
 };
 
 const money = (value?: number) => typeof value === "number" ? value.toLocaleString("pt-BR") : "—";
@@ -47,6 +51,18 @@ export default function ShopPage() {
         else if (data && typeof data === "object") {
           all = Object.values(data).flatMap((section: any) => Array.isArray(section?.entries) ? section.entries : []);
         }
+        all = all.map(entry => ({
+          ...entry,
+          items: entry.items ?? entry.brItems ?? [],
+          newDisplayAsset: {
+            ...entry.newDisplayAsset,
+            materialInstances: entry.newDisplayAsset?.materialInstances?.length
+              ? entry.newDisplayAsset.materialInstances
+              : (entry.newDisplayAsset?.renderImages || [])
+                  .filter((render): render is { image: string } => Boolean(render.image))
+                  .map(render => ({ images: { OfferImage: render.image } }))
+          }
+        }));
         setEntries(all);
         setUpdated(data?.date || data?.updatedAt || "");
         setLoading(false);
