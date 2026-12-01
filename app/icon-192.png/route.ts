@@ -1,10 +1,35 @@
-const PNG = "iVBORw0KGgoAAAANSUhEUgAAAMAAAADABAMAAACg8nE0AAAAMFBMVEUJGyoHEB7A/lshWEALICy591kUJysEDR0WOzYcSTsgVT8RLzIfUj4lYEOq5FUAAACw2XCsAAAC3UlEQVR42u2cMY4UMRBFXbUjmM3K5yBciRiJBIl7kCFtSEbABUjIiTkDITl7hA0JkLpCkEAmAk33tO2yXWXkWTvbkf1f/V92t0crDXgnG4FXfwIJ14EMsOx85vUAS+Rzydqr69JwTsaPn8d2B3F5WS8wlw5n+EsbYKlvkKQHmXhEncBm/cw8bNdPz0QF/eTcOKBA37lQDlhc0VhKAYX68QWopB9dgoWRJgbLAYFrAPursHkDZXyjVkCxwlAroNhKVAso4h31AtovDjUN7FWHCkcsuRw1A9oLADUD2qsQlQ2clYjKBs5qRG0D2yJR28C2SlQ3sCkT1Q1s6kR9A+tC0RkP1E9oHQUaJLQqFQ0MrGpFCwOnxXZsMmvKhnNA0C2czwCsCwjdexC0hXkDYG1A6BxR0Ffmvg5YXzl0dRAspPkEwBaA0DGiYKPN/RywjXbo5iBYiXPvi5cZgK3Ew6VEFOzUuY8DtlMPl9HkYCnPF/KoMAawpXyYPRAMspWH4SN6dKhYdHgmn/u5AvDi5Uf55E9QrH98YtyDD8ZNPj4tmv64OKLnfP3mvXz6r+KE3t18sY2I3Pei+VelZ+Cb+3r/0N5oEzABEzABEzABE/AwAPMr1JDf0ZLj1fYyC8oVv73dALQdvL4zBrgba8Dvu80uonkO/jsAZkRZAA3vAGaTswCaEeUAMH5ENLwDGH+bkjUAxj/JNLwDGN6BXRP+AmD4iMwy+gcA84ho9B5YZXTigKwBYN4DGrzJRhmtHJA1AMx7QNYAMN9FZA0A83NA1gAwP8m+Te82/6hoCgkEz6KmkEjysCNNA3sAqCbsrURZHbUBRd4HpBZQBFAX0v4qlNdSE1D0lVlx3HzZO9kr6cdf+l5HP3GroOYNlAGUbKXEXHQKhNRMdO2E5LzkzU72oy6eGq6OvmH/yO6mPhNT1mT2n0TgEz8MIOiS4HYdL9ILdsFBdkzrf5znIH0S1P680B/MGJGwidpyxQAAAABJRU5ErkJggg==";
+import { ImageResponse } from "next/og";
+import React from "react";
+
+export const runtime = "edge";
 
 export function GET() {
-  return new Response(Buffer.from(PNG, "base64"), {
-    headers: {
-      "Content-Type": "image/png",
-      "Cache-Control": "public, max-age=31536000, immutable",
-    },
-  });
+  const icon = React.createElement(
+    "svg",
+    { width: 192, height: 192, viewBox: "0 0 512 512" },
+    React.createElement("rect", { width: 512, height: 512, rx: 112, fill: "#102b3c" }),
+    React.createElement("path", { d: "M96 80h320v352H96z", fill: "none", stroke: "#8bff54", strokeOpacity: 0.22, strokeWidth: 4 }),
+    React.createElement("path", { d: "M160 116h74v207h122v73H160z", fill: "#caff52" }),
+    React.createElement("path", { d: "M295 116h57l-88 280h-57z", fill: "#f4ffdb" }),
+    React.createElement("path", { d: "M356 116h-53l86 280h53z", fill: "#91f85e" }),
+    React.createElement("circle", { cx: 382, cy: 102, r: 16, fill: "#d5ff4f" })
+  );
+
+  return new ImageResponse(
+    React.createElement("div", {
+      style: {
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#07111f",
+      },
+    }, icon),
+    {
+      width: 192,
+      height: 192,
+      headers: { "Cache-Control": "public, max-age=86400" },
+    }
+  );
 }
