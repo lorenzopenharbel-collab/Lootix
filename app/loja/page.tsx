@@ -107,7 +107,8 @@ export default function ShopPage() {
       <section className="shop-grid" id="shop-offers">
         {filtered.map((entry, index) => {
           const item = entry.items?.[0];
-          const image = entry.bundle?.image || item?.images?.featured || item?.images?.icon || item?.images?.smallIcon || entry.newDisplayAsset?.materialInstances?.[0]?.images?.OfferImage;
+          const itemWithImage = entry.items?.find(value => value.images?.featured || value.images?.icon || value.images?.smallIcon);
+          const image = entry.bundle?.image || entry.newDisplayAsset?.materialInstances?.[0]?.images?.OfferImage || itemWithImage?.images?.featured || itemWithImage?.images?.icon || itemWithImage?.images?.smallIcon;
           const title = entry.bundle?.name || item?.name || entry.items?.map(value => value.name).filter(Boolean).join(" + ") || "Oferta Fortnite";
           const count = entry.items?.length || 0;
           const discounted = isDiscounted(entry);
